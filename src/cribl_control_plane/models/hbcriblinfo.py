@@ -14,14 +14,20 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 class ConfigTypedDict(TypedDict):
     r"""Configuration bundle and policy revision metadata for the node."""
 
+    api_credentials_rev: NotRequired[str]
+    r"""Current API credentials revision string. Only used in leader <> leader universal subscription."""
     features_rev: NotRequired[str]
     r"""Feature flags or feature revision string for the bundle."""
     hb_period_seconds: NotRequired[int]
     r"""Worker-to-Leader heartbeat interval, in seconds."""
     log_stream_env: NotRequired[str]
     r"""GitOps or LogStream environment label associated with the bundle."""
+    metrics_spread_delay_ms: NotRequired[int]
+    r"""Planned delay (ms) applied by a persistent Stream worker before sending closed 60s metric buckets, or 0 when disabled."""
     policy_rev: NotRequired[str]
     r"""Current policies revision string."""
+    teams_rev: NotRequired[str]
+    r"""Current teams revision string. Only used in leader <> leader universal subscription."""
     users_rev: NotRequired[str]
     r"""Current users revision string. Only used in leader <> leader universal subscription."""
     version: NotRequired[str]
@@ -30,6 +36,11 @@ class ConfigTypedDict(TypedDict):
 
 class Config(BaseModel):
     r"""Configuration bundle and policy revision metadata for the node."""
+
+    api_credentials_rev: Annotated[
+        Optional[str], pydantic.Field(alias="apiCredentialsRev")
+    ] = None
+    r"""Current API credentials revision string. Only used in leader <> leader universal subscription."""
 
     features_rev: Annotated[Optional[str], pydantic.Field(alias="featuresRev")] = None
     r"""Feature flags or feature revision string for the bundle."""
@@ -44,8 +55,16 @@ class Config(BaseModel):
     )
     r"""GitOps or LogStream environment label associated with the bundle."""
 
+    metrics_spread_delay_ms: Annotated[
+        Optional[int], pydantic.Field(alias="metricsSpreadDelayMs")
+    ] = None
+    r"""Planned delay (ms) applied by a persistent Stream worker before sending closed 60s metric buckets, or 0 when disabled."""
+
     policy_rev: Annotated[Optional[str], pydantic.Field(alias="policyRev")] = None
     r"""Current policies revision string."""
+
+    teams_rev: Annotated[Optional[str], pydantic.Field(alias="teamsRev")] = None
+    r"""Current teams revision string. Only used in leader <> leader universal subscription."""
 
     users_rev: Annotated[Optional[str], pydantic.Field(alias="usersRev")] = None
     r"""Current users revision string. Only used in leader <> leader universal subscription."""
@@ -57,10 +76,13 @@ class Config(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "apiCredentialsRev",
                 "featuresRev",
                 "hbPeriodSeconds",
                 "logStreamEnv",
+                "metricsSpreadDelayMs",
                 "policyRev",
+                "teamsRev",
                 "usersRev",
                 "version",
             ]
@@ -82,9 +104,11 @@ class Config(BaseModel):
 class DistMode(str, Enum, metaclass=utils.OpenEnumMeta):
     r"""Distributed deployment mode for the instance."""
 
+    DEDICATED_ORG_LEADER = "dedicated-org-leader"
     EDGE = "edge"
     MANAGED_EDGE = "managed-edge"
     MASTER = "master"
+    ORG_LEADER = "org-leader"
     OUTPOST = "outpost"
     SEARCH_SUPERVISOR = "search-supervisor"
     SINGLE = "single"
@@ -102,6 +126,8 @@ class HBCriblInfoTypedDict(TypedDict):
     r"""Unique instance identifier for the Cribl node."""
     start_time: int
     r"""Timestamp (in Unix time) when the Cribl server process started, in milliseconds."""
+    auto_lookup_versions: NotRequired[Dict[str, Dict[str, str]]]
+    r"""Objects that map Lookup files to deployment versions."""
     deployment_id: NotRequired[str]
     r"""Unique identifier for the deployment assigned for the node."""
     disable_sni_routing: NotRequired[bool]
@@ -115,6 +141,7 @@ class HBCriblInfoTypedDict(TypedDict):
     master: NotRequired[HBLeaderInfoTypedDict]
     r"""Connection parameters for the Leader Node, as reported in a Worker heartbeat."""
     overlay_id: NotRequired[str]
+    r"""Currently active overlay identifier on the node. Omitted if no overlay is active."""
     pid: NotRequired[int]
     r"""The process ID."""
     socks_enabled: NotRequired[bool]
@@ -141,6 +168,11 @@ class HBCriblInfo(BaseModel):
     start_time: Annotated[int, pydantic.Field(alias="startTime")]
     r"""Timestamp (in Unix time) when the Cribl server process started, in milliseconds."""
 
+    auto_lookup_versions: Annotated[
+        Optional[Dict[str, Dict[str, str]]], pydantic.Field(alias="autoLookupVersions")
+    ] = None
+    r"""Objects that map Lookup files to deployment versions."""
+
     deployment_id: Annotated[Optional[str], pydantic.Field(alias="deploymentId")] = None
     r"""Unique identifier for the deployment assigned for the node."""
 
@@ -164,6 +196,7 @@ class HBCriblInfo(BaseModel):
     r"""Connection parameters for the Leader Node, as reported in a Worker heartbeat."""
 
     overlay_id: Annotated[Optional[str], pydantic.Field(alias="overlayId")] = None
+    r"""Currently active overlay identifier on the node. Omitted if no overlay is active."""
 
     pid: Optional[int] = None
     r"""The process ID."""
@@ -192,6 +225,7 @@ class HBCriblInfo(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "autoLookupVersions",
                 "deploymentId",
                 "disableSNIRouting",
                 "edgeNodes",

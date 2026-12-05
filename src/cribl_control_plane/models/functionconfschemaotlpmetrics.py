@@ -49,7 +49,11 @@ class FunctionConfSchemaOtlpMetrics(BaseModel):
     r"""Top-level event fields to promote as OTLP resource attributes. Entries without `*` match the attribute name exactly (`cluster` matches only `cluster`). Append `*` for prefix matching (`cluster*` also matches `cluster_id` and `cluster.name`). Use `!` to exclude names; list exclusions before broader patterns (for example `!k8s.internal.*`, `k8s.*`). Matching is by whole top-level field name only; it does not walk nested objects. Use Eval to copy nested fields to the top level first."""
 
     resource_attribute_prefixes: Annotated[
-        Optional[List[str]], pydantic.Field(alias="resourceAttributePrefixes")
+        Optional[List[str]],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible.",
+            alias="resourceAttributePrefixes",
+        ),
     ] = None
     r"""Deprecated. Prefer 'Resource attributes', which supports exact and wildcard matching. This field lists prefixes of top-level attributes to add as resource attributes. Every entry is treated as a prefix, so `cluster` also matches `cluster_foo`, with no way to match an attribute name exactly. This field applies only when 'Resource attributes' is empty. Use Eval to copy nested attributes to the top level for matching."""
 

@@ -118,6 +118,8 @@ class HBCriblInfoTypedDict(TypedDict):
     r"""Unique instance identifier for the Cribl node."""
     start_time: int
     r"""Timestamp (in Unix time) when the Cribl server process started, in milliseconds."""
+    auto_lookup_versions: NotRequired[Dict[str, Dict[str, str]]]
+    r"""Objects that map Lookup files to deployment versions."""
     deployment_id: NotRequired[str]
     r"""Unique identifier for the deployment assigned for the node."""
     disable_sni_routing: NotRequired[bool]
@@ -134,6 +136,8 @@ class HBCriblInfoTypedDict(TypedDict):
     r"""Currently active overlay identifier on the node. Omitted if no overlay is active."""
     pid: NotRequired[int]
     r"""The process ID."""
+    pinned_secret_store_types: NotRequired[List[str]]
+    r"""Secret store types for which this Outpost can read a specific secret version. Omitted by older Outposts."""
     socks_enabled: NotRequired[bool]
     r"""If <code>true</code>, SOCKS proxy connectivity is enabled for the node."""
     tags: NotRequired[List[str]]
@@ -157,6 +161,11 @@ class HBCriblInfo(BaseModel):
 
     start_time: Annotated[int, pydantic.Field(alias="startTime")]
     r"""Timestamp (in Unix time) when the Cribl server process started, in milliseconds."""
+
+    auto_lookup_versions: Annotated[
+        Optional[Dict[str, Dict[str, str]]], pydantic.Field(alias="autoLookupVersions")
+    ] = None
+    r"""Objects that map Lookup files to deployment versions."""
 
     deployment_id: Annotated[Optional[str], pydantic.Field(alias="deploymentId")] = None
     r"""Unique identifier for the deployment assigned for the node."""
@@ -186,6 +195,11 @@ class HBCriblInfo(BaseModel):
     pid: Optional[int] = None
     r"""The process ID."""
 
+    pinned_secret_store_types: Annotated[
+        Optional[List[str]], pydantic.Field(alias="pinnedSecretStoreTypes")
+    ] = None
+    r"""Secret store types for which this Outpost can read a specific secret version. Omitted by older Outposts."""
+
     socks_enabled: Annotated[Optional[bool], pydantic.Field(alias="socksEnabled")] = (
         None
     )
@@ -210,6 +224,7 @@ class HBCriblInfo(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "autoLookupVersions",
                 "deploymentId",
                 "disableSNIRouting",
                 "edgeNodes",
@@ -218,6 +233,7 @@ class HBCriblInfo(BaseModel):
                 "master",
                 "overlayId",
                 "pid",
+                "pinnedSecretStoreTypes",
                 "socksEnabled",
                 "tags",
                 "version",

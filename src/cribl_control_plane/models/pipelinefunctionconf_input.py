@@ -94,6 +94,10 @@ from .pipelinefunctionlocalsearchdatatypeparser import (
     PipelineFunctionLocalSearchDatatypeParser,
     PipelineFunctionLocalSearchDatatypeParserTypedDict,
 )
+from .pipelinefunctionlocalsearchdatatypeschemamapper import (
+    PipelineFunctionLocalSearchDatatypeSchemaMapper,
+    PipelineFunctionLocalSearchDatatypeSchemaMapperTypedDict,
+)
 from .pipelinefunctionlocalsearchrulesetrunner import (
     PipelineFunctionLocalSearchRulesetRunner,
     PipelineFunctionLocalSearchRulesetRunnerTypedDict,
@@ -118,6 +122,10 @@ from .pipelinefunctionmask import PipelineFunctionMask, PipelineFunctionMaskType
 from .pipelinefunctionmetricsexport import (
     PipelineFunctionMetricsExport,
     PipelineFunctionMetricsExportTypedDict,
+)
+from .pipelinefunctionmetricstimerangegate import (
+    PipelineFunctionMetricsTimeRangeGate,
+    PipelineFunctionMetricsTimeRangeGateTypedDict,
 )
 from .pipelinefunctionmvexpand import (
     PipelineFunctionMvExpand,
@@ -211,10 +219,6 @@ from .pipelinefunctionsuppress import (
     PipelineFunctionSuppressTypedDict,
 )
 from .pipelinefunctiontee import PipelineFunctionTee, PipelineFunctionTeeTypedDict
-from .pipelinefunctiontrimtimestamp import (
-    PipelineFunctionTrimTimestamp,
-    PipelineFunctionTrimTimestampTypedDict,
-)
 from .pipelinefunctionunion import PipelineFunctionUnion, PipelineFunctionUnionTypedDict
 from .pipelinefunctionunroll import (
     PipelineFunctionUnroll,
@@ -267,6 +271,7 @@ PipelineFunctionConfInputTypedDict = TypeAliasType(
         PipelineFunctionLakehouseEngineMetricsNormalizerTypedDict,
         PipelineFunctionLimitTypedDict,
         PipelineFunctionLocalSearchDatatypeParserTypedDict,
+        PipelineFunctionLocalSearchDatatypeSchemaMapperTypedDict,
         PipelineFunctionLocalSearchRulesetRunnerTypedDict,
         PipelineFunctionLocalSearchSchemaMapperTypedDict,
         PipelineFunctionLocalSearchTimeRangeNormalizerTypedDict,
@@ -274,6 +279,7 @@ PipelineFunctionConfInputTypedDict = TypeAliasType(
         PipelineFunctionLookupTypedDict,
         PipelineFunctionMaskTypedDict,
         PipelineFunctionMetricsExportTypedDict,
+        PipelineFunctionMetricsTimeRangeGateTypedDict,
         PipelineFunctionMvExpandTypedDict,
         PipelineFunctionMvPullTypedDict,
         PipelineFunctionNotificationPoliciesTypedDict,
@@ -303,7 +309,6 @@ PipelineFunctionConfInputTypedDict = TypeAliasType(
         PipelineFunctionStoreTypedDict,
         PipelineFunctionSuppressTypedDict,
         PipelineFunctionTeeTypedDict,
-        PipelineFunctionTrimTimestampTypedDict,
         PipelineFunctionUnionTypedDict,
         PipelineFunctionUnrollTypedDict,
         PipelineFunctionWindowTypedDict,
@@ -351,6 +356,10 @@ PipelineFunctionConfInput = Annotated[
             Tag("local_search_datatype_parser"),
         ],
         Annotated[
+            PipelineFunctionLocalSearchDatatypeSchemaMapper,
+            Tag("local_search_datatype_schema_mapper"),
+        ],
+        Annotated[
             PipelineFunctionLocalSearchRulesetRunner, Tag("local_search_ruleset_runner")
         ],
         Annotated[
@@ -366,6 +375,7 @@ PipelineFunctionConfInput = Annotated[
         Annotated[PipelineFunctionLookup, Tag("lookup")],
         Annotated[PipelineFunctionMask, Tag("mask")],
         Annotated[PipelineFunctionMetricsExport, Tag("metrics_export")],
+        Annotated[PipelineFunctionMetricsTimeRangeGate, Tag("metrics_time_range_gate")],
         Annotated[PipelineFunctionMvExpand, Tag("mv_expand")],
         Annotated[PipelineFunctionMvPull, Tag("mv_pull")],
         Annotated[PipelineFunctionNotificationPolicies, Tag("notification_policies")],
@@ -395,7 +405,6 @@ PipelineFunctionConfInput = Annotated[
         Annotated[PipelineFunctionStore, Tag("store")],
         Annotated[PipelineFunctionSuppress, Tag("suppress")],
         Annotated[PipelineFunctionTee, Tag("tee")],
-        Annotated[PipelineFunctionTrimTimestamp, Tag("trim_timestamp")],
         Annotated[PipelineFunctionUnion, Tag("union")],
         Annotated[PipelineFunctionUnroll, Tag("unroll")],
         Annotated[PipelineFunctionWindow, Tag("window")],

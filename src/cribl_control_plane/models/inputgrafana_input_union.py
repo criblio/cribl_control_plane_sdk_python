@@ -34,6 +34,8 @@ class InputGrafanaType2(str, Enum):
 
 
 class PrometheusAuth2TypedDict(TypedDict):
+    r"""Authentication settings for Prometheus Remote Write requests."""
+
     auth_type: NotRequired[AuthenticationTypeOptionsPrometheusAuth]
     r"""Remote Write authentication type"""
     username: NotRequired[str]
@@ -49,6 +51,8 @@ class PrometheusAuth2TypedDict(TypedDict):
 
 
 class PrometheusAuth2(BaseModel):
+    r"""Authentication settings for Prometheus Remote Write requests."""
+
     auth_type: Annotated[
         Optional[AuthenticationTypeOptionsPrometheusAuth],
         pydantic.Field(alias="authType"),
@@ -108,6 +112,8 @@ class PrometheusAuth2(BaseModel):
 
 
 class LokiAuth2TypedDict(TypedDict):
+    r"""Authentication settings for Loki requests."""
+
     auth_type: NotRequired[AuthenticationTypeOptionsLokiAuth]
     r"""Loki logs authentication type"""
     username: NotRequired[str]
@@ -123,6 +129,8 @@ class LokiAuth2TypedDict(TypedDict):
 
 
 class LokiAuth2(BaseModel):
+    r"""Authentication settings for Loki requests."""
+
     auth_type: Annotated[
         Optional[AuthenticationTypeOptionsLokiAuth], pydantic.Field(alias="authType")
     ] = None
@@ -190,7 +198,7 @@ class InputGrafanaGrafanaInput2TypedDict(TypedDict):
     loki_api: str
     r"""Absolute path on which to listen for Loki logs requests. Defaults to /loki/api/v1/push, which will (in this example) expand as: 'http://<your‑upstream‑URL>:<your‑port>/loki/api/v1/push'. Either this field or 'Remote Write API endpoint' must be configured."""
     id: NotRequired[str]
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -206,6 +214,7 @@ class InputGrafanaGrafanaInput2TypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     max_active_req: NotRequired[float]
@@ -215,7 +224,7 @@ class InputGrafanaGrafanaInput2TypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -233,11 +242,15 @@ class InputGrafanaGrafanaInput2TypedDict(TypedDict):
     prometheus_api: NotRequired[str]
     r"""Absolute path on which to listen for Grafana Agent's Remote Write requests. Defaults to /api/prom/push, which will expand as: 'http://<your‑upstream‑URL>:<your‑port>/api/prom/push'. Either this field or 'Logs API endpoint' must be configured."""
     prometheus_auth: NotRequired[PrometheusAuth2TypedDict]
+    r"""Authentication settings for Prometheus Remote Write requests."""
     loki_auth: NotRequired[LokiAuth2TypedDict]
+    r"""Authentication settings for Loki requests."""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -266,7 +279,7 @@ class InputGrafanaGrafanaInput2(BaseModel):
     r"""Absolute path on which to listen for Loki logs requests. Defaults to /loki/api/v1/push, which will (in this example) expand as: 'http://<your‑upstream‑URL>:<your‑port>/loki/api/v1/push'. Either this field or 'Remote Write API endpoint' must be configured."""
 
     id: Optional[str] = None
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -292,6 +305,7 @@ class InputGrafanaGrafanaInput2(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -314,7 +328,7 @@ class InputGrafanaGrafanaInput2(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -359,14 +373,21 @@ class InputGrafanaGrafanaInput2(BaseModel):
     prometheus_auth: Annotated[
         Optional[PrometheusAuth2], pydantic.Field(alias="prometheusAuth")
     ] = None
+    r"""Authentication settings for Prometheus Remote Write requests."""
 
     loki_auth: Annotated[Optional[LokiAuth2], pydantic.Field(alias="lokiAuth")] = None
+    r"""Authentication settings for Loki requests."""
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
+
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -428,6 +449,7 @@ class InputGrafanaGrafanaInput2(BaseModel):
                 "lokiAuth",
                 "metadata",
                 "description",
+                "captureHeadersField",
                 "__template_environment",
                 "__template_streamtags",
                 "__template_host",
@@ -457,6 +479,8 @@ class InputGrafanaType1(str, Enum):
 
 
 class PrometheusAuth1TypedDict(TypedDict):
+    r"""Authentication settings for Prometheus Remote Write requests."""
+
     auth_type: NotRequired[AuthenticationTypeOptionsPrometheusAuth]
     r"""Remote Write authentication type"""
     username: NotRequired[str]
@@ -472,6 +496,8 @@ class PrometheusAuth1TypedDict(TypedDict):
 
 
 class PrometheusAuth1(BaseModel):
+    r"""Authentication settings for Prometheus Remote Write requests."""
+
     auth_type: Annotated[
         Optional[AuthenticationTypeOptionsPrometheusAuth],
         pydantic.Field(alias="authType"),
@@ -531,6 +557,8 @@ class PrometheusAuth1(BaseModel):
 
 
 class LokiAuth1TypedDict(TypedDict):
+    r"""Authentication settings for Loki requests."""
+
     auth_type: NotRequired[AuthenticationTypeOptionsLokiAuth]
     r"""Loki logs authentication type"""
     username: NotRequired[str]
@@ -546,6 +574,8 @@ class LokiAuth1TypedDict(TypedDict):
 
 
 class LokiAuth1(BaseModel):
+    r"""Authentication settings for Loki requests."""
+
     auth_type: Annotated[
         Optional[AuthenticationTypeOptionsLokiAuth], pydantic.Field(alias="authType")
     ] = None
@@ -613,7 +643,7 @@ class InputGrafanaGrafanaInput1TypedDict(TypedDict):
     prometheus_api: str
     r"""Absolute path on which to listen for Grafana Agent's Remote Write requests. Defaults to /api/prom/push, which will expand as: 'http://<your‑upstream‑URL>:<your‑port>/api/prom/push'. Either this field or 'Logs API endpoint' must be configured."""
     id: NotRequired[str]
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -629,6 +659,7 @@ class InputGrafanaGrafanaInput1TypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     max_active_req: NotRequired[float]
@@ -638,7 +669,7 @@ class InputGrafanaGrafanaInput1TypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -656,11 +687,15 @@ class InputGrafanaGrafanaInput1TypedDict(TypedDict):
     loki_api: NotRequired[str]
     r"""Absolute path on which to listen for Loki logs requests. Defaults to /loki/api/v1/push, which will (in this example) expand as: 'http://<your‑upstream‑URL>:<your‑port>/loki/api/v1/push'. Either this field or 'Remote Write API endpoint' must be configured."""
     prometheus_auth: NotRequired[PrometheusAuth1TypedDict]
+    r"""Authentication settings for Prometheus Remote Write requests."""
     loki_auth: NotRequired[LokiAuth1TypedDict]
+    r"""Authentication settings for Loki requests."""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -689,7 +724,7 @@ class InputGrafanaGrafanaInput1(BaseModel):
     r"""Absolute path on which to listen for Grafana Agent's Remote Write requests. Defaults to /api/prom/push, which will expand as: 'http://<your‑upstream‑URL>:<your‑port>/api/prom/push'. Either this field or 'Logs API endpoint' must be configured."""
 
     id: Optional[str] = None
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -715,6 +750,7 @@ class InputGrafanaGrafanaInput1(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -737,7 +773,7 @@ class InputGrafanaGrafanaInput1(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -780,14 +816,21 @@ class InputGrafanaGrafanaInput1(BaseModel):
     prometheus_auth: Annotated[
         Optional[PrometheusAuth1], pydantic.Field(alias="prometheusAuth")
     ] = None
+    r"""Authentication settings for Prometheus Remote Write requests."""
 
     loki_auth: Annotated[Optional[LokiAuth1], pydantic.Field(alias="lokiAuth")] = None
+    r"""Authentication settings for Loki requests."""
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
+
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -849,6 +892,7 @@ class InputGrafanaGrafanaInput1(BaseModel):
                 "lokiAuth",
                 "metadata",
                 "description",
+                "captureHeadersField",
                 "__template_environment",
                 "__template_streamtags",
                 "__template_host",

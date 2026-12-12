@@ -42,7 +42,7 @@ class InputUpwindHecInputTypedDict(TypedDict):
     hec_api: str
     r"""Absolute path on which to listen for the Upwind HTTP Event Collector API requests. This input supports the /event endpoint."""
     id: NotRequired[str]
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -58,6 +58,7 @@ class InputUpwindHecInputTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     auth_tokens: NotRequired[List[AuthTokenConfInputCloudflareHecTypedDict]]
     r"""Shared secrets to be provided by any client (Authorization: <token>). If empty, unauthorized access is permitted."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
@@ -69,7 +70,7 @@ class InputUpwindHecInputTypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -94,6 +95,8 @@ class InputUpwindHecInputTypedDict(TypedDict):
     r"""Emit per-token (<prefix>.http.perToken) and summary (<prefix>.http.summary) request metrics"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -126,7 +129,7 @@ class InputUpwindHecInput(BaseModel):
     r"""Absolute path on which to listen for the Upwind HTTP Event Collector API requests. This input supports the /event endpoint."""
 
     id: Optional[str] = None
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -152,6 +155,7 @@ class InputUpwindHecInput(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     auth_tokens: Annotated[
         Optional[List[AuthTokenConfInputCloudflareHec]],
@@ -180,7 +184,7 @@ class InputUpwindHecInput(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -237,6 +241,11 @@ class InputUpwindHecInput(BaseModel):
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
+
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -309,6 +318,7 @@ class InputUpwindHecInput(BaseModel):
                 "accessControlAllowHeaders",
                 "emitTokenMetrics",
                 "description",
+                "captureHeadersField",
                 "__template_environment",
                 "__template_streamtags",
                 "__template_host",

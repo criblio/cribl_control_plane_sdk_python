@@ -29,6 +29,11 @@ class InputOpenTelemetryType(str, Enum):
     OPEN_TELEMETRY = "open_telemetry"
 
 
+class CaptureHeaders(str, Enum, metaclass=utils.OpenEnumMeta):
+    FALSE = "false"
+    TRUE = "true"
+
+
 class InputOpenTelemetryProtocol(str, Enum, metaclass=utils.OpenEnumMeta):
     r"""Select whether to leverage gRPC or HTTP for OpenTelemetry"""
 
@@ -73,6 +78,8 @@ class AuthMethodsExtAuthenticationType(str, Enum, metaclass=utils.OpenEnumMeta):
     BASIC = "basic"
     # Basic (credentials secret)
     BASIC_SECRET = "basicSecret"
+    # OAuth
+    OAUTH = "oauth"
 
 
 class AuthMethodsExtTypedDict(TypedDict):
@@ -94,6 +101,14 @@ class AuthMethodsExtTypedDict(TypedDict):
     r"""Password"""
     credentials_secret: NotRequired[str]
     r"""Select or create a secret that references your credentials"""
+    issuer: NotRequired[str]
+    r"""Expected token issuer (iss claim)"""
+    jwks_uri: NotRequired[str]
+    r"""URL of the JWKS endpoint used to fetch signing keys"""
+    audience: NotRequired[str]
+    r"""Expected token audience (aud claim)"""
+    scopes: NotRequired[List[str]]
+    r"""Scopes the token must grant (optional)"""
 
 
 class AuthMethodsExt(BaseModel):
@@ -128,6 +143,18 @@ class AuthMethodsExt(BaseModel):
     ] = None
     r"""Select or create a secret that references your credentials"""
 
+    issuer: Optional[str] = None
+    r"""Expected token issuer (iss claim)"""
+
+    jwks_uri: Annotated[Optional[str], pydantic.Field(alias="jwksUri")] = None
+    r"""URL of the JWKS endpoint used to fetch signing keys"""
+
+    audience: Optional[str] = None
+    r"""Expected token audience (aud claim)"""
+
+    scopes: Optional[List[str]] = None
+    r"""Scopes the token must grant (optional)"""
+
     @field_serializer("auth_type")
     def serialize_auth_type(self, value):
         if isinstance(value, str):
@@ -149,6 +176,10 @@ class AuthMethodsExt(BaseModel):
                 "username",
                 "password",
                 "credentialsSecret",
+                "issuer",
+                "jwksUri",
+                "audience",
+                "scopes",
             ]
         )
         serialized = handler(self)
@@ -173,7 +204,7 @@ class InputOpenTelemetryInputTypedDict(TypedDict):
     port: float
     r"""Port to listen on"""
     id: NotRequired[str]
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -189,12 +220,14 @@ class InputOpenTelemetryInputTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     max_active_req: NotRequired[float]
     r"""Maximum number of active requests allowed per Worker Process. Set to 0 for unlimited. Caution: Increasing the limit above the default value, or setting it to unlimited, may degrade performance and reduce throughput."""
     max_requests_per_socket: NotRequired[int]
     r"""Maximum number of requests per socket before @{product} instructs the client to close the connection. Default is 0 (unlimited)."""
+    capture_headers: NotRequired[CaptureHeaders]
     request_timeout: NotRequired[float]
     r"""How long to wait for an incoming request to complete before aborting it. Use 0 to disable."""
     socket_timeout: NotRequired[float]
@@ -218,13 +251,23 @@ class InputOpenTelemetryInputTypedDict(TypedDict):
     auth_type: NotRequired[InputOpenTelemetryAuthenticationType]
     r"""OpenTelemetry authentication type"""
     auth_methods_ext: NotRequired[List[AuthMethodsExtTypedDict]]
-    r"""Shared secrets to authenticate clients. Supports Bearer tokens and Basic auth. If empty, unauthenticated access is permitted."""
+    r"""Shared secrets to authenticate clients. Supports Bearer tokens, Basic auth, and OAuth (JWKS-backed JWT) methods. If empty, unauthenticated access is permitted."""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     max_active_cxn: NotRequired[float]
-    r"""Maximum number of active connections allowed per Worker Process. Use 0 for unlimited."""
+    r"""Maximum number of active connections allowed per Worker Process. Use 0 for unlimited. This does not limit concurrent HTTP/2 streams on a connection; use Maximum concurrent streams and Maximum message size for that bound."""
+    max_message_size_kb: NotRequired[float]
+    r"""Maximum size, in KB, of a single received gRPC message (OTLP export request). Requests exceeding this limit are rejected before processing. Compressed requests are checked against their decompressed size."""
+    max_concurrent_streams: NotRequired[float]
+    r"""Maximum number of concurrent HTTP/2 streams allowed on a single gRPC connection. Combined with Maximum message size, this bounds per-connection receive and decompress state. Active connection limit only bounds connections."""
+    max_connection_age_sec: NotRequired[float]
+    r"""Maximum time a gRPC connection may stay open, including while idle, before @{product} closes it and frees the slot for new clients. Use 0 for unlimited; maximum 86400 sec. (24 hours)."""
+    max_connection_age_grace_sec: NotRequired[float]
+    r"""After the maximum connection age is reached, how long @{product} waits for in-flight requests to complete before forcibly closing the connection. Only applies when Maximum connection age is not 0. Maximum 3600 sec. (1 hour)."""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     username: NotRequired[str]
     r"""Username"""
     password: NotRequired[str]
@@ -237,6 +280,18 @@ class InputOpenTelemetryInputTypedDict(TypedDict):
     r"""Select or create a stored text secret"""
     extract_logs: NotRequired[bool]
     r"""Enable to extract each incoming log record to a separate event"""
+    access_control_allow_origin: NotRequired[List[str]]
+    r"""HTTP origins allowed to send CORS requests (example: https://pivot.claude.ai). Supports wildcards. Leave empty to disable CORS. Note: IP allowlist/denylist rules are applied before CORS."""
+    access_control_allow_headers: NotRequired[List[str]]
+    r"""HTTP headers echoed in Access-Control-Allow-Headers on preflight. Use \"*\" to allow all headers. Leave empty to allow all requested headers from an allowed origin. Origin matching and authentication still apply."""
+    access_control_allow_methods: NotRequired[List[str]]
+    r"""HTTP methods echoed in Access-Control-Allow-Methods on preflight"""
+    access_control_expose_headers: NotRequired[List[str]]
+    r"""Headers the browser is allowed to access from the response"""
+    access_control_allow_credentials: NotRequired[bool]
+    r"""Include credentials in cross-origin requests. Cannot be used with wildcard origins."""
+    access_control_max_age: NotRequired[int]
+    r"""How long browsers should cache the preflight response, in whole seconds. Fractional values are invalid; browsers that cannot parse the header fall back to 5 seconds."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -249,6 +304,10 @@ class InputOpenTelemetryInputTypedDict(TypedDict):
     r"""Binds 'protocol' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'protocol' at runtime."""
     template_otlp_version: NotRequired[str]
     r"""Binds 'otlpVersion' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'otlpVersion' at runtime."""
+    template_access_control_allow_origin: NotRequired[str]
+    r"""Binds 'accessControlAllowOrigin' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'accessControlAllowOrigin' at runtime."""
+    template_access_control_allow_headers: NotRequired[str]
+    r"""Binds 'accessControlAllowHeaders' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'accessControlAllowHeaders' at runtime."""
 
 
 class InputOpenTelemetryInput(BaseModel):
@@ -262,7 +321,7 @@ class InputOpenTelemetryInput(BaseModel):
     r"""Port to listen on"""
 
     id: Optional[str] = None
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -288,6 +347,7 @@ class InputOpenTelemetryInput(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -301,6 +361,10 @@ class InputOpenTelemetryInput(BaseModel):
         Optional[int], pydantic.Field(alias="maxRequestsPerSocket")
     ] = None
     r"""Maximum number of requests per socket before @{product} instructs the client to close the connection. Default is 0 (unlimited)."""
+
+    capture_headers: Annotated[
+        Optional[CaptureHeaders], pydantic.Field(alias="captureHeaders")
+    ] = None
 
     request_timeout: Annotated[
         Optional[float], pydantic.Field(alias="requestTimeout")
@@ -358,7 +422,7 @@ class InputOpenTelemetryInput(BaseModel):
     auth_methods_ext: Annotated[
         Optional[List[AuthMethodsExt]], pydantic.Field(alias="authMethodsExt")
     ] = None
-    r"""Shared secrets to authenticate clients. Supports Bearer tokens and Basic auth. If empty, unauthenticated access is permitted."""
+    r"""Shared secrets to authenticate clients. Supports Bearer tokens, Basic auth, and OAuth (JWKS-backed JWT) methods. If empty, unauthenticated access is permitted."""
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
@@ -366,10 +430,35 @@ class InputOpenTelemetryInput(BaseModel):
     max_active_cxn: Annotated[Optional[float], pydantic.Field(alias="maxActiveCxn")] = (
         None
     )
-    r"""Maximum number of active connections allowed per Worker Process. Use 0 for unlimited."""
+    r"""Maximum number of active connections allowed per Worker Process. Use 0 for unlimited. This does not limit concurrent HTTP/2 streams on a connection; use Maximum concurrent streams and Maximum message size for that bound."""
+
+    max_message_size_kb: Annotated[
+        Optional[float], pydantic.Field(alias="maxMessageSizeKB")
+    ] = None
+    r"""Maximum size, in KB, of a single received gRPC message (OTLP export request). Requests exceeding this limit are rejected before processing. Compressed requests are checked against their decompressed size."""
+
+    max_concurrent_streams: Annotated[
+        Optional[float], pydantic.Field(alias="maxConcurrentStreams")
+    ] = None
+    r"""Maximum number of concurrent HTTP/2 streams allowed on a single gRPC connection. Combined with Maximum message size, this bounds per-connection receive and decompress state. Active connection limit only bounds connections."""
+
+    max_connection_age_sec: Annotated[
+        Optional[float], pydantic.Field(alias="maxConnectionAgeSec")
+    ] = None
+    r"""Maximum time a gRPC connection may stay open, including while idle, before @{product} closes it and frees the slot for new clients. Use 0 for unlimited; maximum 86400 sec. (24 hours)."""
+
+    max_connection_age_grace_sec: Annotated[
+        Optional[float], pydantic.Field(alias="maxConnectionAgeGraceSec")
+    ] = None
+    r"""After the maximum connection age is reached, how long @{product} waits for in-flight requests to complete before forcibly closing the connection. Only applies when Maximum connection age is not 0. Maximum 3600 sec. (1 hour)."""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
+
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
 
     username: Optional[str] = None
     r"""Username"""
@@ -390,6 +479,36 @@ class InputOpenTelemetryInput(BaseModel):
 
     extract_logs: Annotated[Optional[bool], pydantic.Field(alias="extractLogs")] = None
     r"""Enable to extract each incoming log record to a separate event"""
+
+    access_control_allow_origin: Annotated[
+        Optional[List[str]], pydantic.Field(alias="accessControlAllowOrigin")
+    ] = None
+    r"""HTTP origins allowed to send CORS requests (example: https://pivot.claude.ai). Supports wildcards. Leave empty to disable CORS. Note: IP allowlist/denylist rules are applied before CORS."""
+
+    access_control_allow_headers: Annotated[
+        Optional[List[str]], pydantic.Field(alias="accessControlAllowHeaders")
+    ] = None
+    r"""HTTP headers echoed in Access-Control-Allow-Headers on preflight. Use \"*\" to allow all headers. Leave empty to allow all requested headers from an allowed origin. Origin matching and authentication still apply."""
+
+    access_control_allow_methods: Annotated[
+        Optional[List[str]], pydantic.Field(alias="accessControlAllowMethods")
+    ] = None
+    r"""HTTP methods echoed in Access-Control-Allow-Methods on preflight"""
+
+    access_control_expose_headers: Annotated[
+        Optional[List[str]], pydantic.Field(alias="accessControlExposeHeaders")
+    ] = None
+    r"""Headers the browser is allowed to access from the response"""
+
+    access_control_allow_credentials: Annotated[
+        Optional[bool], pydantic.Field(alias="accessControlAllowCredentials")
+    ] = None
+    r"""Include credentials in cross-origin requests. Cannot be used with wildcard origins."""
+
+    access_control_max_age: Annotated[
+        Optional[int], pydantic.Field(alias="accessControlMaxAge")
+    ] = None
+    r"""How long browsers should cache the preflight response, in whole seconds. Fractional values are invalid; browsers that cannot parse the header fall back to 5 seconds."""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -420,6 +539,25 @@ class InputOpenTelemetryInput(BaseModel):
         Optional[str], pydantic.Field(alias="__template_otlpVersion")
     ] = None
     r"""Binds 'otlpVersion' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'otlpVersion' at runtime."""
+
+    template_access_control_allow_origin: Annotated[
+        Optional[str], pydantic.Field(alias="__template_accessControlAllowOrigin")
+    ] = None
+    r"""Binds 'accessControlAllowOrigin' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'accessControlAllowOrigin' at runtime."""
+
+    template_access_control_allow_headers: Annotated[
+        Optional[str], pydantic.Field(alias="__template_accessControlAllowHeaders")
+    ] = None
+    r"""Binds 'accessControlAllowHeaders' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'accessControlAllowHeaders' at runtime."""
+
+    @field_serializer("capture_headers")
+    def serialize_capture_headers(self, value):
+        if isinstance(value, str):
+            try:
+                return models.CaptureHeaders(value)
+            except ValueError:
+                return value
+        return value
 
     @field_serializer("protocol")
     def serialize_protocol(self, value):
@@ -464,6 +602,7 @@ class InputOpenTelemetryInput(BaseModel):
                 "tls",
                 "maxActiveReq",
                 "maxRequestsPerSocket",
+                "captureHeaders",
                 "requestTimeout",
                 "socketTimeout",
                 "keepAliveTimeout",
@@ -478,19 +617,32 @@ class InputOpenTelemetryInput(BaseModel):
                 "authMethodsExt",
                 "metadata",
                 "maxActiveCxn",
+                "maxMessageSizeKB",
+                "maxConcurrentStreams",
+                "maxConnectionAgeSec",
+                "maxConnectionAgeGraceSec",
                 "description",
+                "captureHeadersField",
                 "username",
                 "password",
                 "token",
                 "credentialsSecret",
                 "textSecret",
                 "extractLogs",
+                "accessControlAllowOrigin",
+                "accessControlAllowHeaders",
+                "accessControlAllowMethods",
+                "accessControlExposeHeaders",
+                "accessControlAllowCredentials",
+                "accessControlMaxAge",
                 "__template_environment",
                 "__template_streamtags",
                 "__template_host",
                 "__template_port",
                 "__template_protocol",
                 "__template_otlpVersion",
+                "__template_accessControlAllowOrigin",
+                "__template_accessControlAllowHeaders",
             ]
         )
         serialized = handler(self)

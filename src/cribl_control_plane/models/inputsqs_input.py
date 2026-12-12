@@ -8,6 +8,10 @@ from .connectionconfinputcollection import (
     ConnectionConfInputCollection,
     ConnectionConfInputCollectionTypedDict,
 )
+from .eventtypediscoverytype import (
+    EventTypeDiscoveryType,
+    EventTypeDiscoveryTypeTypedDict,
+)
 from .metadataconfinputcollection import (
     MetadataConfInputCollection,
     MetadataConfInputCollectionTypedDict,
@@ -40,7 +44,7 @@ class InputSqsInputTypedDict(TypedDict):
     queue_type: InputSqsQueueType
     r"""The queue type used (or created)"""
     id: NotRequired[str]
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -56,6 +60,7 @@ class InputSqsInputTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     aws_account_id: NotRequired[str]
     r"""SQS queue owner's AWS account ID. Leave empty if SQS queue is in same AWS account."""
     create_queue: NotRequired[bool]
@@ -88,6 +93,10 @@ class InputSqsInputTypedDict(TypedDict):
     r"""Fields to add to events from this input"""
     poll_timeout: NotRequired[float]
     r"""How long to wait for events before trying polling again. The lower the number the higher the AWS bill. The higher the number the longer it will take for the source to react to configuration changes and system restarts."""
+    auto_parse: NotRequired[bool]
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+    event_discovery: NotRequired[EventTypeDiscoveryTypeTypedDict]
+    r"""Event type discovery settings for this Source"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
     aws_api_key: NotRequired[str]
@@ -131,7 +140,7 @@ class InputSqsInput(BaseModel):
     r"""The queue type used (or created)"""
 
     id: Optional[str] = None
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -157,6 +166,7 @@ class InputSqsInput(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     aws_account_id: Annotated[Optional[str], pydantic.Field(alias="awsAccountId")] = (
         None
@@ -226,6 +236,14 @@ class InputSqsInput(BaseModel):
 
     poll_timeout: Annotated[Optional[float], pydantic.Field(alias="pollTimeout")] = None
     r"""How long to wait for events before trying polling again. The lower the number the higher the AWS bill. The higher the number the longer it will take for the source to react to configuration changes and system restarts."""
+
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+
+    event_discovery: Annotated[
+        Optional[EventTypeDiscoveryType], pydantic.Field(alias="eventDiscovery")
+    ] = None
+    r"""Event type discovery settings for this Source"""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
@@ -343,6 +361,8 @@ class InputSqsInput(BaseModel):
                 "visibilityTimeout",
                 "metadata",
                 "pollTimeout",
+                "autoParse",
+                "eventDiscovery",
                 "description",
                 "awsApiKey",
                 "awsSecret",

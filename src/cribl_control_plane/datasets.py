@@ -6,7 +6,8 @@ from cribl_control_plane._hooks import HookContext
 from cribl_control_plane.types import OptionalNullable, UNSET
 from cribl_control_plane.utils import get_security_from_env
 from cribl_control_plane.utils.unmarshal_json_response import unmarshal_json_response
-from typing import Any, Iterable, List, Mapping, Optional, Union
+from jsonpath import JSONPath
+from typing import Any, Awaitable, Dict, Iterable, List, Mapping, Optional, Union
 
 
 class Datasets(BaseSDK):
@@ -15,18 +16,26 @@ class Datasets(BaseSDK):
         *,
         lake_id: str,
         storage_location_id: Optional[str] = None,
-        format_: Optional[models.GetCriblLakeDatasetByLakeIDFormat] = None,
+        format_: Optional[models.DatasetFormatFilter] = None,
         exclude_ddss: Optional[bool] = None,
         exclude_netskope: Optional[bool] = None,
         exclude_deleted: Optional[bool] = None,
         exclude_internal: Optional[bool] = None,
         exclude_byos: Optional[bool] = None,
         include_metrics: Optional[bool] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+        order_by: Optional[str] = None,
+        order_dir: Optional[str] = None,
+        name: Optional[str] = None,
+        name_contains: Optional[str] = None,
+        provider_path_contains: Optional[str] = None,
+        description_contains: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CountedCriblLakeDataset:
+    ) -> Optional[models.GetCriblLakeDatasetByLakeIDResponse]:
         r"""List all Lake Datasets (Cribl.Cloud only)
 
         Get a list of all Lake Datasets in the specified Lake (Cribl.Cloud only).
@@ -40,6 +49,14 @@ class Datasets(BaseSDK):
         :param exclude_internal: Exclude internal datasets (those with IDs starting with <code>cribl_</code>) from the response.
         :param exclude_byos: Exclude BYOS (Bring Your Own Storage) datasets from the response.
         :param include_metrics: Set to <code>true</code> to include storage metrics for each Lake Dataset. Otherwise, <code>false</code> (default). Requires a Cribl Lake metrics license.
+        :param offset: Starting point for catalog-backed pagination. Requires <code>limit</code>.
+        :param limit: Page size for catalog-backed pagination. Requires <code>offset</code>.
+        :param order_by: Catalog sort field when paginating: <code>name</code>, <code>createdAt</code>, <code>updatedAt</code>, <code>providerPath</code>, <code>type</code>, or <code>retentionPeriodInDays</code>. Defaults to <code>name</code>.
+        :param order_dir: Sort direction when paginating: <code>asc</code> or <code>desc</code>. Defaults to <code>asc</code>.
+        :param name: Exact dataset name match (catalog path, with pagination).
+        :param name_contains: Case-insensitive substring match on dataset name (catalog path, with pagination).
+        :param provider_path_contains: Case-insensitive substring match on provider path (catalog path, with pagination).
+        :param description_contains: Case-insensitive substring match on description (catalog path, with pagination).
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -65,6 +82,14 @@ class Datasets(BaseSDK):
             exclude_internal=exclude_internal,
             exclude_byos=exclude_byos,
             include_metrics=include_metrics,
+            offset=offset,
+            limit=limit,
+            order_by=order_by,
+            order_dir=order_dir,
+            name=name,
+            name_contains=name_contains,
+            provider_path_contains=provider_path_contains,
+            description_contains=description_contains,
         )
 
         req = self._build_request(
@@ -105,19 +130,72 @@ class Datasets(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
+                tags=["lake"],
+                extensions={
+                    "x-cribl-api-context": ["leader"],
+                    "x-cribl-availability": "cloud",
+                    "x-cribl-internal": False,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
             retry_config=retry_config,
         )
 
+        def next_func() -> Optional[models.GetCriblLakeDatasetByLakeIDResponse]:
+            body = utils.unmarshal_json(http_res.text, Union[Dict[Any, Any], List[Any]])
+
+            offset = request.offset if isinstance(request.offset, int) else 0
+
+            if not http_res.text:
+                return None
+            results = JSONPath("$.items").parse(body)
+            if len(results) == 0 or len(results[0]) == 0:
+                return None
+            limit_ = request.limit if isinstance(request.limit, int) else 0
+            if len(results[0]) < limit_:
+                return None
+            next_offset = offset + len(results[0])
+
+            return self.list(
+                lake_id=lake_id,
+                storage_location_id=storage_location_id,
+                format_=format_,
+                exclude_ddss=exclude_ddss,
+                exclude_netskope=exclude_netskope,
+                exclude_deleted=exclude_deleted,
+                exclude_internal=exclude_internal,
+                exclude_byos=exclude_byos,
+                include_metrics=include_metrics,
+                offset=next_offset,
+                limit=limit,
+                order_by=order_by,
+                order_dir=order_dir,
+                name=name,
+                name_contains=name_contains,
+                provider_path_contains=provider_path_contains,
+                description_contains=description_contains,
+                retries=retries,
+                server_url=server_url,
+                timeout_ms=timeout_ms,
+                http_headers=http_headers,
+            )
+
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CountedCriblLakeDataset, http_res)
+            return models.GetCriblLakeDatasetByLakeIDResponse(
+                result=unmarshal_json_response(
+                    models.PaginatedCriblLakeDataset, http_res
+                ),
+                next=next_func,
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorData, http_res)
+            raise errors.Error(response_data, http_res)
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["401", "4XX"], "*"):
+        if utils.match_response(http_res, ["400", "403", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -131,18 +209,26 @@ class Datasets(BaseSDK):
         *,
         lake_id: str,
         storage_location_id: Optional[str] = None,
-        format_: Optional[models.GetCriblLakeDatasetByLakeIDFormat] = None,
+        format_: Optional[models.DatasetFormatFilter] = None,
         exclude_ddss: Optional[bool] = None,
         exclude_netskope: Optional[bool] = None,
         exclude_deleted: Optional[bool] = None,
         exclude_internal: Optional[bool] = None,
         exclude_byos: Optional[bool] = None,
         include_metrics: Optional[bool] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+        order_by: Optional[str] = None,
+        order_dir: Optional[str] = None,
+        name: Optional[str] = None,
+        name_contains: Optional[str] = None,
+        provider_path_contains: Optional[str] = None,
+        description_contains: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CountedCriblLakeDataset:
+    ) -> Optional[models.GetCriblLakeDatasetByLakeIDResponse]:
         r"""List all Lake Datasets (Cribl.Cloud only)
 
         Get a list of all Lake Datasets in the specified Lake (Cribl.Cloud only).
@@ -156,6 +242,14 @@ class Datasets(BaseSDK):
         :param exclude_internal: Exclude internal datasets (those with IDs starting with <code>cribl_</code>) from the response.
         :param exclude_byos: Exclude BYOS (Bring Your Own Storage) datasets from the response.
         :param include_metrics: Set to <code>true</code> to include storage metrics for each Lake Dataset. Otherwise, <code>false</code> (default). Requires a Cribl Lake metrics license.
+        :param offset: Starting point for catalog-backed pagination. Requires <code>limit</code>.
+        :param limit: Page size for catalog-backed pagination. Requires <code>offset</code>.
+        :param order_by: Catalog sort field when paginating: <code>name</code>, <code>createdAt</code>, <code>updatedAt</code>, <code>providerPath</code>, <code>type</code>, or <code>retentionPeriodInDays</code>. Defaults to <code>name</code>.
+        :param order_dir: Sort direction when paginating: <code>asc</code> or <code>desc</code>. Defaults to <code>asc</code>.
+        :param name: Exact dataset name match (catalog path, with pagination).
+        :param name_contains: Case-insensitive substring match on dataset name (catalog path, with pagination).
+        :param provider_path_contains: Case-insensitive substring match on provider path (catalog path, with pagination).
+        :param description_contains: Case-insensitive substring match on description (catalog path, with pagination).
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -181,6 +275,14 @@ class Datasets(BaseSDK):
             exclude_internal=exclude_internal,
             exclude_byos=exclude_byos,
             include_metrics=include_metrics,
+            offset=offset,
+            limit=limit,
+            order_by=order_by,
+            order_dir=order_dir,
+            name=name,
+            name_contains=name_contains,
+            provider_path_contains=provider_path_contains,
+            description_contains=description_contains,
         )
 
         req = self._build_request_async(
@@ -221,19 +323,77 @@ class Datasets(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
+                tags=["lake"],
+                extensions={
+                    "x-cribl-api-context": ["leader"],
+                    "x-cribl-availability": "cloud",
+                    "x-cribl-internal": False,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
             retry_config=retry_config,
         )
 
+        def next_func() -> (
+            Awaitable[Optional[models.GetCriblLakeDatasetByLakeIDResponse]]
+        ):
+            body = utils.unmarshal_json(http_res.text, Union[Dict[Any, Any], List[Any]])
+
+            async def empty_result():
+                return None
+
+            offset = request.offset if isinstance(request.offset, int) else 0
+
+            if not http_res.text:
+                return empty_result()
+            results = JSONPath("$.items").parse(body)
+            if len(results) == 0 or len(results[0]) == 0:
+                return empty_result()
+            limit_ = request.limit if isinstance(request.limit, int) else 0
+            if len(results[0]) < limit_:
+                return empty_result()
+            next_offset = offset + len(results[0])
+
+            return self.list_async(
+                lake_id=lake_id,
+                storage_location_id=storage_location_id,
+                format_=format_,
+                exclude_ddss=exclude_ddss,
+                exclude_netskope=exclude_netskope,
+                exclude_deleted=exclude_deleted,
+                exclude_internal=exclude_internal,
+                exclude_byos=exclude_byos,
+                include_metrics=include_metrics,
+                offset=next_offset,
+                limit=limit,
+                order_by=order_by,
+                order_dir=order_dir,
+                name=name,
+                name_contains=name_contains,
+                provider_path_contains=provider_path_contains,
+                description_contains=description_contains,
+                retries=retries,
+                server_url=server_url,
+                timeout_ms=timeout_ms,
+                http_headers=http_headers,
+            )
+
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CountedCriblLakeDataset, http_res)
+            return models.GetCriblLakeDatasetByLakeIDResponse(
+                result=unmarshal_json_response(
+                    models.PaginatedCriblLakeDataset, http_res
+                ),
+                next=next_func,
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorData, http_res)
+            raise errors.Error(response_data, http_res)
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["401", "4XX"], "*"):
+        if utils.match_response(http_res, ["400", "403", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -259,6 +419,7 @@ class Datasets(BaseSDK):
         metrics: Optional[
             Union[models.LakeDatasetMetrics, models.LakeDatasetMetricsTypedDict]
         ] = None,
+        provider_path: Optional[str] = None,
         retention_period_in_days: Optional[int] = None,
         search_config: Optional[
             Union[
@@ -273,11 +434,11 @@ class Datasets(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.CountedCriblLakeDataset:
-        r"""Create a Lake Dataset (Cribl.Cloud only)
+        r"""Create Lake Datasets (Cribl.Cloud only)
 
-        Create a new Lake Dataset in the specified Lake (Cribl.Cloud only).
+        Creates one or more Lake Datasets in the specified Lake in a single transaction (Cribl.Cloud only). Send a single Lake Dataset object to create just one, or an array to bulk-create multiple. When an array is sent, the response is <code>{ items, errors }</code> — <code>items</code> contains the successfully created Lake Datasets, and <code>errors</code> contains an entry (<code>{ id, reason }</code>) for each Lake Dataset that failed validation, so a per-item failure does not fail the rest of the batch. In v2, the <code>Location</code> response header is returned only when a single Lake Dataset object is created; an array request creates multiple resources and omits it.
 
-        :param lake_id: The <code>id</code> of the Lake to create the Lake Dataset in.
+        :param lake_id: The <code>id</code> of the Lake to create the Lake Datasets in.
         :param id: Unique identifier for the Dataset.
         :param accelerated_fields: Accelerated fields for the Dataset. Data is partitioned by these fields in storage to improve query performance.
         :param bucket_name: Name of the legacy Cribl Lake bucket that backs the Dataset. Mutually exclusive with <code>storageLocationId</code>.
@@ -287,6 +448,7 @@ class Datasets(BaseSDK):
         :param format_: Storage format used for data persisted in the Dataset.
         :param http_da_used: If <code>true</code>, the Dataset is used by Direct Access HTTP. Otherwise, <code>false</code>.
         :param metrics:
+        :param provider_path: Storage path within the provider (for example an S3 prefix or Azure container). Independent of <code>id</code> for catalog-backed Datasets so name reuse after delete cannot collide with lingering object-storage data. When omitted, <code>id</code> is the storage path (legacy YAML Datasets).
         :param retention_period_in_days: Dataset retention period, in days.
         :param search_config:
         :param storage_class: Storage class used for objects written to the Dataset.
@@ -325,6 +487,7 @@ class Datasets(BaseSDK):
                 metrics=utils.get_pydantic_model(
                     metrics, Optional[models.LakeDatasetMetrics]
                 ),
+                provider_path=provider_path,
                 retention_period_in_days=retention_period_in_days,
                 search_config=utils.get_pydantic_model(
                     search_config, Optional[models.LakeDatasetSearchConfig]
@@ -380,6 +543,12 @@ class Datasets(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
+                tags=["lake"],
+                extensions={
+                    "x-cribl-api-context": ["leader"],
+                    "x-cribl-availability": "cloud",
+                    "x-cribl-internal": False,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -387,12 +556,15 @@ class Datasets(BaseSDK):
         )
 
         response_data: Any = None
-        if utils.match_response(http_res, "200", "application/json"):
+        if utils.match_response(http_res, "201", "application/json"):
             return unmarshal_json_response(models.CountedCriblLakeDataset, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorData, http_res)
+            raise errors.Error(response_data, http_res)
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["401", "4XX"], "*"):
+        if utils.match_response(http_res, ["400", "403", "422", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -418,6 +590,7 @@ class Datasets(BaseSDK):
         metrics: Optional[
             Union[models.LakeDatasetMetrics, models.LakeDatasetMetricsTypedDict]
         ] = None,
+        provider_path: Optional[str] = None,
         retention_period_in_days: Optional[int] = None,
         search_config: Optional[
             Union[
@@ -432,11 +605,11 @@ class Datasets(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.CountedCriblLakeDataset:
-        r"""Create a Lake Dataset (Cribl.Cloud only)
+        r"""Create Lake Datasets (Cribl.Cloud only)
 
-        Create a new Lake Dataset in the specified Lake (Cribl.Cloud only).
+        Creates one or more Lake Datasets in the specified Lake in a single transaction (Cribl.Cloud only). Send a single Lake Dataset object to create just one, or an array to bulk-create multiple. When an array is sent, the response is <code>{ items, errors }</code> — <code>items</code> contains the successfully created Lake Datasets, and <code>errors</code> contains an entry (<code>{ id, reason }</code>) for each Lake Dataset that failed validation, so a per-item failure does not fail the rest of the batch. In v2, the <code>Location</code> response header is returned only when a single Lake Dataset object is created; an array request creates multiple resources and omits it.
 
-        :param lake_id: The <code>id</code> of the Lake to create the Lake Dataset in.
+        :param lake_id: The <code>id</code> of the Lake to create the Lake Datasets in.
         :param id: Unique identifier for the Dataset.
         :param accelerated_fields: Accelerated fields for the Dataset. Data is partitioned by these fields in storage to improve query performance.
         :param bucket_name: Name of the legacy Cribl Lake bucket that backs the Dataset. Mutually exclusive with <code>storageLocationId</code>.
@@ -446,6 +619,7 @@ class Datasets(BaseSDK):
         :param format_: Storage format used for data persisted in the Dataset.
         :param http_da_used: If <code>true</code>, the Dataset is used by Direct Access HTTP. Otherwise, <code>false</code>.
         :param metrics:
+        :param provider_path: Storage path within the provider (for example an S3 prefix or Azure container). Independent of <code>id</code> for catalog-backed Datasets so name reuse after delete cannot collide with lingering object-storage data. When omitted, <code>id</code> is the storage path (legacy YAML Datasets).
         :param retention_period_in_days: Dataset retention period, in days.
         :param search_config:
         :param storage_class: Storage class used for objects written to the Dataset.
@@ -484,6 +658,7 @@ class Datasets(BaseSDK):
                 metrics=utils.get_pydantic_model(
                     metrics, Optional[models.LakeDatasetMetrics]
                 ),
+                provider_path=provider_path,
                 retention_period_in_days=retention_period_in_days,
                 search_config=utils.get_pydantic_model(
                     search_config, Optional[models.LakeDatasetSearchConfig]
@@ -539,6 +714,12 @@ class Datasets(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
+                tags=["lake"],
+                extensions={
+                    "x-cribl-api-context": ["leader"],
+                    "x-cribl-availability": "cloud",
+                    "x-cribl-internal": False,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -546,12 +727,15 @@ class Datasets(BaseSDK):
         )
 
         response_data: Any = None
-        if utils.match_response(http_res, "200", "application/json"):
+        if utils.match_response(http_res, "201", "application/json"):
             return unmarshal_json_response(models.CountedCriblLakeDataset, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorData, http_res)
+            raise errors.Error(response_data, http_res)
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["401", "4XX"], "*"):
+        if utils.match_response(http_res, ["400", "403", "422", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -637,6 +821,12 @@ class Datasets(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
+                tags=["lake"],
+                extensions={
+                    "x-cribl-api-context": ["leader"],
+                    "x-cribl-availability": "cloud",
+                    "x-cribl-internal": False,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -646,10 +836,13 @@ class Datasets(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CountedCriblLakeDataset, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorData, http_res)
+            raise errors.Error(response_data, http_res)
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["401", "4XX"], "*"):
+        if utils.match_response(http_res, ["403", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -735,6 +928,12 @@ class Datasets(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
+                tags=["lake"],
+                extensions={
+                    "x-cribl-api-context": ["leader"],
+                    "x-cribl-availability": "cloud",
+                    "x-cribl-internal": False,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -744,10 +943,13 @@ class Datasets(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CountedCriblLakeDataset, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorData, http_res)
+            raise errors.Error(response_data, http_res)
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["401", "4XX"], "*"):
+        if utils.match_response(http_res, ["403", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -774,6 +976,7 @@ class Datasets(BaseSDK):
         metrics: Optional[
             Union[models.LakeDatasetMetrics, models.LakeDatasetMetricsTypedDict]
         ] = None,
+        provider_path: Optional[str] = None,
         retention_period_in_days: Optional[int] = None,
         search_config: Optional[
             Union[
@@ -790,7 +993,7 @@ class Datasets(BaseSDK):
     ) -> models.CountedCriblLakeDataset:
         r"""Update a Lake Dataset (Cribl.Cloud only)
 
-        Update the specified Lake Dataset in the specified Lake (Cribl.Cloud only).
+        Update the specified Lake Dataset in the specified Lake (Cribl.Cloud only). Explicitly selecting Search v2 requires an Enterprise license and Search v2 enablement; an update that omits the search version repairs an existing unavailable v2 configuration to v1 where supported.
 
         :param lake_id: The <code>id</code> of the Lake that contains the Lake Dataset to update.
         :param id_param: The <code>id</code> of the Lake Dataset to update.
@@ -803,6 +1006,7 @@ class Datasets(BaseSDK):
         :param http_da_used: If <code>true</code>, the Dataset is used by Direct Access HTTP. Otherwise, <code>false</code>.
         :param id: Unique identifier for the Dataset. Optional; the path parameter <code>id</code> is authoritative.
         :param metrics:
+        :param provider_path: Storage path within the provider (for example an S3 prefix or Azure container). Independent of <code>id</code> for catalog-backed Datasets so name reuse after delete cannot collide with lingering object-storage data. When omitted, <code>id</code> is the storage path (legacy YAML Datasets).
         :param retention_period_in_days: Dataset retention period, in days.
         :param search_config:
         :param storage_class: Storage class used for objects written to the Dataset.
@@ -842,6 +1046,7 @@ class Datasets(BaseSDK):
                 metrics=utils.get_pydantic_model(
                     metrics, Optional[models.LakeDatasetMetrics]
                 ),
+                provider_path=provider_path,
                 retention_period_in_days=retention_period_in_days,
                 search_config=utils.get_pydantic_model(
                     search_config, Optional[models.LakeDatasetSearchConfig]
@@ -897,6 +1102,12 @@ class Datasets(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
+                tags=["lake"],
+                extensions={
+                    "x-cribl-api-context": ["leader"],
+                    "x-cribl-availability": "cloud",
+                    "x-cribl-internal": False,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -906,10 +1117,13 @@ class Datasets(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CountedCriblLakeDataset, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorData, http_res)
+            raise errors.Error(response_data, http_res)
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["401", "4XX"], "*"):
+        if utils.match_response(http_res, ["400", "403", "404", "409", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -936,6 +1150,7 @@ class Datasets(BaseSDK):
         metrics: Optional[
             Union[models.LakeDatasetMetrics, models.LakeDatasetMetricsTypedDict]
         ] = None,
+        provider_path: Optional[str] = None,
         retention_period_in_days: Optional[int] = None,
         search_config: Optional[
             Union[
@@ -952,7 +1167,7 @@ class Datasets(BaseSDK):
     ) -> models.CountedCriblLakeDataset:
         r"""Update a Lake Dataset (Cribl.Cloud only)
 
-        Update the specified Lake Dataset in the specified Lake (Cribl.Cloud only).
+        Update the specified Lake Dataset in the specified Lake (Cribl.Cloud only). Explicitly selecting Search v2 requires an Enterprise license and Search v2 enablement; an update that omits the search version repairs an existing unavailable v2 configuration to v1 where supported.
 
         :param lake_id: The <code>id</code> of the Lake that contains the Lake Dataset to update.
         :param id_param: The <code>id</code> of the Lake Dataset to update.
@@ -965,6 +1180,7 @@ class Datasets(BaseSDK):
         :param http_da_used: If <code>true</code>, the Dataset is used by Direct Access HTTP. Otherwise, <code>false</code>.
         :param id: Unique identifier for the Dataset. Optional; the path parameter <code>id</code> is authoritative.
         :param metrics:
+        :param provider_path: Storage path within the provider (for example an S3 prefix or Azure container). Independent of <code>id</code> for catalog-backed Datasets so name reuse after delete cannot collide with lingering object-storage data. When omitted, <code>id</code> is the storage path (legacy YAML Datasets).
         :param retention_period_in_days: Dataset retention period, in days.
         :param search_config:
         :param storage_class: Storage class used for objects written to the Dataset.
@@ -1004,6 +1220,7 @@ class Datasets(BaseSDK):
                 metrics=utils.get_pydantic_model(
                     metrics, Optional[models.LakeDatasetMetrics]
                 ),
+                provider_path=provider_path,
                 retention_period_in_days=retention_period_in_days,
                 search_config=utils.get_pydantic_model(
                     search_config, Optional[models.LakeDatasetSearchConfig]
@@ -1059,6 +1276,12 @@ class Datasets(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
+                tags=["lake"],
+                extensions={
+                    "x-cribl-api-context": ["leader"],
+                    "x-cribl-availability": "cloud",
+                    "x-cribl-internal": False,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1068,10 +1291,13 @@ class Datasets(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CountedCriblLakeDataset, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorData, http_res)
+            raise errors.Error(response_data, http_res)
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["401", "4XX"], "*"):
+        if utils.match_response(http_res, ["400", "403", "404", "409", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -1154,6 +1380,12 @@ class Datasets(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
+                tags=["lake"],
+                extensions={
+                    "x-cribl-api-context": ["leader"],
+                    "x-cribl-availability": "cloud",
+                    "x-cribl-internal": False,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1163,10 +1395,13 @@ class Datasets(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CountedCriblLakeDataset, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorData, http_res)
+            raise errors.Error(response_data, http_res)
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["401", "4XX"], "*"):
+        if utils.match_response(http_res, ["400", "403", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -1249,6 +1484,12 @@ class Datasets(BaseSDK):
                 security_source=get_security_from_env(
                     self.sdk_configuration.security, models.Security
                 ),
+                tags=["lake"],
+                extensions={
+                    "x-cribl-api-context": ["leader"],
+                    "x-cribl-availability": "cloud",
+                    "x-cribl-internal": False,
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1258,10 +1499,13 @@ class Datasets(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CountedCriblLakeDataset, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorData, http_res)
+            raise errors.Error(response_data, http_res)
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["401", "4XX"], "*"):
+        if utils.match_response(http_res, ["400", "403", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):

@@ -34,6 +34,8 @@ class CriblLakeDatasetTypedDict(TypedDict):
     http_da_used: NotRequired[bool]
     r"""If <code>true</code>, the Dataset is used by Direct Access HTTP. Otherwise, <code>false</code>."""
     metrics: NotRequired[LakeDatasetMetricsTypedDict]
+    provider_path: NotRequired[str]
+    r"""Storage path within the provider (for example an S3 prefix or Azure container). Independent of <code>id</code> for catalog-backed Datasets so name reuse after delete cannot collide with lingering object-storage data. When omitted, <code>id</code> is the storage path (legacy YAML Datasets)."""
     retention_period_in_days: NotRequired[int]
     r"""Dataset retention period, in days."""
     search_config: NotRequired[LakeDatasetSearchConfigTypedDict]
@@ -78,6 +80,9 @@ class CriblLakeDataset(BaseModel):
     r"""If <code>true</code>, the Dataset is used by Direct Access HTTP. Otherwise, <code>false</code>."""
 
     metrics: Optional[LakeDatasetMetrics] = None
+
+    provider_path: Annotated[Optional[str], pydantic.Field(alias="providerPath")] = None
+    r"""Storage path within the provider (for example an S3 prefix or Azure container). Independent of <code>id</code> for catalog-backed Datasets so name reuse after delete cannot collide with lingering object-storage data. When omitted, <code>id</code> is the storage path (legacy YAML Datasets)."""
 
     retention_period_in_days: Annotated[
         Optional[int], pydantic.Field(alias="retentionPeriodInDays")
@@ -132,6 +137,7 @@ class CriblLakeDataset(BaseModel):
                 "format",
                 "httpDAUsed",
                 "metrics",
+                "providerPath",
                 "retentionPeriodInDays",
                 "searchConfig",
                 "storageClass",

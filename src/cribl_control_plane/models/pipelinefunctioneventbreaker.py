@@ -31,9 +31,9 @@ class EventBreakerExistingOrNewExistingExistingOrNew(
 ):
     r"""Whether to use an existing event breaker ruleset or create a new one inline."""
 
-    # Use Existing
+    # Use existing
     EXISTING = "existing"
-    # Create New
+    # Create new
     NEW = "new"
 
 
@@ -161,9 +161,9 @@ class EventBreakerExistingOrNewNewRuleTypeCsvExistingOrNew(
 ):
     r"""Whether to use an existing event breaker ruleset or create a new one inline."""
 
-    # Use Existing
+    # Use existing
     EXISTING = "existing"
-    # Create New
+    # Create new
     NEW = "new"
 
 
@@ -314,9 +314,9 @@ class EventBreakerExistingOrNewNewRuleTypeHeaderExistingOrNew(
 ):
     r"""Whether to use an existing event breaker ruleset or create a new one inline."""
 
-    # Use Existing
+    # Use existing
     EXISTING = "existing"
-    # Create New
+    # Create new
     NEW = "new"
 
 
@@ -475,9 +475,9 @@ class EventBreakerExistingOrNewNewRuleTypeJSONArrayExistingOrNew(
 ):
     r"""Whether to use an existing event breaker ruleset or create a new one inline."""
 
-    # Use Existing
+    # Use existing
     EXISTING = "existing"
-    # Create New
+    # Create new
     NEW = "new"
 
 
@@ -649,9 +649,9 @@ class EventBreakerExistingOrNewNewRuleTypeJSONExistingOrNew(
 ):
     r"""Whether to use an existing event breaker ruleset or create a new one inline."""
 
-    # Use Existing
+    # Use existing
     EXISTING = "existing"
-    # Create New
+    # Create new
     NEW = "new"
 
 
@@ -781,9 +781,9 @@ class EventBreakerExistingOrNewNewRuleTypeRegexExistingOrNew(
 ):
     r"""Whether to use an existing event breaker ruleset or create a new one inline."""
 
-    # Use Existing
+    # Use existing
     EXISTING = "existing"
-    # Create New
+    # Create new
     NEW = "new"
 
 

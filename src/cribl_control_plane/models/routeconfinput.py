@@ -15,6 +15,8 @@ class RouteConfInputTypedDict(TypedDict):
     r"""Name of the Route."""
     pipeline: str
     r"""Pipeline that the Route sends matching events to."""
+    auto_parse: NotRequired[bool]
+    r"""If <code>true</code>, detect each matched event's datatype and extract fields from <code>_raw</code> before the Pipeline processes the event, so Functions and Filters can reference the extracted fields. Otherwise, <code>false</code> (the default)."""
     clones: NotRequired[List[Dict[str, str]]]
     r"""Array of clone configurations, each with a key-value pair to set or overwrite in cloned events. Original events continue to the next Route."""
     context: NotRequired[str]
@@ -34,10 +36,10 @@ class RouteConfInputTypedDict(TypedDict):
     output_expression: NotRequired[str]
     r"""JavaScript expression to evaluate for dynamic Destination selection. Evaluation occurs when the Route is constructed, not for each event."""
     target_context: NotRequired[TargetContext]
-    final: NotRequired[bool]
-    r"""If <code>true</code> (default), the Route processes matched events and sends them to the specified Pipeline. Matched events do not continue to the next Route, but non-matched events do continue to the next Route. If <code>false</code>, the Route processes matched events and sends them to the specified Pipeline, and all events (matched and non-matched) continue to the next Route. Must be <code>false</code> to clone events."""
     id: NotRequired[str]
     r"""Unique identifier for the Route. If omitted, the server generates a deterministic identifier."""
+    final: NotRequired[bool]
+    r"""If <code>true</code> (default), the Route processes matched events and sends them to the specified Pipeline. Matched events do not continue to the next Route, but non-matched events do continue to the next Route. If <code>false</code>, the Route processes matched events and sends them to the specified Pipeline, and all events (matched and non-matched) continue to the next Route. Must be <code>false</code> to clone events."""
 
 
 class RouteConfInput(BaseModel):
@@ -46,6 +48,9 @@ class RouteConfInput(BaseModel):
 
     pipeline: str
     r"""Pipeline that the Route sends matching events to."""
+
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""If <code>true</code>, detect each matched event's datatype and extract fields from <code>_raw</code> before the Pipeline processes the event, so Functions and Filters can reference the extracted fields. Otherwise, <code>false</code> (the default)."""
 
     clones: Optional[List[Dict[str, str]]] = None
     r"""Array of clone configurations, each with a key-value pair to set or overwrite in cloned events. Original events continue to the next Route."""
@@ -82,11 +87,11 @@ class RouteConfInput(BaseModel):
         Optional[TargetContext], pydantic.Field(alias="targetContext")
     ] = None
 
-    final: Optional[bool] = None
-    r"""If <code>true</code> (default), the Route processes matched events and sends them to the specified Pipeline. Matched events do not continue to the next Route, but non-matched events do continue to the next Route. If <code>false</code>, the Route processes matched events and sends them to the specified Pipeline, and all events (matched and non-matched) continue to the next Route. Must be <code>false</code> to clone events."""
-
     id: Optional[str] = None
     r"""Unique identifier for the Route. If omitted, the server generates a deterministic identifier."""
+
+    final: Optional[bool] = None
+    r"""If <code>true</code> (default), the Route processes matched events and sends them to the specified Pipeline. Matched events do not continue to the next Route, but non-matched events do continue to the next Route. If <code>false</code>, the Route processes matched events and sends them to the specified Pipeline, and all events (matched and non-matched) continue to the next Route. Must be <code>false</code> to clone events."""
 
     @field_serializer("target_context")
     def serialize_target_context(self, value):
@@ -101,6 +106,7 @@ class RouteConfInput(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "autoParse",
                 "clones",
                 "context",
                 "description",
@@ -111,8 +117,8 @@ class RouteConfInput(BaseModel):
                 "output",
                 "outputExpression",
                 "targetContext",
-                "final",
                 "id",
+                "final",
             ]
         )
         serialized = handler(self)

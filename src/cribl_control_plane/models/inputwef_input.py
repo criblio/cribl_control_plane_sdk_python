@@ -5,12 +5,10 @@ from .connectionconfinputcollection import (
     ConnectionConfInputCollection,
     ConnectionConfInputCollectionTypedDict,
 )
-from .maximumtlsversionoptionstls import MaximumTLSVersionOptionsTLS
 from .metadataconfinputcollection import (
     MetadataConfInputCollection,
     MetadataConfInputCollectionTypedDict,
 )
-from .minimumtlsversionoptionstls import MinimumTLSVersionOptionsTLS
 from .pqtype import PqType, PqTypeTypedDict
 from cribl_control_plane import models, utils
 from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
@@ -34,6 +32,26 @@ class InputWefAuthenticationMethod(str, Enum, metaclass=utils.OpenEnumMeta):
     CLIENT_CERT = "clientCert"
     # Kerberos
     KERBEROS = "kerberos"
+    # Negotiate (SPNEGO)
+    NEGOTIATE = "negotiate"
+
+
+class MinimumTLSVersion(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""Minimum TLS version"""
+
+    TL_SV1 = "TLSv1"
+    TL_SV1_1 = "TLSv1.1"
+    TL_SV1_2 = "TLSv1.2"
+    TL_SV1_3 = "TLSv1.3"
+
+
+class MaximumTLSVersion(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""Maximum TLS version"""
+
+    TL_SV1 = "TLSv1"
+    TL_SV1_1 = "TLSv1.1"
+    TL_SV1_2 = "TLSv1.2"
+    TL_SV1_3 = "TLSv1.3"
 
 
 class MTLSSettingsTypedDict(TypedDict):
@@ -57,9 +75,9 @@ class MTLSSettingsTypedDict(TypedDict):
     r"""Passphrase to use to decrypt private key"""
     common_name_regex: NotRequired[str]
     r"""Regex matching allowable common names in peer certificates' subject attribute"""
-    min_version: NotRequired[MinimumTLSVersionOptionsTLS]
+    min_version: NotRequired[MinimumTLSVersion]
     r"""Minimum TLS version"""
-    max_version: NotRequired[MaximumTLSVersionOptionsTLS]
+    max_version: NotRequired[MaximumTLSVersion]
     r"""Maximum TLS version"""
     ocsp_check: NotRequired[bool]
     r"""Enable OCSP check of certificate"""
@@ -104,12 +122,12 @@ class MTLSSettings(BaseModel):
     r"""Regex matching allowable common names in peer certificates' subject attribute"""
 
     min_version: Annotated[
-        Optional[MinimumTLSVersionOptionsTLS], pydantic.Field(alias="minVersion")
+        Optional[MinimumTLSVersion], pydantic.Field(alias="minVersion")
     ] = None
     r"""Minimum TLS version"""
 
     max_version: Annotated[
-        Optional[MaximumTLSVersionOptionsTLS], pydantic.Field(alias="maxVersion")
+        Optional[MaximumTLSVersion], pydantic.Field(alias="maxVersion")
     ] = None
     r"""Maximum TLS version"""
 
@@ -125,7 +143,7 @@ class MTLSSettings(BaseModel):
     def serialize_min_version(self, value):
         if isinstance(value, str):
             try:
-                return models.MinimumTLSVersionOptionsTLS(value)
+                return models.MinimumTLSVersion(value)
             except ValueError:
                 return value
         return value
@@ -134,7 +152,7 @@ class MTLSSettings(BaseModel):
     def serialize_max_version(self, value):
         if isinstance(value, str):
             try:
-                return models.MaximumTLSVersionOptionsTLS(value)
+                return models.MaximumTLSVersion(value)
             except ValueError:
                 return value
         return value
@@ -335,7 +353,7 @@ class InputWefInputTypedDict(TypedDict):
     subscriptions: List[SubscriptionTypedDict]
     r"""Subscriptions to events on forwarding endpoints"""
     id: NotRequired[str]
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -351,6 +369,7 @@ class InputWefInputTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     auth_method: NotRequired[InputWefAuthenticationMethod]
     r"""How to authenticate incoming client connections"""
     tls: NotRequired[MTLSSettingsTypedDict]
@@ -360,9 +379,9 @@ class InputWefInputTypedDict(TypedDict):
     max_requests_per_socket: NotRequired[int]
     r"""Maximum number of requests per socket before @{product} instructs the client to close the connection. Default is 0 (unlimited)."""
     enable_proxy_header: NotRequired[bool]
-    r"""Preserve the client’s original IP address in the __srcIpPort field when connecting through an HTTP proxy that supports the X-Forwarded-For header. This does not apply to TCP-layer Proxy Protocol v1/v2."""
+    r"""Preserve the client's original IP address in the __srcIpPort field when connecting through an HTTP proxy that supports the X-Forwarded-For header. This does not apply to TCP-layer Proxy Protocol v1/v2."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture Headers Field (defaults to __headers)"""
     keep_alive_timeout: NotRequired[float]
     r"""After the last response is sent, @{product} will wait this long for additional data before closing the socket connection. Minimum 1 second, maximum 600 seconds (10 minutes)."""
     enable_health_check: NotRequired[bool]
@@ -387,6 +406,8 @@ class InputWefInputTypedDict(TypedDict):
     r"""Optional description for this configuration."""
     log_fingerprint_mismatch: NotRequired[bool]
     r"""Log a warning if the client certificate authority (CA) fingerprint does not match the expected value. A mismatch prevents Cribl from receiving events from the Windows Event Forwarder."""
+    capture_headers_field: NotRequired[str]
+    r"""Capture Headers field"""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -415,7 +436,7 @@ class InputWefInput(BaseModel):
     r"""Subscriptions to events on forwarding endpoints"""
 
     id: Optional[str] = None
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -441,6 +462,7 @@ class InputWefInput(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     auth_method: Annotated[
         Optional[InputWefAuthenticationMethod], pydantic.Field(alias="authMethod")
@@ -463,12 +485,12 @@ class InputWefInput(BaseModel):
     enable_proxy_header: Annotated[
         Optional[bool], pydantic.Field(alias="enableProxyHeader")
     ] = None
-    r"""Preserve the client’s original IP address in the __srcIpPort field when connecting through an HTTP proxy that supports the X-Forwarded-For header. This does not apply to TCP-layer Proxy Protocol v1/v2."""
+    r"""Preserve the client's original IP address in the __srcIpPort field when connecting through an HTTP proxy that supports the X-Forwarded-For header. This does not apply to TCP-layer Proxy Protocol v1/v2."""
 
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture Headers Field (defaults to __headers)"""
 
     keep_alive_timeout: Annotated[
         Optional[float], pydantic.Field(alias="keepAliveTimeout")
@@ -521,6 +543,11 @@ class InputWefInput(BaseModel):
         Optional[bool], pydantic.Field(alias="logFingerprintMismatch")
     ] = None
     r"""Log a warning if the client certificate authority (CA) fingerprint does not match the expected value. A mismatch prevents Cribl from receiving events from the Windows Event Forwarder."""
+
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Capture Headers field"""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -592,6 +619,7 @@ class InputWefInput(BaseModel):
                 "metadata",
                 "description",
                 "logFingerprintMismatch",
+                "captureHeadersField",
                 "__template_environment",
                 "__template_streamtags",
                 "__template_host",

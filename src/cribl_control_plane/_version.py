@@ -3,11 +3,11 @@
 import importlib.metadata
 
 __title__: str = "cribl-control-plane"
-__version__: str = "0.14.0"
-__openapi_doc_version__: str = "4.21.0-5bbb9984"
+__version__: str = "0.15.0"
+__openapi_doc_version__: str = "4.21.1-56d22d04"
 __gen_version__: str = "2.950.2"
 __user_agent__: str = (
-    "speakeasy-sdk/python 0.14.0 2.950.2 4.21.0-5bbb9984 cribl-control-plane"
+    "speakeasy-sdk/python 0.15.0 2.950.2 4.21.1-56d22d04 cribl-control-plane"
 )
 
 try:

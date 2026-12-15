@@ -2,30 +2,21 @@
 
 from __future__ import annotations
 from .authenticationprotocoloptionsv3user import AuthenticationProtocolOptionsV3User
-from cribl_control_plane import models, utils
+from .v3authenticationkeytypeoptionssnmptrapserializev3userauthprotocolnotnone import (
+    V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone,
+)
+from .v3privacykeytypeoptionssnmptrapserializev3userauthprotocolnotnoneprivprotocolnotnone import (
+    V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone,
+)
+from cribl_control_plane import models
 from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
 from cribl_control_plane.utils.unions import parse_open_union
-from enum import Enum
 from functools import partial
 import pydantic
 from pydantic import ConfigDict, field_serializer, model_serializer
 from pydantic.functional_validators import BeforeValidator
 from typing import Any, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
-
-
-class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSecretPrivKeyType(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    MANUAL = "manual"
-    SECRET = "secret"
-
-
-class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSecretAuthKeyType(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    MANUAL = "manual"
-    SECRET = "secret"
 
 
 class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSecretTypedDict(
@@ -36,15 +27,17 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSe
     name: str
     r"""Username for the SNMPv3 user."""
     priv_key_type: NotRequired[
-        SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSecretPrivKeyType
+        V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone
     ]
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
     priv_protocol: NotRequired[str]
     r"""Privacy protocol for SNMPv3 encryption."""
     auth_protocol: NotRequired[AuthenticationProtocolOptionsV3User]
     r"""Authentication protocol for the SNMPv3 user."""
     auth_key_type: NotRequired[
-        SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSecretAuthKeyType
+        V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone
     ]
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
 
 class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSecret(
@@ -58,10 +51,11 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSe
 
     priv_key_type: Annotated[
         Optional[
-            SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSecretPrivKeyType
+            V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone
         ],
         pydantic.Field(alias="privKeyType"),
     ] = None
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
     priv_protocol: Annotated[Optional[str], pydantic.Field(alias="privProtocol")] = None
     r"""Privacy protocol for SNMPv3 encryption."""
@@ -74,16 +68,17 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSe
 
     auth_key_type: Annotated[
         Optional[
-            SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSecretAuthKeyType
+            V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone
         ],
         pydantic.Field(alias="authKeyType"),
     ] = None
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
     @field_serializer("priv_key_type")
     def serialize_priv_key_type(self, value):
         if isinstance(value, str):
             try:
-                return models.SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSecretPrivKeyType(
+                return models.V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone(
                     value
                 )
             except ValueError:
@@ -103,7 +98,7 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSe
     def serialize_auth_key_type(self, value):
         if isinstance(value, str):
             try:
-                return models.SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSecretAuthKeyType(
+                return models.V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone(
                     value
                 )
             except ValueError:
@@ -129,20 +124,6 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeSe
         return m
 
 
-class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeManualPrivKeyType(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    MANUAL = "manual"
-    SECRET = "secret"
-
-
-class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeManualAuthKeyType(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    MANUAL = "manual"
-    SECRET = "secret"
-
-
 class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeManualTypedDict(
     TypedDict
 ):
@@ -151,15 +132,17 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeMa
     name: str
     r"""Username for the SNMPv3 user."""
     priv_key_type: NotRequired[
-        SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeManualPrivKeyType
+        V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone
     ]
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
     priv_protocol: NotRequired[str]
     r"""Privacy protocol for SNMPv3 encryption."""
     auth_protocol: NotRequired[AuthenticationProtocolOptionsV3User]
     r"""Authentication protocol for the SNMPv3 user."""
     auth_key_type: NotRequired[
-        SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeManualAuthKeyType
+        V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone
     ]
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
 
 class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeManual(
@@ -173,10 +156,11 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeMa
 
     priv_key_type: Annotated[
         Optional[
-            SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeManualPrivKeyType
+            V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone
         ],
         pydantic.Field(alias="privKeyType"),
     ] = None
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
     priv_protocol: Annotated[Optional[str], pydantic.Field(alias="privProtocol")] = None
     r"""Privacy protocol for SNMPv3 encryption."""
@@ -189,16 +173,17 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeMa
 
     auth_key_type: Annotated[
         Optional[
-            SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeManualAuthKeyType
+            V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone
         ],
         pydantic.Field(alias="authKeyType"),
     ] = None
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
     @field_serializer("priv_key_type")
     def serialize_priv_key_type(self, value):
         if isinstance(value, str):
             try:
-                return models.SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeManualPrivKeyType(
+                return models.V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone(
                     value
                 )
             except ValueError:
@@ -218,7 +203,7 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeMa
     def serialize_auth_key_type(self, value):
         if isinstance(value, str):
             try:
-                return models.SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNonePrivKeyTypeManualAuthKeyType(
+                return models.V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone(
                     value
                 )
             except ValueError:
@@ -289,20 +274,6 @@ SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone = Annotated[
 ]
 
 
-class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNoneAuthKeyType(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    MANUAL = "manual"
-    SECRET = "secret"
-
-
-class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNonePrivKeyType(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    MANUAL = "manual"
-    SECRET = "secret"
-
-
 class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNoneTypedDict(TypedDict):
     name: str
     r"""Username for the SNMPv3 user."""
@@ -311,11 +282,13 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNoneTypedDict(TypedD
     auth_protocol: NotRequired[AuthenticationProtocolOptionsV3User]
     r"""Authentication protocol for the SNMPv3 user."""
     auth_key_type: NotRequired[
-        SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNoneAuthKeyType
+        V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone
     ]
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
     priv_key_type: NotRequired[
-        SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNonePrivKeyType
+        V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone
     ]
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
 
 class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNone(BaseModel):
@@ -332,14 +305,20 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNone(BaseModel):
     r"""Authentication protocol for the SNMPv3 user."""
 
     auth_key_type: Annotated[
-        Optional[SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNoneAuthKeyType],
+        Optional[
+            V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone
+        ],
         pydantic.Field(alias="authKeyType"),
     ] = None
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
     priv_key_type: Annotated[
-        Optional[SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNonePrivKeyType],
+        Optional[
+            V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone
+        ],
         pydantic.Field(alias="privKeyType"),
     ] = None
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
     @field_serializer("auth_protocol")
     def serialize_auth_protocol(self, value):
@@ -354,7 +333,7 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNone(BaseModel):
     def serialize_auth_key_type(self, value):
         if isinstance(value, str):
             try:
-                return models.SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNoneAuthKeyType(
+                return models.V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone(
                     value
                 )
             except ValueError:
@@ -365,7 +344,7 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNone(BaseModel):
     def serialize_priv_key_type(self, value):
         if isinstance(value, str):
             try:
-                return models.SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNonePrivKeyType(
+                return models.V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone(
                     value
                 )
             except ValueError:
@@ -391,35 +370,23 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNone(BaseModel):
         return m
 
 
-class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecretAuthKeyType(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    MANUAL = "manual"
-    SECRET = "secret"
-
-
-class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecretPrivKeyType(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    MANUAL = "manual"
-    SECRET = "secret"
-
-
 class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecretTypedDict(TypedDict):
     auth_key_secret: str
     r"""Select or create a stored text secret"""
     name: str
     r"""Username for the SNMPv3 user."""
     auth_key_type: NotRequired[
-        SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecretAuthKeyType
+        V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone
     ]
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
     auth_protocol: NotRequired[AuthenticationProtocolOptionsV3User]
     r"""Authentication protocol for the SNMPv3 user."""
     priv_protocol: NotRequired[str]
     r"""Privacy protocol for SNMPv3 encryption."""
     priv_key_type: NotRequired[
-        SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecretPrivKeyType
+        V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone
     ]
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
 
 class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecret(BaseModel):
@@ -431,10 +398,11 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecret(BaseModel):
 
     auth_key_type: Annotated[
         Optional[
-            SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecretAuthKeyType
+            V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone
         ],
         pydantic.Field(alias="authKeyType"),
     ] = None
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
     auth_protocol: Annotated[
         Optional[AuthenticationProtocolOptionsV3User],
@@ -447,16 +415,17 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecret(BaseModel):
 
     priv_key_type: Annotated[
         Optional[
-            SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecretPrivKeyType
+            V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone
         ],
         pydantic.Field(alias="privKeyType"),
     ] = None
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
     @field_serializer("auth_key_type")
     def serialize_auth_key_type(self, value):
         if isinstance(value, str):
             try:
-                return models.SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecretAuthKeyType(
+                return models.V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone(
                     value
                 )
             except ValueError:
@@ -476,7 +445,7 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecret(BaseModel):
     def serialize_priv_key_type(self, value):
         if isinstance(value, str):
             try:
-                return models.SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecretPrivKeyType(
+                return models.V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone(
                     value
                 )
             except ValueError:
@@ -502,35 +471,23 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeSecret(BaseModel):
         return m
 
 
-class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManualAuthKeyType(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    MANUAL = "manual"
-    SECRET = "secret"
-
-
-class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManualPrivKeyType(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    MANUAL = "manual"
-    SECRET = "secret"
-
-
 class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManualTypedDict(TypedDict):
     auth_key: str
     r"""Authentication key for SNMPv3 user. Required when an authentication protocol is selected."""
     name: str
     r"""Username for the SNMPv3 user."""
     auth_key_type: NotRequired[
-        SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManualAuthKeyType
+        V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone
     ]
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
     auth_protocol: NotRequired[AuthenticationProtocolOptionsV3User]
     r"""Authentication protocol for the SNMPv3 user."""
     priv_protocol: NotRequired[str]
     r"""Privacy protocol for SNMPv3 encryption."""
     priv_key_type: NotRequired[
-        SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManualPrivKeyType
+        V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone
     ]
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
 
 class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManual(BaseModel):
@@ -542,10 +499,11 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManual(BaseModel):
 
     auth_key_type: Annotated[
         Optional[
-            SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManualAuthKeyType
+            V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone
         ],
         pydantic.Field(alias="authKeyType"),
     ] = None
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
     auth_protocol: Annotated[
         Optional[AuthenticationProtocolOptionsV3User],
@@ -558,16 +516,17 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManual(BaseModel):
 
     priv_key_type: Annotated[
         Optional[
-            SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManualPrivKeyType
+            V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone
         ],
         pydantic.Field(alias="privKeyType"),
     ] = None
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
     @field_serializer("auth_key_type")
     def serialize_auth_key_type(self, value):
         if isinstance(value, str):
             try:
-                return models.SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManualAuthKeyType(
+                return models.V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone(
                     value
                 )
             except ValueError:
@@ -587,7 +546,7 @@ class SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManual(BaseModel):
     def serialize_priv_key_type(self, value):
         if isinstance(value, str):
             try:
-                return models.SnmpTrapSerializeV3UserAuthProtocolNotNoneAuthKeyTypeManualPrivKeyType(
+                return models.V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone(
                     value
                 )
             except ValueError:
@@ -664,29 +623,21 @@ SnmpTrapSerializeV3UserAuthProtocolNotNone = Annotated[
 ]
 
 
-class SnmpTrapSerializeV3UserAuthProtocolNoneAuthKeyType(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    MANUAL = "manual"
-    SECRET = "secret"
-
-
-class SnmpTrapSerializeV3UserAuthProtocolNonePrivKeyType(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    MANUAL = "manual"
-    SECRET = "secret"
-
-
 class SnmpTrapSerializeV3UserAuthProtocolNoneTypedDict(TypedDict):
     auth_protocol: NotRequired[AuthenticationProtocolOptionsV3User]
     r"""Authentication protocol for the SNMPv3 user."""
     name: NotRequired[str]
     r"""Username for the SNMPv3 user."""
-    auth_key_type: NotRequired[SnmpTrapSerializeV3UserAuthProtocolNoneAuthKeyType]
+    auth_key_type: NotRequired[
+        V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone
+    ]
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
     priv_protocol: NotRequired[str]
     r"""Privacy protocol for SNMPv3 encryption."""
-    priv_key_type: NotRequired[SnmpTrapSerializeV3UserAuthProtocolNonePrivKeyType]
+    priv_key_type: NotRequired[
+        V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone
+    ]
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
 
 class SnmpTrapSerializeV3UserAuthProtocolNone(BaseModel):
@@ -700,17 +651,23 @@ class SnmpTrapSerializeV3UserAuthProtocolNone(BaseModel):
     r"""Username for the SNMPv3 user."""
 
     auth_key_type: Annotated[
-        Optional[SnmpTrapSerializeV3UserAuthProtocolNoneAuthKeyType],
+        Optional[
+            V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone
+        ],
         pydantic.Field(alias="authKeyType"),
     ] = None
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
     priv_protocol: Annotated[Optional[str], pydantic.Field(alias="privProtocol")] = None
     r"""Privacy protocol for SNMPv3 encryption."""
 
     priv_key_type: Annotated[
-        Optional[SnmpTrapSerializeV3UserAuthProtocolNonePrivKeyType],
+        Optional[
+            V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone
+        ],
         pydantic.Field(alias="privKeyType"),
     ] = None
+    r"""Select Manual to enter the key directly, or Secret to use a stored text secret"""
 
     @field_serializer("auth_protocol")
     def serialize_auth_protocol(self, value):
@@ -725,7 +682,9 @@ class SnmpTrapSerializeV3UserAuthProtocolNone(BaseModel):
     def serialize_auth_key_type(self, value):
         if isinstance(value, str):
             try:
-                return models.SnmpTrapSerializeV3UserAuthProtocolNoneAuthKeyType(value)
+                return models.V3AuthenticationKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNone(
+                    value
+                )
             except ValueError:
                 return value
         return value
@@ -734,7 +693,9 @@ class SnmpTrapSerializeV3UserAuthProtocolNone(BaseModel):
     def serialize_priv_key_type(self, value):
         if isinstance(value, str):
             try:
-                return models.SnmpTrapSerializeV3UserAuthProtocolNonePrivKeyType(value)
+                return models.V3PrivacyKeyTypeOptionsSnmpTrapSerializeV3UserAuthProtocolNotNonePrivProtocolNotNone(
+                    value
+                )
             except ValueError:
                 return value
         return value

@@ -21,7 +21,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -38,7 +38,7 @@ with CriblControlPlane(
 | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `product`                                                                                 | [models.ProductsCore](../../models/productscore.md)                                       | :heavy_check_mark:                                                                        | Name of the Cribl product that contains the Worker Group, Outpost Group, or Edge Fleet.   |
 | `id`                                                                                      | *str*                                                                                     | :heavy_check_mark:                                                                        | The <code>id</code> of the Worker Group, Outpost Group, or Edge Fleet to get the ACL for. |
-| `type`                                                                                    | [Optional[models.RbacResource]](../../models/rbacresource.md)                             | :heavy_minus_sign:                                                                        | Filter for limiting the response to ACL entries for the specified RBAC resource type.     |
+| `type_`                                                                                   | [Optional[models.RbacResource]](../../models/rbacresource.md)                             | :heavy_minus_sign:                                                                        | Filter for limiting the response to ACL entries for the specified RBAC resource type.     |
 | `retries`                                                                                 | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                          | :heavy_minus_sign:                                                                        | Configuration to override the default retry behavior of the client.                       |
 
 ### Response

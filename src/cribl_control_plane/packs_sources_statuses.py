@@ -30,7 +30,7 @@ class PacksSourcesStatuses(BaseSDK):
 
         :param pack: The <code>id</code> of the Pack.
         :param metrics: Set to <code>true</code> to include metrics for each Source. Otherwise, <code>false</code> (default).
-        :param type: Set to <code>true</code> to prefix the Source <code>id</code> with the Source type. Otherwise, <code>false</code> (default).
+        :param type_: Set to <code>true</code> to prefix the Source <code>id</code> with the Source type. Otherwise, <code>false</code> (default).
         :param offset: Starting point from which to retrieve results for this request. Use with <code>limit</code> to paginate the response into manageable batches.
         :param limit: Maximum number of items to return in the response for this request. Use with <code>offset</code> to paginate the response into manageable batches.
         :param retries: Override the default retry configuration for this method
@@ -173,7 +173,7 @@ class PacksSourcesStatuses(BaseSDK):
 
         :param pack: The <code>id</code> of the Pack.
         :param metrics: Set to <code>true</code> to include metrics for each Source. Otherwise, <code>false</code> (default).
-        :param type: Set to <code>true</code> to prefix the Source <code>id</code> with the Source type. Otherwise, <code>false</code> (default).
+        :param type_: Set to <code>true</code> to prefix the Source <code>id</code> with the Source type. Otherwise, <code>false</code> (default).
         :param offset: Starting point from which to retrieve results for this request. Use with <code>limit</code> to paginate the response into manageable batches.
         :param limit: Maximum number of items to return in the response for this request. Use with <code>offset</code> to paginate the response into manageable batches.
         :param retries: Override the default retry configuration for this method
@@ -321,7 +321,7 @@ class PacksSourcesStatuses(BaseSDK):
         :param id: The <code>id</code> of the Source to get the status for.
         :param pack: The <code>id</code> of the Pack.
         :param metrics: Set to <code>true</code> to include metrics for each Source. Otherwise, <code>false</code> (default).
-        :param type: Set to <code>true</code> to prefix the Source <code>id</code> with the Source type. Otherwise, <code>false</code> (default).
+        :param type_: Set to <code>true</code> to prefix the Source <code>id</code> with the Source type. Otherwise, <code>false</code> (default).
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -436,7 +436,7 @@ class PacksSourcesStatuses(BaseSDK):
         :param id: The <code>id</code> of the Source to get the status for.
         :param pack: The <code>id</code> of the Pack.
         :param metrics: Set to <code>true</code> to include metrics for each Source. Otherwise, <code>false</code> (default).
-        :param type: Set to <code>true</code> to prefix the Source <code>id</code> with the Source type. Otherwise, <code>false</code> (default).
+        :param type_: Set to <code>true</code> to prefix the Source <code>id</code> with the Source type. Otherwise, <code>false</code> (default).
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

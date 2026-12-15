@@ -52,7 +52,7 @@ class PacksSources(BaseSDK):
         Get a list of all Sources within the specified Pack.
 
         :param pack: The <code>id</code> of the Pack.
-        :param type: Type of Source to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported.
+        :param type_: Type of Source to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported.
         :param offset: Pagination offset
         :param limit: Maximum number of items to return
         :param retries: Override the default retry configuration for this method
@@ -191,7 +191,7 @@ class PacksSources(BaseSDK):
         Get a list of all Sources within the specified Pack.
 
         :param pack: The <code>id</code> of the Pack.
-        :param type: Type of Source to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported.
+        :param type_: Type of Source to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported.
         :param offset: Pagination offset
         :param limit: Maximum number of items to return
         :param retries: Override the default retry configuration for this method
@@ -773,7 +773,7 @@ class PacksSources(BaseSDK):
 
         :param id: The <code>id</code> of the Source to update.
         :param pack: The <code>id</code> of the Pack.
-        :param input: Input object.
+        :param input_: Input object.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -883,7 +883,7 @@ class PacksSources(BaseSDK):
 
         :param id: The <code>id</code> of the Source to update.
         :param pack: The <code>id</code> of the Pack.
-        :param input: Input object.
+        :param input_: Input object.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

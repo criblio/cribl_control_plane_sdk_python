@@ -41,7 +41,7 @@ class ACL(BaseSDK):
 
         :param product: Name of the Cribl product that contains the Worker Group, Outpost Group, or Edge Fleet.
         :param id: The <code>id</code> of the Worker Group, Outpost Group, or Edge Fleet to get the ACL for.
-        :param type: Filter for limiting the response to ACL entries for the specified RBAC resource type.
+        :param type_: Filter for limiting the response to ACL entries for the specified RBAC resource type.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -150,7 +150,7 @@ class ACL(BaseSDK):
 
         :param product: Name of the Cribl product that contains the Worker Group, Outpost Group, or Edge Fleet.
         :param id: The <code>id</code> of the Worker Group, Outpost Group, or Edge Fleet to get the ACL for.
-        :param type: Filter for limiting the response to ACL entries for the specified RBAC resource type.
+        :param type_: Filter for limiting the response to ACL entries for the specified RBAC resource type.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

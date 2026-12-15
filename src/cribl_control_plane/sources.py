@@ -50,7 +50,7 @@ class Sources(BaseSDK):
 
         Get a list of all Sources.
 
-        :param type: Type of Source to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported.
+        :param type_: Type of Source to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported.
         :param offset: Pagination offset
         :param limit: Maximum number of items to return
         :param retries: Override the default retry configuration for this method
@@ -185,7 +185,7 @@ class Sources(BaseSDK):
 
         Get a list of all Sources.
 
-        :param type: Type of Source to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported.
+        :param type_: Type of Source to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported.
         :param offset: Pagination offset
         :param limit: Maximum number of items to return
         :param retries: Override the default retry configuration for this method
@@ -733,7 +733,7 @@ class Sources(BaseSDK):
         Update the specified Source.<br/><br/>Provide a complete representation of the Source that you want to update in the request body. This endpoint does not support partial updates. Cribl removes any omitted fields when updating the Source.<br/><br/>Confirm that the configuration in your request body is correct before sending the request. If the configuration is incorrect, the updated Source might not function as expected.<br/><br/>Cribl preserves <code>criblSourceProvenance</code> when you omit it from the request body, and you cannot overwrite it through this endpoint.
 
         :param id: The <code>id</code> of the Source to update.
-        :param input: Input object.
+        :param input_: Input object.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -840,7 +840,7 @@ class Sources(BaseSDK):
         Update the specified Source.<br/><br/>Provide a complete representation of the Source that you want to update in the request body. This endpoint does not support partial updates. Cribl removes any omitted fields when updating the Source.<br/><br/>Confirm that the configuration in your request body is correct before sending the request. If the configuration is incorrect, the updated Source might not function as expected.<br/><br/>Cribl preserves <code>criblSourceProvenance</code> when you omit it from the request body, and you cannot overwrite it through this endpoint.
 
         :param id: The <code>id</code> of the Source to update.
-        :param input: Input object.
+        :param input_: Input object.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

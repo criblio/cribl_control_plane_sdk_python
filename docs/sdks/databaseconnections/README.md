@@ -27,7 +27,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -76,7 +76,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -99,7 +99,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -122,7 +122,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -145,7 +145,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -168,7 +168,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -191,7 +191,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -218,7 +218,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -241,7 +241,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -264,7 +264,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -287,7 +287,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -310,7 +310,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -333,7 +333,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -356,7 +356,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -379,7 +379,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -402,7 +402,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -425,7 +425,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -495,7 +495,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -541,7 +541,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -564,7 +564,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -587,7 +587,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -610,7 +610,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -633,7 +633,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -656,7 +656,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -679,7 +679,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -702,7 +702,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -725,7 +725,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -748,7 +748,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -771,7 +771,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -794,7 +794,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -817,7 +817,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -840,7 +840,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -863,7 +863,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -886,7 +886,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -909,7 +909,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -932,7 +932,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -955,7 +955,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -978,7 +978,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1001,7 +1001,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1024,7 +1024,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1047,7 +1047,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1070,7 +1070,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1093,7 +1093,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1116,7 +1116,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1139,7 +1139,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1162,7 +1162,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1185,7 +1185,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1208,7 +1208,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1231,7 +1231,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1254,7 +1254,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1277,7 +1277,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1300,7 +1300,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1371,7 +1371,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 

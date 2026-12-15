@@ -368,7 +368,7 @@ class GroupsSDK(BaseSDK):
         :param source_group_id: The <code>id</code> of an existing Worker Group, Outpost Group, or Edge Fleet to copy configuration from when creating a new Group or Fleet.
         :param streamtags: Metadata tags attached to the Worker Group, Outpost Group, or Edge Fleet for categorization, filtering, and tag-based routing and policy application. Useful for organizing Groups and Fleets and enabling tag-driven workflows in Cribl.
         :param tags: Legacy system-level tags associated with the Worker Group, Outpost Group, or Edge Fleet. Use <code>streamtags</code> instead.
-        :param type: Explicit type of the Worker Group, Outpost Group, or Edge Fleet.
+        :param type_: Explicit type of the Worker Group, Outpost Group, or Edge Fleet.
         :param upgrade_version: Target software upgrade version. Applies only to Outpost Groups and Edge Fleets.
         :param worker_remote_access: If <code>true</code>, the Leader allows remote access (teleporting) into the Workers or Nodes of the Worker Group, Outpost Group, or Edge Fleet.
         :param retries: Override the default retry configuration for this method
@@ -552,7 +552,7 @@ class GroupsSDK(BaseSDK):
         :param source_group_id: The <code>id</code> of an existing Worker Group, Outpost Group, or Edge Fleet to copy configuration from when creating a new Group or Fleet.
         :param streamtags: Metadata tags attached to the Worker Group, Outpost Group, or Edge Fleet for categorization, filtering, and tag-based routing and policy application. Useful for organizing Groups and Fleets and enabling tag-driven workflows in Cribl.
         :param tags: Legacy system-level tags associated with the Worker Group, Outpost Group, or Edge Fleet. Use <code>streamtags</code> instead.
-        :param type: Explicit type of the Worker Group, Outpost Group, or Edge Fleet.
+        :param type_: Explicit type of the Worker Group, Outpost Group, or Edge Fleet.
         :param upgrade_version: Target software upgrade version. Applies only to Outpost Groups and Edge Fleets.
         :param worker_remote_access: If <code>true</code>, the Leader allows remote access (teleporting) into the Workers or Nodes of the Worker Group, Outpost Group, or Edge Fleet.
         :param retries: Override the default retry configuration for this method
@@ -970,7 +970,7 @@ class GroupsSDK(BaseSDK):
         :param provisioned: If <code>true</code>, the Cribl.Cloud Worker Group has active Workers provisioned. Applies only to Cribl.Cloud Worker Groups.
         :param streamtags: Metadata tags attached to the Worker Group, Outpost Group, or Edge Fleet for categorization, filtering, and tag-based routing and policy application. Useful for organizing Groups and Fleets and enabling tag-driven workflows in Cribl.
         :param tags: Legacy system-level tags associated with the Worker Group, Outpost Group, or Edge Fleet. Use <code>streamtags</code> instead.
-        :param type: Explicit type of the Worker Group, Outpost Group, or Edge Fleet.
+        :param type_: Explicit type of the Worker Group, Outpost Group, or Edge Fleet.
         :param upgrade_version: Target software upgrade version. Applies only to Outpost Groups and Edge Fleets.
         :param worker_count: Number of Workers or Nodes currently in the Worker Group, Outpost Group, or Edge Fleet. The value is automatically populated and **does not scale Cribl.Cloud Worker Groups**. Use <code>estimatedIngestRate</code> to scale Cribl.Cloud Worker Groups. <br/><br/> **Warning**: Do not change the value of <code>workerCount</code> in the body of PATCH requests. The PATCH request body must include the value as it appears in the <code>GET /products/{product}/groups/{id}</code> response.
         :param worker_remote_access: If <code>true</code>, the Leader allows remote access (teleporting) into the Workers or Nodes of the Worker Group, Outpost Group, or Edge Fleet.
@@ -1172,7 +1172,7 @@ class GroupsSDK(BaseSDK):
         :param provisioned: If <code>true</code>, the Cribl.Cloud Worker Group has active Workers provisioned. Applies only to Cribl.Cloud Worker Groups.
         :param streamtags: Metadata tags attached to the Worker Group, Outpost Group, or Edge Fleet for categorization, filtering, and tag-based routing and policy application. Useful for organizing Groups and Fleets and enabling tag-driven workflows in Cribl.
         :param tags: Legacy system-level tags associated with the Worker Group, Outpost Group, or Edge Fleet. Use <code>streamtags</code> instead.
-        :param type: Explicit type of the Worker Group, Outpost Group, or Edge Fleet.
+        :param type_: Explicit type of the Worker Group, Outpost Group, or Edge Fleet.
         :param upgrade_version: Target software upgrade version. Applies only to Outpost Groups and Edge Fleets.
         :param worker_count: Number of Workers or Nodes currently in the Worker Group, Outpost Group, or Edge Fleet. The value is automatically populated and **does not scale Cribl.Cloud Worker Groups**. Use <code>estimatedIngestRate</code> to scale Cribl.Cloud Worker Groups. <br/><br/> **Warning**: Do not change the value of <code>workerCount</code> in the body of PATCH requests. The PATCH request body must include the value as it appears in the <code>GET /products/{product}/groups/{id}</code> response.
         :param worker_remote_access: If <code>true</code>, the Leader allows remote access (teleporting) into the Workers or Nodes of the Worker Group, Outpost Group, or Edge Fleet.

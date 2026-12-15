@@ -52,7 +52,7 @@ class PacksDestinations(BaseSDK):
         Get a list of all Destinations within the specified Pack.
 
         :param pack: The <code>id</code> of the Pack.
-        :param type: Type of Destination to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported.
+        :param type_: Type of Destination to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported.
         :param offset: Pagination offset
         :param limit: Maximum number of items to return
         :param retries: Override the default retry configuration for this method
@@ -193,7 +193,7 @@ class PacksDestinations(BaseSDK):
         Get a list of all Destinations within the specified Pack.
 
         :param pack: The <code>id</code> of the Pack.
-        :param type: Type of Destination to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported.
+        :param type_: Type of Destination to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported.
         :param offset: Pagination offset
         :param limit: Maximum number of items to return
         :param retries: Override the default retry configuration for this method

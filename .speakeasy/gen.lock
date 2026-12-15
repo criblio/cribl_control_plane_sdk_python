@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: cfa345be-20bc-4980-a260-c3fa74040ac2
 management:
-  docChecksum: 4055f02bd8ffc8a0649f9e2d035c36ea
-  docVersion: 4.21.0-5bbb9984
+  docChecksum: 2810310c6cc92e552831af6ec49fe665
+  docVersion: 4.21.1-56d22d04
   speakeasyVersion: 1.803.0
   generationVersion: 2.950.2
-  releaseVersion: 0.14.0
-  configChecksum: 5d8833c9d8def0944ad4119b8be308c4
+  releaseVersion: 0.15.0
+  configChecksum: 486d3a5a49a8c109296cf74741e577b8
   repoURL: https://github.com/criblio/cribl_control_plane_sdk_python.git
   installationURL: https://github.com/criblio/cribl_control_plane_sdk_python.git
   published: true
 persistentEdits:
-  generation_id: acdf7c02-3895-44e2-8cb6-cef30fe4cee2
-  pristine_commit_hash: 7c83cba50a2ea2e21eb46fa655e83f42282e55ff
-  pristine_tree_hash: 7b2ebd4c3e4c64081d254fc607b82f1587de875e
+  generation_id: f2ccd78c-9693-446f-9066-683b7cd5762d
+  pristine_commit_hash: a595b51424afc2db4c37e4899fd999039f022bb2
+  pristine_tree_hash: efa5a952151e46aab5e9773a9b4c811d7eb7ed0d
 features:
   python:
     additionalDependencies: 1.1.0
@@ -19560,84 +19560,36 @@ trackedFiles:
     pristine_git_object: 049fc5fdc1bb0f05774a89815bd0a7e2fd0d5418
   docs/models/snmptrapserializev3userauthprotocolnone.md:
     id: 44ea668c89ee
-    last_write_checksum: sha1:036552413c4b81fdba502e7d456f4b10fa382237
-    pristine_git_object: b588faec72e0f772ffa6febd42484595870b8172
-  docs/models/snmptrapserializev3userauthprotocolnoneauthkeytype.md:
-    id: ce7c335738ff
-    last_write_checksum: sha1:19507b288406d194c104c6ffbeedad50332562f3
-    pristine_git_object: 3e137e624c12038997bbd3d38b235980d7e20045
-  docs/models/snmptrapserializev3userauthprotocolnoneprivkeytype.md:
-    id: 888cbeaae520
-    last_write_checksum: sha1:6d4fe0bbdba97700a2f62cbee1f217d550eea93b
-    pristine_git_object: 5e1c267101d1f54a81db94417f793473e7322c10
+    last_write_checksum: sha1:b798fc8b0f5a670b036e2c4b5c4eafbe39d90331
+    pristine_git_object: 5723909e336741811504784faf2bab040f8e2bb8
   docs/models/snmptrapserializev3userauthprotocolnotnone.md:
     id: 88f38cec217e
     last_write_checksum: sha1:ad2341c759b1c4ee961beb30625181d58292555c
     pristine_git_object: 6ebc30cb6292957ec3cd82a849ac84f2a486240c
   docs/models/snmptrapserializev3userauthprotocolnotnoneauthkeytypemanual.md:
     id: a3d078b2e1ef
-    last_write_checksum: sha1:b227199ac0265dd36c58e950bb414d0ecb0722a9
-    pristine_git_object: a6d4b7b03af30db9ad155db58dd5a8d373750d7f
-  docs/models/snmptrapserializev3userauthprotocolnotnoneauthkeytypemanualauthkeytype.md:
-    id: 65bb333dff7d
-    last_write_checksum: sha1:85cafec1e9e162b13058c756529174ee6bfbdf1b
-    pristine_git_object: 93bfe8a45a412843b862b23f0b8c8fb9d83773cd
-  docs/models/snmptrapserializev3userauthprotocolnotnoneauthkeytypemanualprivkeytype.md:
-    id: 747876716d67
-    last_write_checksum: sha1:ac21340e74cb2b4a046e5ecabf12d4f484166e44
-    pristine_git_object: 3ac207be8adf2462af30484deb98d78c9bb5232a
+    last_write_checksum: sha1:ed6e82ad1c03d2b28176d946dc891c468e5d307e
+    pristine_git_object: 19dab1da2bc0bb8dad6367af4b4c6bcf91ac5429
   docs/models/snmptrapserializev3userauthprotocolnotnoneauthkeytypesecret.md:
     id: 1a435cdc34d6
-    last_write_checksum: sha1:68a61b37205d72a3cda3ad570e47c94b40733614
-    pristine_git_object: 73e5462ddcadcf6a5ff2219e023e8d6d7b328189
-  docs/models/snmptrapserializev3userauthprotocolnotnoneauthkeytypesecretauthkeytype.md:
-    id: bf6d04bd7db6
-    last_write_checksum: sha1:e830f8b228cd8b07d32408ed408cfccf6f647b41
-    pristine_git_object: 2e59aceab10ea39b13575f31f707f1017b583652
-  docs/models/snmptrapserializev3userauthprotocolnotnoneauthkeytypesecretprivkeytype.md:
-    id: 20a90c8fb93f
-    last_write_checksum: sha1:f99e04c83ced6258c1383b69d6588a7816544e49
-    pristine_git_object: 56783ef5fe81558712f7c04ac03b8c1096243797
+    last_write_checksum: sha1:1e9a4bd5a61d1694813a6ebf7573954133cdfe66
+    pristine_git_object: c43cc9aec656fdc4dab22a8c543bc1e4971f86d0
   docs/models/snmptrapserializev3userauthprotocolnotnoneprivprotocolnone.md:
     id: b13b623422da
-    last_write_checksum: sha1:474d9c73be885ca094227d5949bf01b487223e75
-    pristine_git_object: 3f6393fa738f708146b594f7834b9b9d09f4e84a
-  docs/models/snmptrapserializev3userauthprotocolnotnoneprivprotocolnoneauthkeytype.md:
-    id: e160c08d2515
-    last_write_checksum: sha1:39f23575ae26e5d666fcc307f7856f7a43648348
-    pristine_git_object: 062af7e0eb4d27037845aaf55014b00c953a7431
-  docs/models/snmptrapserializev3userauthprotocolnotnoneprivprotocolnoneprivkeytype.md:
-    id: a503bc14a0a2
-    last_write_checksum: sha1:5a43b775e14ee1e0fb3dc7fec609ae7148a24969
-    pristine_git_object: 73a2175e14599dea03000d1f009f36063e94111a
+    last_write_checksum: sha1:e125f6836c058bd8ff10c80999d2553f359644fa
+    pristine_git_object: 455b7fb2a93a21202b4b584e90861ba0b0e81f7e
   docs/models/snmptrapserializev3userauthprotocolnotnoneprivprotocolnotnone.md:
     id: 0f8432a5b3e4
     last_write_checksum: sha1:63d2dd993c9482d622363aec8a2f4e46ac2993e2
     pristine_git_object: 393cb1c0f874d20c4f09c228cd51a8aa7798462a
   docs/models/snmptrapserializev3userauthprotocolnotnoneprivprotocolnotnoneprivkeytypemanual.md:
     id: d2c46a0d7e65
-    last_write_checksum: sha1:4d658b3a187fe91c544c63d17784f0ccca48762b
-    pristine_git_object: 9ffbade0dd8317bdf0a3f67bd29d4f61c5a0243b
-  docs/models/snmptrapserializev3userauthprotocolnotnoneprivprotocolnotnoneprivkeytypemanualauthkeytype.md:
-    id: dca058f21889
-    last_write_checksum: sha1:1f3047b5a1a70cf2609c2aea953f60af9cc13539
-    pristine_git_object: 09633dcbd3032b2685d1bc718b850a63e1072de0
-  docs/models/snmptrapserializev3userauthprotocolnotnoneprivprotocolnotnoneprivkeytypemanualprivkeytype.md:
-    id: 37fb154beb11
-    last_write_checksum: sha1:2b9870e52bb531a775ba2e05c2e7b3e12fdeb894
-    pristine_git_object: e2f244a1415a4b2bb8685260834f418a43535757
+    last_write_checksum: sha1:5d1760b91537b5eade7ff9e2cd90a8fa7c486513
+    pristine_git_object: 57123f70ce5f36eafb8ffe315ae4e0c1188c4bc2
   docs/models/snmptrapserializev3userauthprotocolnotnoneprivprotocolnotnoneprivkeytypesecret.md:
     id: 7b18f7ce012b
-    last_write_checksum: sha1:878117fd2aa6eb310ad9895e6b4356869820ac15
-    pristine_git_object: 203231920ce42cc68800aaaa31dcd3075301ef49
-  docs/models/snmptrapserializev3userauthprotocolnotnoneprivprotocolnotnoneprivkeytypesecretauthkeytype.md:
-    id: 2dc8f6283bd0
-    last_write_checksum: sha1:4794e06563b1c6ca25b512ad496ef3820e2da633
-    pristine_git_object: 84cf2b8e63a3cb7dd15b3d6364d5ad74c374aafa
-  docs/models/snmptrapserializev3userauthprotocolnotnoneprivprotocolnotnoneprivkeytypesecretprivkeytype.md:
-    id: 44938b4460c6
-    last_write_checksum: sha1:3e6c83009b80e3d17847f06a994a0fd3ab74b179
-    pristine_git_object: cf48d18956afd7d4ec76448bc697df46280a9e8e
+    last_write_checksum: sha1:aa7e0f7ac8190d72023031b7272fc45b8154986a
+    pristine_git_object: 2f2075ecb4a6bc00ace87ffa6957328b7ab7fe93
   docs/models/snmpv3authentication.md:
     id: 852466ee1174
     last_write_checksum: sha1:3007f13bf50b62b671ea6d7b546f49d44b0cf55e
@@ -20448,8 +20400,8 @@ trackedFiles:
     pristine_git_object: 1b74b5fc91dcf2b9df16949b77bcec9b03c49e2b
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:3e9be0cbf5910246db314422d3b647f76a316944
-    pristine_git_object: b1a8ee035311b70af45215a2d224f0f83faec287
+    last_write_checksum: sha1:ba6b8275d10d9071000d1ce9af35ac19e099094b
+    pristine_git_object: c9bf45c809ce638079add8457000c0b67c6be31a
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:a2e0d08bb2b147a5bab939d676620d1686f3b024
@@ -20480,8 +20432,8 @@ trackedFiles:
     pristine_git_object: faaf4fb816e5dcaf59ae8e6927e853aa7218a3df
   src/cribl_control_plane/_version.py:
     id: 9c8e5f14504b
-    last_write_checksum: sha1:f61213ef7e7948345c1bd2f13a998f82c7eda905
-    pristine_git_object: fbaa4912eaed82cc065bfb74d5c2eafcdf1a03d9
+    last_write_checksum: sha1:892b317de87d09db2715531c1399915051f269b8
+    pristine_git_object: 88bd1917e0c169736f88fae508fa7a6d4ead1880
   src/cribl_control_plane/acl.py:
     id: 0e865a719763
     last_write_checksum: sha1:7a78ce0cdf9f2abb32f638213162ba2ec809754c
@@ -20604,8 +20556,8 @@ trackedFiles:
     pristine_git_object: 63af9cb836903c89e3db0d04bb4f44141014de8b
   src/cribl_control_plane/models/__init__.py:
     id: 558fbe1bf6ca
-    last_write_checksum: sha1:333a0bf9f3b16f5e8278b1a7e7a06ba618fd59dd
-    pristine_git_object: 7f8a0d4676c1d2a6cbeda0eed72711d3a1583cdf
+    last_write_checksum: sha1:a40dbf0d3cce48dff960e3f2ca58456cd0dc677d
+    pristine_git_object: 57d722d0e7edf571cf578e43386da5e55b436c60
   src/cribl_control_plane/models/acknowledgmentsoptions.py:
     id: 2537877f09eb
     last_write_checksum: sha1:610fd67330eee25b0afc942d175a52130576ed7d
@@ -21600,8 +21552,8 @@ trackedFiles:
     pristine_git_object: 6ece953bc02b65a3b44a860e376ad0655e6e6c9a
   src/cribl_control_plane/models/functionconfschemasnmptrapserialize.py:
     id: 2ec2a6ac12ae
-    last_write_checksum: sha1:9a123bbe08b2b01b346168f0b3dca130d347905a
-    pristine_git_object: 79f9f77ca97f30161e14857a326df6adbdea2fb0
+    last_write_checksum: sha1:dfc28f8faf2537d70d37c91dd9861422e6ae4507
+    pristine_git_object: f7068727e2aeaf0ef9123c5942fe6767db628d30
   src/cribl_control_plane/models/functionconfschematrimtimestamp.py:
     id: 2be781a5b0a9
     last_write_checksum: sha1:ea59b02316d54dbba81340c20402927763e4d3e6
@@ -48563,54 +48515,7 @@ generatedTests:
   updatePacksById: "2025-08-01T02:34:48Z"
   deleteGroupsById: "2025-08-04T02:32:44Z"
   updateGroupsById: "2025-08-04T02:32:44Z"
-releaseNotes: |
- ## Python SDK Changes
- 
- This version of the SDK is generated for Cribl version 4.21.0.
- 
- ### New sources
- 
- * `check_point_sase_syslog`
- * `cisco_asa_syslog`
- * `cisco_ios_syslog`
- * `cisco_meraki_syslog`
- * `cisco_secure_firewall_syslog`
- * `fortigate_syslog`
- * `infoblox_syslog`
- * `juniper_junos_syslog`
- * `litellm`
- * `netgate_pfsense_syslog`
- * `netskope`
- * `salesforce`
- * `sentinelone`
- * `sonicwall_syslog`
- * `sophos_xg_xgs_firewall_syslog`
- * `ubiquiti_unifi_syslog`
- * `vmware_esxi_vcenter_syslog`
- * `watchguard_firebox_syslog`
- * `zoom_webhook`
- 
- ### New destinations
- 
- * `akamai_object_storage_s3`
- * `backblaze_b2`
- * `digitalocean_spaces_s3`
- * `dreamobjects_s3`
- * `elastic_serverless`
- * `exoscale_sos_s3`
- * `fastly_object_storage_s3`
- * `filebase_s3`
- * `fortisiem`
- * `impossible_cloud_s3`
- * `ionos_s3_object_storage`
- * `oracle_cloud_s3`
- * `ovhcloud_object_storage_s3`
- * `scaleway_object_storage_s3`
- * `seagate_lyve_cloud_s3`
- * `securonix`
- * `tencent_cloud_cos_s3`
- * `wasabi`
- 
+releaseNotes: "## Python SDK Changes:\n* `cribl_control_plane.packs.pipelines.list()`:  `response.items[].conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n* `cribl_control_plane.packs.pipelines.create()`: \n  *  `request.conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n  *  `response.items[].conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n* `cribl_control_plane.packs.pipelines.get()`:  `response.items[].conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n* `cribl_control_plane.packs.pipelines.update()`: \n  *  `request.conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n  *  `response.items[].conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n* `cribl_control_plane.packs.pipelines.delete()`:  `response.items[].conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n* `cribl_control_plane.pipelines.list()`:  `response.items[].conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n* `cribl_control_plane.pipelines.create()`: \n  *  `request.conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n  *  `response.items[].conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n* `cribl_control_plane.pipelines.delete()`:  `response.items[].conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n* `cribl_control_plane.pipelines.get()`:  `response.items[].conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n* `cribl_control_plane.pipelines.update()`: \n  *  `request.conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n  *  `response.items[].conf.functions[].union(snmp_trap_serialize).conf.v3user` **Changed** (Breaking ⚠️)\n"
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json

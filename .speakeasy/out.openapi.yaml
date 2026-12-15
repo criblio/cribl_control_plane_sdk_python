@@ -17,7 +17,7 @@ info:
     - Host (Worker or Edge Node) context: /api/v1/w/{nodeId}
 
     - Search context: /api/v1/m/default_search
-  version: 4.21.0-5bbb9984
+  version: 4.21.1-56d22d04
   contact:
     name: Support
     url: https://portal.support.cribl.io
@@ -7999,17 +7999,13 @@ components:
               description: Authentication protocol for the SNMPv3 user.
             authKeyType:
               type: string
-              enum:
-                - manual
-                - secret
+              default: manual
             privProtocol:
               type: string
               description: Privacy protocol for SNMPv3 encryption.
             privKeyType:
               type: string
-              enum:
-                - manual
-                - secret
+              default: manual
           allOf:
             - oneOf:
                 - $ref: "#/components/schemas/SnmpTrapSerializeV3UserAuthProtocolNone"

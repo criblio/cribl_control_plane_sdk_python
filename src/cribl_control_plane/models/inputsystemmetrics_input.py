@@ -17,7 +17,13 @@ from .modeoptionshost import ModeOptionsHost
 from .pqtype import PqType, PqTypeTypedDict
 from .processtype import ProcessType, ProcessTypeTypedDict
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import field_serializer, model_serializer
@@ -45,6 +51,8 @@ class InputSystemMetricsSystemMode(str, Enum, metaclass=utils.OpenEnumMeta):
 
 
 class InputSystemMetricsSystemTypedDict(TypedDict):
+    r"""Select the level of detail for system metrics"""
+
     mode: NotRequired[InputSystemMetricsSystemMode]
     r"""Select the level of detail for system metrics"""
     processes: NotRequired[bool]
@@ -52,6 +60,8 @@ class InputSystemMetricsSystemTypedDict(TypedDict):
 
 
 class InputSystemMetricsSystem(BaseModel):
+    r"""Select the level of detail for system metrics"""
+
     mode: Optional[InputSystemMetricsSystemMode] = None
     r"""Select the level of detail for system metrics"""
 
@@ -68,13 +78,20 @@ class InputSystemMetricsSystem(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["mode", "processes"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -98,6 +115,8 @@ class InputSystemMetricsCPUMode(str, Enum, metaclass=utils.OpenEnumMeta):
 
 
 class InputSystemMetricsCPUTypedDict(TypedDict):
+    r"""Select the level of detail for CPU metrics"""
+
     mode: NotRequired[InputSystemMetricsCPUMode]
     r"""Select the level of detail for CPU metrics"""
     per_cpu: NotRequired[bool]
@@ -109,6 +128,8 @@ class InputSystemMetricsCPUTypedDict(TypedDict):
 
 
 class InputSystemMetricsCPU(BaseModel):
+    r"""Select the level of detail for CPU metrics"""
+
     mode: Optional[InputSystemMetricsCPUMode] = None
     r"""Select the level of detail for CPU metrics"""
 
@@ -131,13 +152,20 @@ class InputSystemMetricsCPU(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["mode", "perCpu", "detail", "time"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -161,6 +189,8 @@ class InputSystemMetricsMemoryMode(str, Enum, metaclass=utils.OpenEnumMeta):
 
 
 class InputSystemMetricsMemoryTypedDict(TypedDict):
+    r"""Select the level of detail for memory metrics"""
+
     mode: NotRequired[InputSystemMetricsMemoryMode]
     r"""Select the level of detail for memory metrics"""
     detail: NotRequired[bool]
@@ -168,6 +198,8 @@ class InputSystemMetricsMemoryTypedDict(TypedDict):
 
 
 class InputSystemMetricsMemory(BaseModel):
+    r"""Select the level of detail for memory metrics"""
+
     mode: Optional[InputSystemMetricsMemoryMode] = None
     r"""Select the level of detail for memory metrics"""
 
@@ -184,13 +216,20 @@ class InputSystemMetricsMemory(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["mode", "detail"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -214,6 +253,8 @@ class InputSystemMetricsNetworkMode(str, Enum, metaclass=utils.OpenEnumMeta):
 
 
 class InputSystemMetricsNetworkTypedDict(TypedDict):
+    r"""Select the level of detail for network metrics"""
+
     mode: NotRequired[InputSystemMetricsNetworkMode]
     r"""Select the level of detail for network metrics"""
     detail: NotRequired[bool]
@@ -227,6 +268,8 @@ class InputSystemMetricsNetworkTypedDict(TypedDict):
 
 
 class InputSystemMetricsNetwork(BaseModel):
+    r"""Select the level of detail for network metrics"""
+
     mode: Optional[InputSystemMetricsNetworkMode] = None
     r"""Select the level of detail for network metrics"""
 
@@ -254,15 +297,22 @@ class InputSystemMetricsNetwork(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             ["mode", "detail", "protocols", "devices", "perInterface"]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -286,6 +336,8 @@ class InputSystemMetricsDiskMode(str, Enum, metaclass=utils.OpenEnumMeta):
 
 
 class InputSystemMetricsDiskTypedDict(TypedDict):
+    r"""Select the level of detail for disk metrics"""
+
     mode: NotRequired[InputSystemMetricsDiskMode]
     r"""Select the level of detail for disk metrics"""
     detail: NotRequired[bool]
@@ -303,6 +355,8 @@ class InputSystemMetricsDiskTypedDict(TypedDict):
 
 
 class InputSystemMetricsDisk(BaseModel):
+    r"""Select the level of detail for disk metrics"""
+
     mode: Optional[InputSystemMetricsDiskMode] = None
     r"""Select the level of detail for disk metrics"""
 
@@ -334,6 +388,9 @@ class InputSystemMetricsDisk(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -346,11 +403,15 @@ class InputSystemMetricsDisk(BaseModel):
                 "perDevice",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -361,32 +422,53 @@ class InputSystemMetricsDisk(BaseModel):
 
 
 class InputSystemMetricsCustomTypedDict(TypedDict):
+    r"""Custom host metric collection settings."""
+
     system: NotRequired[InputSystemMetricsSystemTypedDict]
+    r"""Select the level of detail for system metrics"""
     cpu: NotRequired[InputSystemMetricsCPUTypedDict]
+    r"""Select the level of detail for CPU metrics"""
     memory: NotRequired[InputSystemMetricsMemoryTypedDict]
+    r"""Select the level of detail for memory metrics"""
     network: NotRequired[InputSystemMetricsNetworkTypedDict]
+    r"""Select the level of detail for network metrics"""
     disk: NotRequired[InputSystemMetricsDiskTypedDict]
+    r"""Select the level of detail for disk metrics"""
 
 
 class InputSystemMetricsCustom(BaseModel):
+    r"""Custom host metric collection settings."""
+
     system: Optional[InputSystemMetricsSystem] = None
+    r"""Select the level of detail for system metrics"""
 
     cpu: Optional[InputSystemMetricsCPU] = None
+    r"""Select the level of detail for CPU metrics"""
 
     memory: Optional[InputSystemMetricsMemory] = None
+    r"""Select the level of detail for memory metrics"""
 
     network: Optional[InputSystemMetricsNetwork] = None
+    r"""Select the level of detail for network metrics"""
 
     disk: Optional[InputSystemMetricsDisk] = None
+    r"""Select the level of detail for disk metrics"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["system", "cpu", "memory", "network", "disk"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -397,16 +479,22 @@ class InputSystemMetricsCustom(BaseModel):
 
 
 class InputSystemMetricsHostTypedDict(TypedDict):
+    r"""Select level of detail for host metrics"""
+
     mode: NotRequired[ModeOptionsHost]
     r"""Select level of detail for host metrics"""
     custom: NotRequired[InputSystemMetricsCustomTypedDict]
+    r"""Custom host metric collection settings."""
 
 
 class InputSystemMetricsHost(BaseModel):
+    r"""Select level of detail for host metrics"""
+
     mode: Optional[ModeOptionsHost] = None
     r"""Select level of detail for host metrics"""
 
     custom: Optional[InputSystemMetricsCustom] = None
+    r"""Custom host metric collection settings."""
 
     @field_serializer("mode")
     def serialize_mode(self, value):
@@ -418,13 +506,20 @@ class InputSystemMetricsHost(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["mode", "custom"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -447,24 +542,26 @@ class ContainerMode(str, Enum, metaclass=utils.OpenEnumMeta):
     DISABLED = "disabled"
 
 
-class InputSystemMetricsFilterTypedDict(TypedDict):
+class FilterTypedDict(TypedDict):
     expr: str
     r"""Expression"""
 
 
-class InputSystemMetricsFilter(BaseModel):
+class Filter(BaseModel):
     expr: str
     r"""Expression"""
 
 
 class ContainerTypedDict(TypedDict):
+    r"""Select the level of detail for container metrics"""
+
     mode: NotRequired[ContainerMode]
     r"""Select the level of detail for container metrics"""
     docker_socket: NotRequired[List[str]]
     r"""Full paths for Docker's UNIX-domain socket"""
     docker_timeout: NotRequired[float]
     r"""Timeout, in seconds, for the Docker API"""
-    filters: NotRequired[List[InputSystemMetricsFilterTypedDict]]
+    filters: NotRequired[List[FilterTypedDict]]
     r"""Containers matching any of these will be included. All are included if no filters are added."""
     all_containers: NotRequired[bool]
     r"""Include stopped and paused containers"""
@@ -475,6 +572,8 @@ class ContainerTypedDict(TypedDict):
 
 
 class Container(BaseModel):
+    r"""Select the level of detail for container metrics"""
+
     mode: Optional[ContainerMode] = None
     r"""Select the level of detail for container metrics"""
 
@@ -488,7 +587,7 @@ class Container(BaseModel):
     ] = None
     r"""Timeout, in seconds, for the Docker API"""
 
-    filters: Optional[List[InputSystemMetricsFilter]] = None
+    filters: Optional[List[Filter]] = None
     r"""Containers matching any of these will be included. All are included if no filters are added."""
 
     all_containers: Annotated[Optional[bool], pydantic.Field(alias="allContainers")] = (
@@ -512,6 +611,9 @@ class Container(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -524,11 +626,15 @@ class Container(BaseModel):
                 "detail",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -586,6 +692,9 @@ class InputSystemMetricsPersistence(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -597,11 +706,15 @@ class InputSystemMetricsPersistence(BaseModel):
                 "destPath",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -615,7 +728,7 @@ class InputSystemMetricsInputTypedDict(TypedDict):
     type: InputSystemMetricsType
     r"""Connector type identifier."""
     id: NotRequired[str]
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -631,12 +744,17 @@ class InputSystemMetricsInputTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     interval: NotRequired[float]
     r"""Time, in seconds, between consecutive metric collections. Default is 10 seconds."""
     host: NotRequired[InputSystemMetricsHostTypedDict]
+    r"""Select level of detail for host metrics"""
     process: NotRequired[ProcessTypeTypedDict]
+    r"""Process metric collection settings."""
     container: NotRequired[ContainerTypedDict]
+    r"""Select the level of detail for container metrics"""
     gpu: NotRequired[GpuTypeTypedDict]
+    r"""Select the level of detail for GPU metrics"""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     persistence: NotRequired[InputSystemMetricsPersistenceTypedDict]
@@ -654,7 +772,7 @@ class InputSystemMetricsInput(BaseModel):
     r"""Connector type identifier."""
 
     id: Optional[str] = None
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -680,17 +798,22 @@ class InputSystemMetricsInput(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     interval: Optional[float] = None
     r"""Time, in seconds, between consecutive metric collections. Default is 10 seconds."""
 
     host: Optional[InputSystemMetricsHost] = None
+    r"""Select level of detail for host metrics"""
 
     process: Optional[ProcessType] = None
+    r"""Process metric collection settings."""
 
     container: Optional[Container] = None
+    r"""Select the level of detail for container metrics"""
 
     gpu: Optional[GpuType] = None
+    r"""Select the level of detail for GPU metrics"""
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
@@ -712,6 +835,9 @@ class InputSystemMetricsInput(BaseModel):
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -736,11 +862,15 @@ class InputSystemMetricsInput(BaseModel):
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

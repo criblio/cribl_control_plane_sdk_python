@@ -14,6 +14,10 @@ from .customlogotypesystemsettingsconf import (
     CustomLogoTypeSystemSettingsConf,
     CustomLogoTypeSystemSettingsConfTypedDict,
 )
+from .personalaccesstokenstypesystemsettingsconf import (
+    PersonalAccessTokensTypeSystemSettingsConf,
+    PersonalAccessTokensTypeSystemSettingsConfTypedDict,
+)
 from .piisettings_union import PiiSettingsUnion, PiiSettingsUnionTypedDict
 from .proxytypesystemsettingsconf import (
     ProxyTypeSystemSettingsConf,
@@ -47,7 +51,13 @@ from .workerstypesystemsettingsconf import (
     WorkersTypeSystemSettingsConf,
     WorkersTypeSystemSettingsConfTypedDict,
 )
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import model_serializer
 from typing import Optional
@@ -76,6 +86,10 @@ class SystemSettingsConfTypedDict(TypedDict):
     r"""App configuration."""
     custom_logo: NotRequired[CustomLogoTypeSystemSettingsConfTypedDict]
     r"""Custom logo configuration for the Cribl UI login page and navigation bar."""
+    personal_access_tokens: NotRequired[
+        PersonalAccessTokensTypeSystemSettingsConfTypedDict
+    ]
+    r"""Leader policy for Personal Access Tokens (PATs). When this section is omitted, PATs are disabled."""
     sockets: NotRequired[SocketsTypeSystemSettingsConfTypedDict]
     r"""Unix domain socket configuration."""
     support: NotRequired[SupportTypeSystemSettingsConfTypedDict]
@@ -124,6 +138,12 @@ class SystemSettingsConf(BaseModel):
     ] = None
     r"""Custom logo configuration for the Cribl UI login page and navigation bar."""
 
+    personal_access_tokens: Annotated[
+        Optional[PersonalAccessTokensTypeSystemSettingsConf],
+        pydantic.Field(alias="personalAccessTokens"),
+    ] = None
+    r"""Leader policy for Personal Access Tokens (PATs). When this section is omitted, PATs are disabled."""
+
     sockets: Optional[SocketsTypeSystemSettingsConf] = None
     r"""Unix domain socket configuration."""
 
@@ -131,13 +151,22 @@ class SystemSettingsConf(BaseModel):
     r"""Support and diagnostics settings."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
-        optional_fields = set(["apps", "customLogo", "sockets", "support"])
+        optional_fields = set(
+            ["apps", "customLogo", "personalAccessTokens", "sockets", "support"]
+        )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

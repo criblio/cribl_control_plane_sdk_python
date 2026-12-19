@@ -9,7 +9,13 @@ from .timestampformattypeeventbreakerexistingornewnew import (
     TimestampFormatTypeEventBreakerExistingOrNewNewTypedDict,
 )
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from cribl_control_plane.utils.unions import parse_open_union
 from enum import Enum
 from functools import partial
@@ -31,9 +37,9 @@ class EventBreakerExistingOrNewExistingExistingOrNew(
 ):
     r"""Whether to use an existing event breaker ruleset or create a new one inline."""
 
-    # Use Existing
+    # Use existing
     EXISTING = "existing"
-    # Create New
+    # Create new
     NEW = "new"
 
 
@@ -128,6 +134,9 @@ class EventBreakerExistingOrNewExisting(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -142,11 +151,15 @@ class EventBreakerExistingOrNewExisting(BaseModel):
                 "timestampLatest",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -161,9 +174,9 @@ class EventBreakerExistingOrNewNewRuleTypeCsvExistingOrNew(
 ):
     r"""Whether to use an existing event breaker ruleset or create a new one inline."""
 
-    # Use Existing
+    # Use existing
     EXISTING = "existing"
-    # Create New
+    # Create new
     NEW = "new"
 
 
@@ -280,6 +293,9 @@ class EventBreakerExistingOrNewNewRuleTypeCsv(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -295,11 +311,15 @@ class EventBreakerExistingOrNewNewRuleTypeCsv(BaseModel):
                 "existingRule",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -314,9 +334,9 @@ class EventBreakerExistingOrNewNewRuleTypeHeaderExistingOrNew(
 ):
     r"""Whether to use an existing event breaker ruleset or create a new one inline."""
 
-    # Use Existing
+    # Use existing
     EXISTING = "existing"
-    # Create New
+    # Create new
     NEW = "new"
 
 
@@ -440,6 +460,9 @@ class EventBreakerExistingOrNewNewRuleTypeHeader(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -456,11 +479,15 @@ class EventBreakerExistingOrNewNewRuleTypeHeader(BaseModel):
                 "existingRule",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -475,9 +502,9 @@ class EventBreakerExistingOrNewNewRuleTypeJSONArrayExistingOrNew(
 ):
     r"""Whether to use an existing event breaker ruleset or create a new one inline."""
 
-    # Use Existing
+    # Use existing
     EXISTING = "existing"
-    # Create New
+    # Create new
     NEW = "new"
 
 
@@ -611,6 +638,9 @@ class EventBreakerExistingOrNewNewRuleTypeJSONArray(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -630,11 +660,15 @@ class EventBreakerExistingOrNewNewRuleTypeJSONArray(BaseModel):
                 "existingRule",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -649,9 +683,9 @@ class EventBreakerExistingOrNewNewRuleTypeJSONExistingOrNew(
 ):
     r"""Whether to use an existing event breaker ruleset or create a new one inline."""
 
-    # Use Existing
+    # Use existing
     EXISTING = "existing"
-    # Create New
+    # Create new
     NEW = "new"
 
 
@@ -748,6 +782,9 @@ class EventBreakerExistingOrNewNewRuleTypeJSON(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -762,11 +799,15 @@ class EventBreakerExistingOrNewNewRuleTypeJSON(BaseModel):
                 "existingRule",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -781,9 +822,9 @@ class EventBreakerExistingOrNewNewRuleTypeRegexExistingOrNew(
 ):
     r"""Whether to use an existing event breaker ruleset or create a new one inline."""
 
-    # Use Existing
+    # Use existing
     EXISTING = "existing"
-    # Create New
+    # Create new
     NEW = "new"
 
 
@@ -885,6 +926,9 @@ class EventBreakerExistingOrNewNewRuleTypeRegex(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -899,11 +943,15 @@ class EventBreakerExistingOrNewNewRuleTypeRegex(BaseModel):
                 "existingRule",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1050,13 +1098,20 @@ class PipelineFunctionEventBreaker(BaseModel):
     r"""Unique identifier of the group that contains the Pipeline Function."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["filter", "description", "disabled", "final", "groupId"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 from .configgroupcloud import ConfigGroupCloud, ConfigGroupCloudTypedDict
+from .configgroupsize import ConfigGroupSize, ConfigGroupSizeTypedDict
 from .estimatedingestrateoptionsconfiggroup import EstimatedIngestRateOptionsConfigGroup
 from .typeoptionsconfiggroup import TypeOptionsConfigGroup
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import field_serializer, model_serializer
 from typing import List, Optional
@@ -17,6 +24,10 @@ class GroupCreateRequestTypedDict(TypedDict):
 
     id: str
     r"""Unique identifier."""
+    src_group: NotRequired[str]
+    r"""Fleet or group id this entity was inherited from when served by a Config Helper for a child fleet. Present when inherited from parent, including when the child has a local overlay. Omitted when the entity is local and not inherited. Display-only; never persisted."""
+    src_overridden: NotRequired[bool]
+    r"""If true, the child fleet has a local overlay on an inherited entity. Omitted when inherited and unmodified, or when local and not inherited. Display-only; never persisted."""
     cloud: NotRequired[ConfigGroupCloudTypedDict]
     collectors_ha_enabled: NotRequired[bool]
     r"""Keeps Collector jobs running if the Leader Node fails. Applies only to Stream Worker Groups. Always <code>true</code> for Cribl.Cloud groups; defaults to <code>false</code> for on-prem groups. to Stream Worker Groups. Always <code>true</code> for Cribl.Cloud groups; defaults to <code>false</code> for on-prem groups."""
@@ -32,12 +43,15 @@ class GroupCreateRequestTypedDict(TypedDict):
     r"""Indicates whether this is an internal Search Group. Deprecated. Use to identify Search Groups."""
     max_worker_age: NotRequired[str]
     r"""Maximum duration a Worker or Node can remain disconnected before the Leader removes it. The value is a numeral with units, such as <code>8h</code>, <code>5d</code>, <code>1w</code>."""
+    metrics_spread_enabled: NotRequired[bool]
+    r"""When <code>false</code>, disables deterministic staggering of closed 60s metric bucket sends on Stream Worker Nodes in this group. Defaults to <code>true</code>."""
     name: NotRequired[str]
     r"""Name of the Worker Group, Outpost Group, or Edge Fleet."""
     on_prem: NotRequired[bool]
     r"""If <code>true</code>, the Worker Group, Outpost Group, or Edge Fleet uses customer-hosted (on-prem) workers. If <code>false</code>, the Worker Group, Outpost Group, or Edge Fleet is managed in Cribl.Cloud."""
     provisioned: NotRequired[bool]
     r"""If <code>true</code>, the Cribl.Cloud Worker Group has active Workers provisioned. Applies only to Cribl.Cloud Worker Groups."""
+    size: NotRequired[ConfigGroupSizeTypedDict]
     source_group_id: NotRequired[str]
     r"""The <code>id</code> of an existing Worker Group, Outpost Group, or Edge Fleet to copy configuration from when creating a new Group or Fleet."""
     streamtags: NotRequired[List[str]]
@@ -57,6 +71,14 @@ class GroupCreateRequest(BaseModel):
 
     id: str
     r"""Unique identifier."""
+
+    src_group: Annotated[Optional[str], pydantic.Field(alias="__srcGroup")] = None
+    r"""Fleet or group id this entity was inherited from when served by a Config Helper for a child fleet. Present when inherited from parent, including when the child has a local overlay. Omitted when the entity is local and not inherited. Display-only; never persisted."""
+
+    src_overridden: Annotated[
+        Optional[bool], pydantic.Field(alias="__srcOverridden")
+    ] = None
+    r"""If true, the child fleet has a local overlay on an inherited entity. Omitted when inherited and unmodified, or when local and not inherited. Display-only; never persisted."""
 
     cloud: Optional[ConfigGroupCloud] = None
 
@@ -100,6 +122,11 @@ class GroupCreateRequest(BaseModel):
     )
     r"""Maximum duration a Worker or Node can remain disconnected before the Leader removes it. The value is a numeral with units, such as <code>8h</code>, <code>5d</code>, <code>1w</code>."""
 
+    metrics_spread_enabled: Annotated[
+        Optional[bool], pydantic.Field(alias="metricsSpreadEnabled")
+    ] = None
+    r"""When <code>false</code>, disables deterministic staggering of closed 60s metric bucket sends on Stream Worker Nodes in this group. Defaults to <code>true</code>."""
+
     name: Optional[str] = None
     r"""Name of the Worker Group, Outpost Group, or Edge Fleet."""
 
@@ -108,6 +135,8 @@ class GroupCreateRequest(BaseModel):
 
     provisioned: Optional[bool] = None
     r"""If <code>true</code>, the Cribl.Cloud Worker Group has active Workers provisioned. Applies only to Cribl.Cloud Worker Groups."""
+
+    size: Optional[ConfigGroupSize] = None
 
     source_group_id: Annotated[Optional[str], pydantic.Field(alias="sourceGroupId")] = (
         None
@@ -157,9 +186,14 @@ class GroupCreateRequest(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "__srcGroup",
+                "__srcOverridden",
                 "cloud",
                 "collectorsHaEnabled",
                 "description",
@@ -168,9 +202,11 @@ class GroupCreateRequest(BaseModel):
                 "isFleet",
                 "isSearch",
                 "maxWorkerAge",
+                "metricsSpreadEnabled",
                 "name",
                 "onPrem",
                 "provisioned",
+                "size",
                 "sourceGroupId",
                 "streamtags",
                 "tags",
@@ -179,11 +215,15 @@ class GroupCreateRequest(BaseModel):
                 "workerRemoteAccess",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

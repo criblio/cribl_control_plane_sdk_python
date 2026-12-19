@@ -21,7 +21,12 @@ def get_body_content(req: httpx.Request) -> str:
 
 
 def get_default_logger() -> Logger:
-    if os.getenv("CRIBLCONTROLPLANE_DEBUG"):
+    if os.getenv("CRIBLCONTROLPLANE_DEBUG", "").strip().lower() in (
+        "true",
+        "1",
+        "yes",
+        "on",
+    ):
         logging.basicConfig(level=logging.DEBUG)
         return logging.getLogger("cribl_control_plane")
     return NoOpLogger()

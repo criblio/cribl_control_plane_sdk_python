@@ -3,7 +3,13 @@
 from __future__ import annotations
 from .hbleaderinfo import HBLeaderInfo, HBLeaderInfoTypedDict
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import field_serializer, model_serializer
@@ -14,14 +20,22 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 class ConfigTypedDict(TypedDict):
     r"""Configuration bundle and policy revision metadata for the node."""
 
+    api_credentials_rev: NotRequired[str]
+    r"""Current API credentials revision string. Only used in leader <> leader universal subscription."""
     features_rev: NotRequired[str]
     r"""Feature flags or feature revision string for the bundle."""
     hb_period_seconds: NotRequired[int]
     r"""Worker-to-Leader heartbeat interval, in seconds."""
     log_stream_env: NotRequired[str]
     r"""GitOps or LogStream environment label associated with the bundle."""
+    metrics_spread_delay_ms: NotRequired[int]
+    r"""Planned delay (ms) applied by a persistent Stream worker before sending closed 60s metric buckets, or 0 when disabled."""
+    metrics_spread_enabled: NotRequired[bool]
+    r"""Whether closed-bucket metrics spread is currently enabled on this Stream worker."""
     policy_rev: NotRequired[str]
     r"""Current policies revision string."""
+    teams_rev: NotRequired[str]
+    r"""Current teams revision string. Only used in leader <> leader universal subscription."""
     users_rev: NotRequired[str]
     r"""Current users revision string. Only used in leader <> leader universal subscription."""
     version: NotRequired[str]
@@ -30,6 +44,11 @@ class ConfigTypedDict(TypedDict):
 
 class Config(BaseModel):
     r"""Configuration bundle and policy revision metadata for the node."""
+
+    api_credentials_rev: Annotated[
+        Optional[str], pydantic.Field(alias="apiCredentialsRev")
+    ] = None
+    r"""Current API credentials revision string. Only used in leader <> leader universal subscription."""
 
     features_rev: Annotated[Optional[str], pydantic.Field(alias="featuresRev")] = None
     r"""Feature flags or feature revision string for the bundle."""
@@ -44,8 +63,21 @@ class Config(BaseModel):
     )
     r"""GitOps or LogStream environment label associated with the bundle."""
 
+    metrics_spread_delay_ms: Annotated[
+        Optional[int], pydantic.Field(alias="metricsSpreadDelayMs")
+    ] = None
+    r"""Planned delay (ms) applied by a persistent Stream worker before sending closed 60s metric buckets, or 0 when disabled."""
+
+    metrics_spread_enabled: Annotated[
+        Optional[bool], pydantic.Field(alias="metricsSpreadEnabled")
+    ] = None
+    r"""Whether closed-bucket metrics spread is currently enabled on this Stream worker."""
+
     policy_rev: Annotated[Optional[str], pydantic.Field(alias="policyRev")] = None
     r"""Current policies revision string."""
+
+    teams_rev: Annotated[Optional[str], pydantic.Field(alias="teamsRev")] = None
+    r"""Current teams revision string. Only used in leader <> leader universal subscription."""
 
     users_rev: Annotated[Optional[str], pydantic.Field(alias="usersRev")] = None
     r"""Current users revision string. Only used in leader <> leader universal subscription."""
@@ -54,22 +86,33 @@ class Config(BaseModel):
     r"""Configuration bundle version."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "apiCredentialsRev",
                 "featuresRev",
                 "hbPeriodSeconds",
                 "logStreamEnv",
+                "metricsSpreadDelayMs",
+                "metricsSpreadEnabled",
                 "policyRev",
+                "teamsRev",
                 "usersRev",
                 "version",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -82,9 +125,11 @@ class Config(BaseModel):
 class DistMode(str, Enum, metaclass=utils.OpenEnumMeta):
     r"""Distributed deployment mode for the instance."""
 
+    DEDICATED_ORG_LEADER = "dedicated-org-leader"
     EDGE = "edge"
     MANAGED_EDGE = "managed-edge"
     MASTER = "master"
+    ORG_LEADER = "org-leader"
     OUTPOST = "outpost"
     SEARCH_SUPERVISOR = "search-supervisor"
     SINGLE = "single"
@@ -102,6 +147,8 @@ class HBCriblInfoTypedDict(TypedDict):
     r"""Unique instance identifier for the Cribl node."""
     start_time: int
     r"""Timestamp (in Unix time) when the Cribl server process started, in milliseconds."""
+    auto_lookup_versions: NotRequired[Dict[str, Dict[str, str]]]
+    r"""Objects that map Lookup files to deployment versions."""
     deployment_id: NotRequired[str]
     r"""Unique identifier for the deployment assigned for the node."""
     disable_sni_routing: NotRequired[bool]
@@ -115,8 +162,11 @@ class HBCriblInfoTypedDict(TypedDict):
     master: NotRequired[HBLeaderInfoTypedDict]
     r"""Connection parameters for the Leader Node, as reported in a Worker heartbeat."""
     overlay_id: NotRequired[str]
+    r"""Currently active overlay identifier on the node. Omitted if no overlay is active."""
     pid: NotRequired[int]
     r"""The process ID."""
+    pinned_secret_store_types: NotRequired[List[str]]
+    r"""Secret store types for which this Outpost can read a specific secret version. Omitted by older Outposts."""
     socks_enabled: NotRequired[bool]
     r"""If <code>true</code>, SOCKS proxy connectivity is enabled for the node."""
     tags: NotRequired[List[str]]
@@ -141,6 +191,11 @@ class HBCriblInfo(BaseModel):
     start_time: Annotated[int, pydantic.Field(alias="startTime")]
     r"""Timestamp (in Unix time) when the Cribl server process started, in milliseconds."""
 
+    auto_lookup_versions: Annotated[
+        Optional[Dict[str, Dict[str, str]]], pydantic.Field(alias="autoLookupVersions")
+    ] = None
+    r"""Objects that map Lookup files to deployment versions."""
+
     deployment_id: Annotated[Optional[str], pydantic.Field(alias="deploymentId")] = None
     r"""Unique identifier for the deployment assigned for the node."""
 
@@ -164,9 +219,15 @@ class HBCriblInfo(BaseModel):
     r"""Connection parameters for the Leader Node, as reported in a Worker heartbeat."""
 
     overlay_id: Annotated[Optional[str], pydantic.Field(alias="overlayId")] = None
+    r"""Currently active overlay identifier on the node. Omitted if no overlay is active."""
 
     pid: Optional[int] = None
     r"""The process ID."""
+
+    pinned_secret_store_types: Annotated[
+        Optional[List[str]], pydantic.Field(alias="pinnedSecretStoreTypes")
+    ] = None
+    r"""Secret store types for which this Outpost can read a specific secret version. Omitted by older Outposts."""
 
     socks_enabled: Annotated[Optional[bool], pydantic.Field(alias="socksEnabled")] = (
         None
@@ -189,9 +250,13 @@ class HBCriblInfo(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "autoLookupVersions",
                 "deploymentId",
                 "disableSNIRouting",
                 "edgeNodes",
@@ -200,16 +265,21 @@ class HBCriblInfo(BaseModel):
                 "master",
                 "overlayId",
                 "pid",
+                "pinnedSecretStoreTypes",
                 "socksEnabled",
                 "tags",
                 "version",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

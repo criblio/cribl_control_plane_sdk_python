@@ -5,7 +5,13 @@ from .paginationoptionsrestdiscoverydiscovertypehttppagination import (
     PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination,
 )
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from cribl_control_plane.utils.unions import parse_open_union
 from functools import partial
 import pydantic
@@ -17,6 +23,7 @@ from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 class RestDiscoveryDiscoverTypeHTTPPaginationTypeRequestPageTypedDict(TypedDict):
     type: PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination
+    r"""Pagination"""
     page_field: str
     r"""Query string parameter that sets the page index to be returned. Example: /api/v1/query?term=cribl&page_size=100&page_number=0"""
     size_field: str
@@ -51,6 +58,7 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeRequestPageTypedDict(TypedDict)
 
 class RestDiscoveryDiscoverTypeHTTPPaginationTypeRequestPage(BaseModel):
     type: PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination
+    r"""Pagination"""
 
     page_field: Annotated[str, pydantic.Field(alias="pageField")]
     r"""Query string parameter that sets the page index to be returned. Example: /api/v1/query?term=cribl&page_size=100&page_number=0"""
@@ -119,6 +127,9 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeRequestPage(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -134,11 +145,15 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeRequestPage(BaseModel):
                 "limit",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -150,6 +165,7 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeRequestPage(BaseModel):
 
 class RestDiscoveryDiscoverTypeHTTPPaginationTypeRequestOffsetTypedDict(TypedDict):
     type: PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination
+    r"""Pagination"""
     offset_field: str
     r"""Query string parameter that sets the index from which to begin returning records. Example: /api/v1/query?term=cribl&limit=100&offset=0"""
     limit_field: str
@@ -184,6 +200,7 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeRequestOffsetTypedDict(TypedDic
 
 class RestDiscoveryDiscoverTypeHTTPPaginationTypeRequestOffset(BaseModel):
     type: PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination
+    r"""Pagination"""
 
     offset_field: Annotated[str, pydantic.Field(alias="offsetField")]
     r"""Query string parameter that sets the index from which to begin returning records. Example: /api/v1/query?term=cribl&limit=100&offset=0"""
@@ -252,6 +269,9 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeRequestOffset(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -267,11 +287,15 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeRequestOffset(BaseModel):
                 "totalPageField",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -283,6 +307,7 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeRequestOffset(BaseModel):
 
 class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeaderLinkTypedDict(TypedDict):
     type: PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination
+    r"""Pagination"""
     next_relation_attribute: str
     r"""Relation name used in the link header that refers to the next page in the result set. Example: rel=\"next\" refers to the next page of results: <https://myHost/nextPage>; rel=\"next\" """
     max_pages: float
@@ -317,6 +342,7 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeaderLinkTypedDict(Typ
 
 class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeaderLink(BaseModel):
     type: PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination
+    r"""Pagination"""
 
     next_relation_attribute: Annotated[
         str, pydantic.Field(alias="nextRelationAttribute")
@@ -385,6 +411,9 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeaderLink(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -403,11 +432,15 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeaderLink(BaseModel):
                 "totalPageField",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -435,6 +468,7 @@ r"""Names of attributes within the response that contain next-page information""
 
 class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeaderTypedDict(TypedDict):
     type: PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination
+    r"""Pagination"""
     attribute: RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeaderResponseAttributesTypedDict
     r"""Names of attributes within the response that contain next-page information"""
     max_pages: float
@@ -471,6 +505,7 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeaderTypedDict(TypedDi
 
 class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeader(BaseModel):
     type: PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination
+    r"""Pagination"""
 
     attribute: (
         RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeaderResponseAttributes
@@ -544,6 +579,9 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeader(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -563,11 +601,15 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeader(BaseModel):
                 "totalPageField",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -595,6 +637,7 @@ r"""Names of attributes within the response that contain next-page information""
 
 class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseBodyTypedDict(TypedDict):
     type: PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination
+    r"""Pagination"""
     attribute: RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseBodyResponseAttributesTypedDict
     r"""Names of attributes within the response that contain next-page information"""
     max_pages: float
@@ -631,6 +674,7 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseBodyTypedDict(TypedDict
 
 class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseBody(BaseModel):
     type: PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination
+    r"""Pagination"""
 
     attribute: RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseBodyResponseAttributes
     r"""Names of attributes within the response that contain next-page information"""
@@ -702,6 +746,9 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseBody(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -721,11 +768,15 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseBody(BaseModel):
                 "totalPageField",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -737,6 +788,7 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseBody(BaseModel):
 
 class RestDiscoveryDiscoverTypeHTTPPaginationTypeNoneTypedDict(TypedDict):
     type: PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination
+    r"""Pagination"""
     max_pages: NotRequired[float]
     r"""Maximum number of pages to retrieve for the discover task. Defaults to 50 pages. Set to 0 to retrieve all pages."""
     last_page_expr: NotRequired[str]
@@ -771,6 +823,7 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeNoneTypedDict(TypedDict):
 
 class RestDiscoveryDiscoverTypeHTTPPaginationTypeNone(BaseModel):
     type: PaginationOptionsRestDiscoveryDiscoverTypeHTTPPagination
+    r"""Pagination"""
 
     max_pages: Annotated[Optional[float], pydantic.Field(alias="maxPages")] = None
     r"""Maximum number of pages to retrieve for the discover task. Defaults to 50 pages. Set to 0 to retrieve all pages."""
@@ -839,6 +892,9 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeNone(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -859,11 +915,15 @@ class RestDiscoveryDiscoverTypeHTTPPaginationTypeNone(BaseModel):
                 "totalPageField",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -884,6 +944,7 @@ PaginationTypeRestDiscoveryDiscoverTypeHTTPTypedDict = TypeAliasType(
         RestDiscoveryDiscoverTypeHTTPPaginationTypeResponseHeaderTypedDict,
     ],
 )
+r"""Settings that control how the Collector paginates through Discover results."""
 
 
 class UnknownPaginationTypeRestDiscoveryDiscoverTypeHTTP(BaseModel):
@@ -926,6 +987,7 @@ PaginationTypeRestDiscoveryDiscoverTypeHTTP = Annotated[
         )
     ),
 ]
+r"""Settings that control how the Collector paginates through Discover results."""
 
 
 try:

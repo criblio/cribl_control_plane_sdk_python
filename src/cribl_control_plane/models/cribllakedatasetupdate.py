@@ -10,7 +10,13 @@ from .lakedatasetsearchconfig import (
 )
 from .storageclassoptionscribllakedataset import StorageClassOptionsCriblLakeDataset
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import field_serializer, model_serializer
 from typing import List, Optional
@@ -34,6 +40,8 @@ class CriblLakeDatasetUpdateTypedDict(TypedDict):
     id: NotRequired[str]
     r"""Unique identifier for the Dataset. Optional; the path parameter <code>id</code> is authoritative."""
     metrics: NotRequired[LakeDatasetMetricsTypedDict]
+    provider_path: NotRequired[str]
+    r"""Storage path within the provider (for example an S3 prefix or Azure container). Independent of <code>id</code> for catalog-backed Datasets so name reuse after delete cannot collide with lingering object-storage data. When omitted, <code>id</code> is the storage path (legacy YAML Datasets)."""
     retention_period_in_days: NotRequired[int]
     r"""Dataset retention period, in days."""
     search_config: NotRequired[LakeDatasetSearchConfigTypedDict]
@@ -79,6 +87,9 @@ class CriblLakeDatasetUpdate(BaseModel):
 
     metrics: Optional[LakeDatasetMetrics] = None
 
+    provider_path: Annotated[Optional[str], pydantic.Field(alias="providerPath")] = None
+    r"""Storage path within the provider (for example an S3 prefix or Azure container). Independent of <code>id</code> for catalog-backed Datasets so name reuse after delete cannot collide with lingering object-storage data. When omitted, <code>id</code> is the storage path (legacy YAML Datasets)."""
+
     retention_period_in_days: Annotated[
         Optional[int], pydantic.Field(alias="retentionPeriodInDays")
     ] = None
@@ -121,6 +132,9 @@ class CriblLakeDatasetUpdate(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -133,6 +147,7 @@ class CriblLakeDatasetUpdate(BaseModel):
                 "httpDAUsed",
                 "id",
                 "metrics",
+                "providerPath",
                 "retentionPeriodInDays",
                 "searchConfig",
                 "storageClass",
@@ -140,11 +155,15 @@ class CriblLakeDatasetUpdate(BaseModel):
                 "viewName",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

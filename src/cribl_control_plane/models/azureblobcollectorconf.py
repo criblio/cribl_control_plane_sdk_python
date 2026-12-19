@@ -6,7 +6,13 @@ from .certificatetypeazureblobauthtypeclientcert import (
     CertificateTypeAzureBlobAuthTypeClientCertTypedDict,
 )
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from cribl_control_plane.utils.unions import parse_open_union
 from enum import Enum
 from functools import partial
@@ -51,6 +57,7 @@ class AzureBlobAuthTypeClientCertTypedDict(TypedDict):
     client_id: str
     r"""The service principal's client ID"""
     certificate: CertificateTypeAzureBlobAuthTypeClientCertTypedDict
+    r"""Certificate credentials for the service principal."""
     container_name: str
     r"""Container to collect from. This value can be a constant, or a JavaScript expression that can only be evaluated at init time. Example referencing a Global Variable: myBucket-${C.vars.myVar}"""
     auth_type: NotRequired[AzureBlobAuthTypeClientCertAuthenticationMethod]
@@ -71,6 +78,8 @@ class AzureBlobAuthTypeClientCertTypedDict(TypedDict):
     r"""Include Azure Blob metadata in collected events. In each event, metadata will be located at: __collectible.metadata."""
     include_tags: NotRequired[bool]
     r"""Include Azure Blob tags in collected events. In each event, tags will be located at: __collectible.tags. Disable this feature when using a Shared Access Signature Connection String, to prevent errors."""
+    blob_types: NotRequired[List[str]]
+    r"""Azure blob types to include during collection. At least one type must be selected. Append blobs may cause data duplication when collected before they are finalized."""
     max_batch_size: NotRequired[float]
     r"""Maximum number of metadata objects to batch before recording as results"""
     disable_time_filter: NotRequired[bool]
@@ -114,6 +123,7 @@ class AzureBlobAuthTypeClientCert(BaseModel):
     r"""The service principal's client ID"""
 
     certificate: CertificateTypeAzureBlobAuthTypeClientCert
+    r"""Certificate credentials for the service principal."""
 
     container_name: Annotated[str, pydantic.Field(alias="containerName")]
     r"""Container to collect from. This value can be a constant, or a JavaScript expression that can only be evaluated at init time. Example referencing a Global Variable: myBucket-${C.vars.myVar}"""
@@ -151,6 +161,9 @@ class AzureBlobAuthTypeClientCert(BaseModel):
 
     include_tags: Annotated[Optional[bool], pydantic.Field(alias="includeTags")] = None
     r"""Include Azure Blob tags in collected events. In each event, tags will be located at: __collectible.tags. Disable this feature when using a Shared Access Signature Connection String, to prevent errors."""
+
+    blob_types: Annotated[Optional[List[str]], pydantic.Field(alias="blobTypes")] = None
+    r"""Azure blob types to include during collection. At least one type must be selected. Append blobs may cause data duplication when collected before they are finalized."""
 
     max_batch_size: Annotated[Optional[float], pydantic.Field(alias="maxBatchSize")] = (
         None
@@ -235,6 +248,9 @@ class AzureBlobAuthTypeClientCert(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -247,6 +263,7 @@ class AzureBlobAuthTypeClientCert(BaseModel):
                 "recurse",
                 "includeMetadata",
                 "includeTags",
+                "blobTypes",
                 "maxBatchSize",
                 "disableTimeFilter",
                 "parquetChunkSizeMB",
@@ -264,11 +281,15 @@ class AzureBlobAuthTypeClientCert(BaseModel):
                 "__template_path",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -343,6 +364,8 @@ class AzureBlobAuthTypeClientSecretTypedDict(TypedDict):
     r"""Include Azure Blob metadata in collected events. In each event, metadata will be located at: __collectible.metadata."""
     include_tags: NotRequired[bool]
     r"""Include Azure Blob tags in collected events. In each event, tags will be located at: __collectible.tags. Disable this feature when using a Shared Access Signature Connection String, to prevent errors."""
+    blob_types: NotRequired[List[str]]
+    r"""Azure blob types to include during collection. At least one type must be selected. Append blobs may cause data duplication when collected before they are finalized."""
     max_batch_size: NotRequired[float]
     r"""Maximum number of metadata objects to batch before recording as results"""
     disable_time_filter: NotRequired[bool]
@@ -358,6 +381,7 @@ class AzureBlobAuthTypeClientSecretTypedDict(TypedDict):
     text_secret: NotRequired[str]
     r"""Text secret"""
     certificate: NotRequired[CertificateTypeAzureBlobAuthTypeClientCertTypedDict]
+    r"""Certificate credentials for the service principal."""
     template_container_name: NotRequired[str]
     r"""Binds 'containerName' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'containerName' at runtime."""
     template_path: NotRequired[str]
@@ -439,6 +463,9 @@ class AzureBlobAuthTypeClientSecret(BaseModel):
     include_tags: Annotated[Optional[bool], pydantic.Field(alias="includeTags")] = None
     r"""Include Azure Blob tags in collected events. In each event, tags will be located at: __collectible.tags. Disable this feature when using a Shared Access Signature Connection String, to prevent errors."""
 
+    blob_types: Annotated[Optional[List[str]], pydantic.Field(alias="blobTypes")] = None
+    r"""Azure blob types to include during collection. At least one type must be selected. Append blobs may cause data duplication when collected before they are finalized."""
+
     max_batch_size: Annotated[Optional[float], pydantic.Field(alias="maxBatchSize")] = (
         None
     )
@@ -473,6 +500,7 @@ class AzureBlobAuthTypeClientSecret(BaseModel):
     r"""Text secret"""
 
     certificate: Optional[CertificateTypeAzureBlobAuthTypeClientCert] = None
+    r"""Certificate credentials for the service principal."""
 
     template_container_name: Annotated[
         Optional[str], pydantic.Field(alias="__template_containerName")
@@ -494,6 +522,9 @@ class AzureBlobAuthTypeClientSecret(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -511,6 +542,7 @@ class AzureBlobAuthTypeClientSecret(BaseModel):
                 "recurse",
                 "includeMetadata",
                 "includeTags",
+                "blobTypes",
                 "maxBatchSize",
                 "disableTimeFilter",
                 "parquetChunkSizeMB",
@@ -523,11 +555,15 @@ class AzureBlobAuthTypeClientSecret(BaseModel):
                 "__template_path",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -582,6 +618,8 @@ class AzureBlobAuthTypeSecretTypedDict(TypedDict):
     r"""Include Azure Blob metadata in collected events. In each event, metadata will be located at: __collectible.metadata."""
     include_tags: NotRequired[bool]
     r"""Include Azure Blob tags in collected events. In each event, tags will be located at: __collectible.tags. Disable this feature when using a Shared Access Signature Connection String, to prevent errors."""
+    blob_types: NotRequired[List[str]]
+    r"""Azure blob types to include during collection. At least one type must be selected. Append blobs may cause data duplication when collected before they are finalized."""
     max_batch_size: NotRequired[float]
     r"""Maximum number of metadata objects to batch before recording as results"""
     disable_time_filter: NotRequired[bool]
@@ -617,6 +655,7 @@ class AzureBlobAuthTypeSecretTypedDict(TypedDict):
     template_azure_cloud: NotRequired[str]
     r"""Binds 'azureCloud' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'azureCloud' at runtime."""
     certificate: NotRequired[CertificateTypeAzureBlobAuthTypeClientCertTypedDict]
+    r"""Certificate credentials for the service principal."""
     template_container_name: NotRequired[str]
     r"""Binds 'containerName' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'containerName' at runtime."""
     template_path: NotRequired[str]
@@ -655,6 +694,9 @@ class AzureBlobAuthTypeSecret(BaseModel):
 
     include_tags: Annotated[Optional[bool], pydantic.Field(alias="includeTags")] = None
     r"""Include Azure Blob tags in collected events. In each event, tags will be located at: __collectible.tags. Disable this feature when using a Shared Access Signature Connection String, to prevent errors."""
+
+    blob_types: Annotated[Optional[List[str]], pydantic.Field(alias="blobTypes")] = None
+    r"""Azure blob types to include during collection. At least one type must be selected. Append blobs may cause data duplication when collected before they are finalized."""
 
     max_batch_size: Annotated[Optional[float], pydantic.Field(alias="maxBatchSize")] = (
         None
@@ -736,6 +778,7 @@ class AzureBlobAuthTypeSecret(BaseModel):
     r"""Binds 'azureCloud' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'azureCloud' at runtime."""
 
     certificate: Optional[CertificateTypeAzureBlobAuthTypeClientCert] = None
+    r"""Certificate credentials for the service principal."""
 
     template_container_name: Annotated[
         Optional[str], pydantic.Field(alias="__template_containerName")
@@ -757,6 +800,9 @@ class AzureBlobAuthTypeSecret(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -767,6 +813,7 @@ class AzureBlobAuthTypeSecret(BaseModel):
                 "recurse",
                 "includeMetadata",
                 "includeTags",
+                "blobTypes",
                 "maxBatchSize",
                 "disableTimeFilter",
                 "parquetChunkSizeMB",
@@ -789,11 +836,15 @@ class AzureBlobAuthTypeSecret(BaseModel):
                 "__template_path",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -850,6 +901,8 @@ class AzureBlobAuthTypeManualTypedDict(TypedDict):
     r"""Include Azure Blob metadata in collected events. In each event, metadata will be located at: __collectible.metadata."""
     include_tags: NotRequired[bool]
     r"""Include Azure Blob tags in collected events. In each event, tags will be located at: __collectible.tags. Disable this feature when using a Shared Access Signature Connection String, to prevent errors."""
+    blob_types: NotRequired[List[str]]
+    r"""Azure blob types to include during collection. At least one type must be selected. Append blobs may cause data duplication when collected before they are finalized."""
     max_batch_size: NotRequired[float]
     r"""Maximum number of metadata objects to batch before recording as results"""
     disable_time_filter: NotRequired[bool]
@@ -883,6 +936,7 @@ class AzureBlobAuthTypeManualTypedDict(TypedDict):
     template_azure_cloud: NotRequired[str]
     r"""Binds 'azureCloud' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'azureCloud' at runtime."""
     certificate: NotRequired[CertificateTypeAzureBlobAuthTypeClientCertTypedDict]
+    r"""Certificate credentials for the service principal."""
     template_container_name: NotRequired[str]
     r"""Binds 'containerName' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'containerName' at runtime."""
     template_path: NotRequired[str]
@@ -926,6 +980,9 @@ class AzureBlobAuthTypeManual(BaseModel):
 
     include_tags: Annotated[Optional[bool], pydantic.Field(alias="includeTags")] = None
     r"""Include Azure Blob tags in collected events. In each event, tags will be located at: __collectible.tags. Disable this feature when using a Shared Access Signature Connection String, to prevent errors."""
+
+    blob_types: Annotated[Optional[List[str]], pydantic.Field(alias="blobTypes")] = None
+    r"""Azure blob types to include during collection. At least one type must be selected. Append blobs may cause data duplication when collected before they are finalized."""
 
     max_batch_size: Annotated[Optional[float], pydantic.Field(alias="maxBatchSize")] = (
         None
@@ -1000,6 +1057,7 @@ class AzureBlobAuthTypeManual(BaseModel):
     r"""Binds 'azureCloud' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'azureCloud' at runtime."""
 
     certificate: Optional[CertificateTypeAzureBlobAuthTypeClientCert] = None
+    r"""Certificate credentials for the service principal."""
 
     template_container_name: Annotated[
         Optional[str], pydantic.Field(alias="__template_containerName")
@@ -1021,6 +1079,9 @@ class AzureBlobAuthTypeManual(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -1032,6 +1093,7 @@ class AzureBlobAuthTypeManual(BaseModel):
                 "recurse",
                 "includeMetadata",
                 "includeTags",
+                "blobTypes",
                 "maxBatchSize",
                 "disableTimeFilter",
                 "parquetChunkSizeMB",
@@ -1053,11 +1115,15 @@ class AzureBlobAuthTypeManual(BaseModel):
                 "__template_path",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

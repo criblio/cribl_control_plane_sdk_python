@@ -14,7 +14,13 @@ from .saslmechanismoptionssasloauthbearerplain import (
     SaslMechanismOptionsSaslOauthbearerPlain,
 )
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import field_serializer, model_serializer
 from typing import Optional
@@ -25,6 +31,7 @@ class AuthenticationTypeUseTypedDict(TypedDict):
     r"""Authentication parameters to use when connecting to brokers. Using TLS is highly recommended."""
 
     disabled: bool
+    r"""Disabled"""
     auth_type: NotRequired[AuthenticationMethodOptionsSaslManualSecret]
     r"""Enter password directly, or select a stored secret"""
     password: NotRequired[str]
@@ -32,11 +39,13 @@ class AuthenticationTypeUseTypedDict(TypedDict):
     text_secret: NotRequired[str]
     r"""Select or create a stored text secret"""
     mechanism: NotRequired[SaslMechanismOptionsSaslOauthbearerPlain]
+    r"""SASL mechanism"""
     username: NotRequired[str]
     r"""The username for authentication. For Event Hubs, this should always be $ConnectionString."""
     client_secret_auth_type: NotRequired[
         AuthenticationMethodOptionsSaslCertificateManual
     ]
+    r"""Authentication method"""
     client_secret: NotRequired[str]
     r"""client_secret to pass in the OAuth request parameter"""
     client_text_secret: NotRequired[str]
@@ -44,8 +53,11 @@ class AuthenticationTypeUseTypedDict(TypedDict):
     certificate_name: NotRequired[str]
     r"""Select or create a stored certificate"""
     cert_path: NotRequired[str]
+    r"""Path to the client certificate file."""
     priv_key_path: NotRequired[str]
+    r"""Path to the client private key file."""
     passphrase: NotRequired[str]
+    r"""Passphrase used to decrypt the client private key."""
     oauth_endpoint: NotRequired[MicrosoftEntraIDAuthenticationEndpointOptionsSasl]
     r"""Endpoint used to acquire authentication tokens from Azure"""
     client_id: NotRequired[str]
@@ -72,6 +84,7 @@ class AuthenticationTypeUse(BaseModel):
     r"""Authentication parameters to use when connecting to brokers. Using TLS is highly recommended."""
 
     disabled: bool
+    r"""Disabled"""
 
     auth_type: Annotated[
         Optional[AuthenticationMethodOptionsSaslManualSecret],
@@ -86,6 +99,7 @@ class AuthenticationTypeUse(BaseModel):
     r"""Select or create a stored text secret"""
 
     mechanism: Optional[SaslMechanismOptionsSaslOauthbearerPlain] = None
+    r"""SASL mechanism"""
 
     username: Optional[str] = None
     r"""The username for authentication. For Event Hubs, this should always be $ConnectionString."""
@@ -94,6 +108,7 @@ class AuthenticationTypeUse(BaseModel):
         Optional[AuthenticationMethodOptionsSaslCertificateManual],
         pydantic.Field(alias="clientSecretAuthType"),
     ] = None
+    r"""Authentication method"""
 
     client_secret: Annotated[Optional[str], pydantic.Field(alias="clientSecret")] = None
     r"""client_secret to pass in the OAuth request parameter"""
@@ -109,10 +124,13 @@ class AuthenticationTypeUse(BaseModel):
     r"""Select or create a stored certificate"""
 
     cert_path: Annotated[Optional[str], pydantic.Field(alias="certPath")] = None
+    r"""Path to the client certificate file."""
 
     priv_key_path: Annotated[Optional[str], pydantic.Field(alias="privKeyPath")] = None
+    r"""Path to the client private key file."""
 
     passphrase: Optional[str] = None
+    r"""Passphrase used to decrypt the client private key."""
 
     oauth_endpoint: Annotated[
         Optional[MicrosoftEntraIDAuthenticationEndpointOptionsSasl],
@@ -196,6 +214,9 @@ class AuthenticationTypeUse(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -223,11 +244,15 @@ class AuthenticationTypeUse(BaseModel):
                 "__template_scope",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

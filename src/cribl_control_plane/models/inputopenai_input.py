@@ -16,7 +16,13 @@ from .refreshrequestparamconfhealthcheckauthenticationoauthsecret import (
 )
 from .retryrulestype import RetryRulesType, RetryRulesTypeTypedDict
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import field_serializer, model_serializer
@@ -31,11 +37,11 @@ class InputOpenaiType(str, Enum):
 
 
 class InputOpenaiManageStateTypedDict(TypedDict):
-    pass
+    r"""Controls for viewing and managing the collector state."""
 
 
 class InputOpenaiManageState(BaseModel):
-    pass
+    r"""Controls for viewing and managing the collector state."""
 
 
 class PaginationType(str, Enum, metaclass=utils.OpenEnumMeta):
@@ -61,7 +67,7 @@ class InputOpenaiLogLevel(str, Enum, metaclass=utils.OpenEnumMeta):
     SILLY = "silly"
 
 
-class ContentConfigInputTypedDict(TypedDict):
+class InputOpenaiContentConfigInputTypedDict(TypedDict):
     request_params: List[
         RefreshRequestParamConfHealthCheckAuthenticationOauthSecretTypedDict
     ]
@@ -83,6 +89,7 @@ class ContentConfigInputTypedDict(TypedDict):
     state_merge_expression: NotRequired[str]
     r"""JavaScript expression that defines which state to keep when merging a task's newly reported state with previously saved state. Evaluates `prevState` and `newState` variables, resolving to the state to keep."""
     manage_state: NotRequired[InputOpenaiManageStateTypedDict]
+    r"""Controls for viewing and managing the collector state."""
     pagination_attribute: NotRequired[List[str]]
     r"""Pagination attributes"""
     pagination_last_page_expr: NotRequired[str]
@@ -101,7 +108,7 @@ class ContentConfigInputTypedDict(TypedDict):
     r"""Fields automatically added to events from this Content Type"""
 
 
-class ContentConfigInput(BaseModel):
+class InputOpenaiContentConfigInput(BaseModel):
     request_params: Annotated[
         List[RefreshRequestParamConfHealthCheckAuthenticationOauthSecret],
         pydantic.Field(alias="requestParams"),
@@ -141,6 +148,7 @@ class ContentConfigInput(BaseModel):
     manage_state: Annotated[
         Optional[InputOpenaiManageState], pydantic.Field(alias="manageState")
     ] = None
+    r"""Controls for viewing and managing the collector state."""
 
     pagination_attribute: Annotated[
         Optional[List[str]], pydantic.Field(alias="paginationAttribute")
@@ -198,6 +206,9 @@ class ContentConfigInput(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -216,11 +227,15 @@ class ContentConfigInput(BaseModel):
                 "endpointMetadata",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -233,12 +248,12 @@ class ContentConfigInput(BaseModel):
 class InputOpenaiInputTypedDict(TypedDict):
     type: InputOpenaiType
     r"""Connector type identifier."""
-    content_config: List[ContentConfigInputTypedDict]
+    content_config: List[InputOpenaiContentConfigInputTypedDict]
     r"""Content Types"""
     text_secret: str
     r"""Select or create a stored API key. Visit [OpenAI's organization admin keys page](https://platform.openai.com/settings/organization/admin-keys) to create an organization admin key."""
     id: NotRequired[str]
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -254,6 +269,7 @@ class InputOpenaiInputTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     openai_organization: NotRequired[str]
     r"""Optional `OpenAI-Organization` request header value, typically `org-xxxxxxxxxxxxxxxxxxxxxxxx`"""
     openai_project: NotRequired[str]
@@ -273,6 +289,7 @@ class InputOpenaiInputTypedDict(TypedDict):
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     retry_rules: NotRequired[RetryRulesTypeTypedDict]
+    r"""HTTP retry behavior for failed collection requests."""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
     template_environment: NotRequired[str]
@@ -290,7 +307,7 @@ class InputOpenaiInput(BaseModel):
     r"""Connector type identifier."""
 
     content_config: Annotated[
-        List[ContentConfigInput], pydantic.Field(alias="contentConfig")
+        List[InputOpenaiContentConfigInput], pydantic.Field(alias="contentConfig")
     ]
     r"""Content Types"""
 
@@ -298,7 +315,7 @@ class InputOpenaiInput(BaseModel):
     r"""Select or create a stored API key. Visit [OpenAI's organization admin keys page](https://platform.openai.com/settings/organization/admin-keys) to create an organization admin key."""
 
     id: Optional[str] = None
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -324,6 +341,7 @@ class InputOpenaiInput(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     openai_organization: Annotated[
         Optional[str], pydantic.Field(alias="openaiOrganization")
@@ -367,6 +385,7 @@ class InputOpenaiInput(BaseModel):
     retry_rules: Annotated[
         Optional[RetryRulesType], pydantic.Field(alias="retryRules")
     ] = None
+    r"""HTTP retry behavior for failed collection requests."""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
@@ -392,6 +411,9 @@ class InputOpenaiInput(BaseModel):
     r"""Binds 'openaiProject' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'openaiProject' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -421,11 +443,15 @@ class InputOpenaiInput(BaseModel):
                 "__template_openaiProject",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -436,7 +462,7 @@ class InputOpenaiInput(BaseModel):
 
 
 try:
-    ContentConfigInput.model_rebuild()
+    InputOpenaiContentConfigInput.model_rebuild()
 except NameError:
     pass
 try:

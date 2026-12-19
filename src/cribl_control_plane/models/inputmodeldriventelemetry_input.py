@@ -14,7 +14,13 @@ from .tlssettingsserversidetype import (
     TLSSettingsServerSideType,
     TLSSettingsServerSideTypeTypedDict,
 )
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import model_serializer
@@ -36,7 +42,7 @@ class InputModelDrivenTelemetryInputTypedDict(TypedDict):
     port: float
     r"""Port to listen on"""
     id: NotRequired[str]
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -52,12 +58,17 @@ class InputModelDrivenTelemetryInputTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     max_active_cxn: NotRequired[float]
     r"""Maximum number of active connections allowed per Worker Process. Use 0 for unlimited."""
+    max_message_size_kb: NotRequired[float]
+    r"""Maximum size, in KB, of a single received gRPC message. Messages exceeding this limit are rejected before processing. Compressed messages are checked against their decompressed size."""
+    max_concurrent_streams: NotRequired[float]
+    r"""Maximum number of concurrent HTTP/2 streams allowed on a single gRPC connection. Combined with Maximum message size, this bounds per-connection receive and decompress state. Active connection limit only bounds the number of connections, not the streams multiplexed on each."""
     shutdown_timeout_ms: NotRequired[float]
     r"""Time in milliseconds to allow the server to shutdown gracefully before forcing shutdown. Defaults to 5000."""
     description: NotRequired[str]
@@ -83,7 +94,7 @@ class InputModelDrivenTelemetryInput(BaseModel):
     r"""Port to listen on"""
 
     id: Optional[str] = None
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -109,6 +120,7 @@ class InputModelDrivenTelemetryInput(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -120,6 +132,16 @@ class InputModelDrivenTelemetryInput(BaseModel):
         None
     )
     r"""Maximum number of active connections allowed per Worker Process. Use 0 for unlimited."""
+
+    max_message_size_kb: Annotated[
+        Optional[float], pydantic.Field(alias="maxMessageSizeKB")
+    ] = None
+    r"""Maximum size, in KB, of a single received gRPC message. Messages exceeding this limit are rejected before processing. Compressed messages are checked against their decompressed size."""
+
+    max_concurrent_streams: Annotated[
+        Optional[float], pydantic.Field(alias="maxConcurrentStreams")
+    ] = None
+    r"""Maximum number of concurrent HTTP/2 streams allowed on a single gRPC connection. Combined with Maximum message size, this bounds per-connection receive and decompress state. Active connection limit only bounds the number of connections, not the streams multiplexed on each."""
 
     shutdown_timeout_ms: Annotated[
         Optional[float], pydantic.Field(alias="shutdownTimeoutMs")
@@ -150,6 +172,9 @@ class InputModelDrivenTelemetryInput(BaseModel):
     r"""Binds 'port' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'port' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -165,6 +190,8 @@ class InputModelDrivenTelemetryInput(BaseModel):
                 "tls",
                 "metadata",
                 "maxActiveCxn",
+                "maxMessageSizeKB",
+                "maxConcurrentStreams",
                 "shutdownTimeoutMs",
                 "description",
                 "__template_environment",
@@ -173,11 +200,15 @@ class InputModelDrivenTelemetryInput(BaseModel):
                 "__template_port",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

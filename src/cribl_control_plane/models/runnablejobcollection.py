@@ -15,7 +15,13 @@ from .scheduletyperunnablejobcollection import (
     ScheduleTypeRunnableJobCollectionTypedDict,
 )
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import field_serializer, model_serializer
@@ -65,6 +71,8 @@ r"""Latest time to collect data for the selected timezone"""
 class WhereToCapture(int, Enum, metaclass=utils.OpenEnumMeta):
     r"""Where to capture"""
 
+    # 0. Before the event breaker (raw data)
+    BEFORE_THE_EVENT_BREAKER_RAW_DATA = 4
     # 1. Before pre-processing Pipeline
     BEFORE_PRE_PROCESSING_PIPELINE = 0
     # 2. Before the Routes
@@ -108,13 +116,20 @@ class CaptureSettings(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["duration", "maxEvents", "level"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -125,6 +140,8 @@ class CaptureSettings(BaseModel):
 
 
 class RunnableJobCollectionRunTypedDict(TypedDict):
+    r"""Run settings that control how and when the Collection job runs."""
+
     mode: RunnableJobCollectionMode
     r"""Job run mode. Preview will either return up to N matching results, or will run until capture time T is reached. Discovery will gather the list of files to turn into streaming tasks, without running the data collection job. Full Run will run the collection job."""
     reschedule_dropped_tasks: NotRequired[bool]
@@ -162,6 +179,8 @@ class RunnableJobCollectionRunTypedDict(TypedDict):
 
 
 class RunnableJobCollectionRun(BaseModel):
+    r"""Run settings that control how and when the Collection job runs."""
+
     mode: RunnableJobCollectionMode
     r"""Job run mode. Preview will either return up to N matching results, or will run until capture time T is reached. Discovery will gather the list of files to turn into streaming tasks, without running the data collection job. Full Run will run the collection job."""
 
@@ -251,6 +270,9 @@ class RunnableJobCollectionRun(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -269,11 +291,15 @@ class RunnableJobCollectionRun(BaseModel):
                 "capture",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -289,8 +315,9 @@ class RunnableJobCollectionTypedDict(TypedDict):
     collector: CollectorTypedDict
     r"""Collector configuration"""
     run: RunnableJobCollectionRunTypedDict
+    r"""Run settings that control how and when the Collection job runs."""
     id: NotRequired[str]
-    r"""Unique ID for this Job"""
+    r"""Unique name for this Job"""
     description: NotRequired[str]
     r"""Description"""
     type: NotRequired[JobTypeOptionsRunnableJobCollection]
@@ -324,9 +351,10 @@ class RunnableJobCollection(BaseModel):
     r"""Collector configuration"""
 
     run: RunnableJobCollectionRun
+    r"""Run settings that control how and when the Collection job runs."""
 
     id: Optional[str] = None
-    r"""Unique ID for this Job"""
+    r"""Unique name for this Job"""
 
     description: Optional[str] = None
     r"""Description"""
@@ -384,6 +412,9 @@ class RunnableJobCollection(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -402,11 +433,15 @@ class RunnableJobCollection(BaseModel):
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

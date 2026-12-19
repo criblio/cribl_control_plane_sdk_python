@@ -6,7 +6,13 @@ from .pipelinefunctionconf_input import (
     PipelineFunctionConfInput,
     PipelineFunctionConfInputTypedDict,
 )
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import model_serializer
 from typing import Dict, List, Optional
@@ -19,7 +25,7 @@ class PipelineGroupsTypedDict(TypedDict):
     description: NotRequired[str]
     r"""Brief description of the group."""
     disabled: NotRequired[bool]
-    r"""If <code>true</code>, disable all items in the group. Otherwise, <code>false</code>."""
+    r"""Disable all items in the group."""
 
 
 class PipelineGroups(BaseModel):
@@ -30,16 +36,23 @@ class PipelineGroups(BaseModel):
     r"""Brief description of the group."""
 
     disabled: Optional[bool] = None
-    r"""If <code>true</code>, disable all items in the group. Otherwise, <code>false</code>."""
+    r"""Disable all items in the group."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["description", "disabled"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -52,14 +65,14 @@ class PipelineGroups(BaseModel):
 class PipelineConfTypedDict(TypedDict):
     r"""Configuration for the Pipeline, including functions and settings."""
 
-    async_func_timeout: NotRequired[int]
-    r"""Timeout (in milliseconds) for asynchronous Pipeline functions."""
-    output: NotRequired[str]
-    r"""The output destination for events processed by this Pipeline."""
     description: NotRequired[str]
     r"""Brief description of the Pipeline."""
+    output: NotRequired[str]
+    r"""The output destination for events processed by this Pipeline."""
     streamtags: NotRequired[List[str]]
     r"""Metadata tags used for categorization and filtering."""
+    async_func_timeout: NotRequired[int]
+    r"""Timeout (in milliseconds) for asynchronous Pipeline functions."""
     functions: NotRequired[List[PipelineFunctionConfTypedDict]]
     r"""List of Functions to pass data through the Pipeline."""
     groups: NotRequired[Dict[str, PipelineGroupsTypedDict]]
@@ -71,19 +84,19 @@ class PipelineConfTypedDict(TypedDict):
 class PipelineConf(BaseModel):
     r"""Configuration for the Pipeline, including functions and settings."""
 
-    async_func_timeout: Annotated[
-        Optional[int], pydantic.Field(alias="asyncFuncTimeout")
-    ] = None
-    r"""Timeout (in milliseconds) for asynchronous Pipeline functions."""
+    description: Optional[str] = None
+    r"""Brief description of the Pipeline."""
 
     output: Optional[str] = None
     r"""The output destination for events processed by this Pipeline."""
 
-    description: Optional[str] = None
-    r"""Brief description of the Pipeline."""
-
     streamtags: Optional[List[str]] = None
     r"""Metadata tags used for categorization and filtering."""
+
+    async_func_timeout: Annotated[
+        Optional[int], pydantic.Field(alias="asyncFuncTimeout")
+    ] = None
+    r"""Timeout (in milliseconds) for asynchronous Pipeline functions."""
 
     functions: Optional[List[PipelineFunctionConf]] = None
     r"""List of Functions to pass data through the Pipeline."""
@@ -97,23 +110,30 @@ class PipelineConf(BaseModel):
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
-                "asyncFuncTimeout",
-                "output",
                 "description",
+                "output",
                 "streamtags",
+                "asyncFuncTimeout",
                 "functions",
                 "groups",
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -141,14 +161,14 @@ class Pipeline(BaseModel):
 class ConfInputTypedDict(TypedDict):
     r"""Configuration for the Pipeline, including functions and settings."""
 
-    async_func_timeout: NotRequired[int]
-    r"""Timeout (in milliseconds) for asynchronous Pipeline functions."""
-    output: NotRequired[str]
-    r"""The output destination for events processed by this Pipeline."""
     description: NotRequired[str]
     r"""Brief description of the Pipeline."""
+    output: NotRequired[str]
+    r"""The output destination for events processed by this Pipeline."""
     streamtags: NotRequired[List[str]]
     r"""Metadata tags used for categorization and filtering."""
+    async_func_timeout: NotRequired[int]
+    r"""Timeout (in milliseconds) for asynchronous Pipeline functions."""
     functions: NotRequired[List[PipelineFunctionConfInputTypedDict]]
     r"""List of Functions to pass data through the Pipeline."""
     groups: NotRequired[Dict[str, PipelineGroupsTypedDict]]
@@ -160,19 +180,19 @@ class ConfInputTypedDict(TypedDict):
 class ConfInput(BaseModel):
     r"""Configuration for the Pipeline, including functions and settings."""
 
-    async_func_timeout: Annotated[
-        Optional[int], pydantic.Field(alias="asyncFuncTimeout")
-    ] = None
-    r"""Timeout (in milliseconds) for asynchronous Pipeline functions."""
+    description: Optional[str] = None
+    r"""Brief description of the Pipeline."""
 
     output: Optional[str] = None
     r"""The output destination for events processed by this Pipeline."""
 
-    description: Optional[str] = None
-    r"""Brief description of the Pipeline."""
-
     streamtags: Optional[List[str]] = None
     r"""Metadata tags used for categorization and filtering."""
+
+    async_func_timeout: Annotated[
+        Optional[int], pydantic.Field(alias="asyncFuncTimeout")
+    ] = None
+    r"""Timeout (in milliseconds) for asynchronous Pipeline functions."""
 
     functions: Optional[List[PipelineFunctionConfInput]] = None
     r"""List of Functions to pass data through the Pipeline."""
@@ -186,23 +206,30 @@ class ConfInput(BaseModel):
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
-                "asyncFuncTimeout",
-                "output",
                 "description",
+                "output",
                 "streamtags",
+                "asyncFuncTimeout",
                 "functions",
                 "groups",
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

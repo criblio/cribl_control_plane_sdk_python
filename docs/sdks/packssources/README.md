@@ -25,7 +25,30 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.list(pack="<value>")
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+### Example Usage: InputResponseExamplesHttpSource2
+
+<!-- UsageSnippet language="python" operationID="getInputSystemByPack" method="get" path="/p/{pack}/system/inputs" example="InputResponseExamplesHttpSource2" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -48,7 +71,30 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.list(pack="<value>")
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+### Example Usage: InputResponseExamplesSplunkHecSource2
+
+<!-- UsageSnippet language="python" operationID="getInputSystemByPack" method="get" path="/p/{pack}/system/inputs" example="InputResponseExamplesSplunkHecSource2" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -71,7 +117,30 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.list(pack="<value>")
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+### Example Usage: InputResponseExamplesSyslogSource2
+
+<!-- UsageSnippet language="python" operationID="getInputSystemByPack" method="get" path="/p/{pack}/system/inputs" example="InputResponseExamplesSyslogSource2" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -94,7 +163,30 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.list(pack="<value>")
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+### Example Usage: InputResponseExamplesSyslogWithPQSource2
+
+<!-- UsageSnippet language="python" operationID="getInputSystemByPack" method="get" path="/p/{pack}/system/inputs" example="InputResponseExamplesSyslogWithPQSource2" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -112,7 +204,7 @@ with CriblControlPlane(
 | Parameter                                                                                                                                                   | Type                                                                                                                                                        | Required                                                                                                                                                    | Description                                                                                                                                                 |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pack`                                                                                                                                                      | *str*                                                                                                                                                       | :heavy_check_mark:                                                                                                                                          | The <code>id</code> of the Pack.                                                                                                                            |
-| `type`                                                                                                                                                      | List[*str*]                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                          | Type of Source to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported. |
+| `type_`                                                                                                                                                     | List[*str*]                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                          | Type of Source to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported. |
 | `offset`                                                                                                                                                    | *Optional[int]*                                                                                                                                             | :heavy_minus_sign:                                                                                                                                          | Pagination offset                                                                                                                                           |
 | `limit`                                                                                                                                                     | *Optional[int]*                                                                                                                                             | :heavy_minus_sign:                                                                                                                                          | Maximum number of items to return                                                                                                                           |
 | `retries`                                                                                                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                            | :heavy_minus_sign:                                                                                                                                          | Configuration to override the default retry behavior of the client.                                                                                         |
@@ -133,6 +225,35 @@ with CriblControlPlane(
 
 Create a new Source. The system-managed provenance field (JSON <code>criblSourceProvenance</code>) must be omitted from the request body within the specified Pack.
 
+### Example Usage: InputCreateExamplesAkamaiHec
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesAkamaiHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "akamai-hec-source",
+        "type": models.CreateInputSystemByPackInputAkamaiHecType.AKAMAI_HEC,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
 ### Example Usage: InputCreateExamplesAnthropicCompliance
 
 <!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesAnthropicCompliance" -->
@@ -144,7 +265,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -154,6 +275,47 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "text_secret": "anthropic-api-key-secret",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesAnthropicEnterpriseAnalytics
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesAnthropicEnterpriseAnalytics" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "anthropic-enterprise-analytics-source",
+        "type": models.CreateInputSystemByPackInputAnthropicEnterpriseAnalyticsType.ANTHROPIC_ENTERPRISE_ANALYTICS,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "text_secret": "anthropic-api-key-secret",
+        "content_config": [
+            {
+                "content_type": models.CreateInputSystemByPackContentType.USAGE_REPORT,
+                "disabled": False,
+                "state_tracking": True,
+                "state_update_expression": "data_refreshed_at && data_refreshed_at > (state.latestDataRefreshedAt || '') ? {latestDataRefreshedAt: data_refreshed_at} : state",
+                "state_merge_expression": "(prevState.latestDataRefreshedAt || '') >= (newState.latestDataRefreshedAt || '') ? prevState : newState",
+                "group_by": [],
+                "bucket_width": models.CreateInputSystemByPackBucketWidth.ONED,
+                "cron_schedule": "0 */4 * * *",
+                "earliest": "-7d@d",
+                "job_timeout": "300",
+            },
+        ],
     })
 
     # Handle response
@@ -171,7 +333,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -198,17 +360,45 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
     res = ccp_client.packs.sources.create(pack="<value>", request_body={
-        "id": "appscope-source",
-        "type": models.CreateInputSystemByPackInputAppscopeType.APPSCOPE,
+        "id": "<id>",
+        "type": models.CreateInputSystemByPackInputTrellixHecType.TRELLIX_HEC,
+        "host": "tender-vanadyl.name",
+        "port": 8788.99,
+        "hec_api": "<value>",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesAquaSecurityHec
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesAquaSecurityHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "aqua-security-hec-source",
+        "type": models.CreateInputSystemByPackInputAquaSecurityHecType.AQUA_SECURITY_HEC,
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 9109,
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -226,7 +416,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -253,7 +443,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -280,7 +470,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -291,6 +481,180 @@ with CriblControlPlane(
         "pq_enabled": False,
         "queue_name": "s3-notifications-queue",
         "region": "us-east-1",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesBeyondTrustHec
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesBeyondTrustHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "beyondtrust-hec-source",
+        "type": models.CreateInputSystemByPackInputBeyondtrustHecType.BEYONDTRUST_HEC,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesCheckPointSaseSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesCheckPointSaseSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "check-point-sase-syslog-source",
+        "type": models.CreateInputSystemByPackInputCheckPointSaseSyslogType.CHECK_POINT_SASE_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "tcp_port": 6514.0,
+        "tls": {
+            "disabled": False,
+            "priv_key_path": "$CRIBL_HOME/local/cribl/auth/certs/check-point-sase.key",
+            "cert_path": "$CRIBL_HOME/local/cribl/auth/certs/check-point-sase.crt",
+        },
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesCiscoAsaSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesCiscoAsaSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "cisco-asa-syslog-source",
+        "type": models.CreateInputSystemByPackInputCiscoAsaSyslogType1.CISCO_ASA_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesCiscoIosSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesCiscoIosSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "cisco-ios-syslog-source",
+        "type": models.CreateInputSystemByPackInputCiscoIosSyslogType1.CISCO_IOS_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesCiscoMerakiSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesCiscoMerakiSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "cisco-meraki-syslog-source",
+        "type": models.CreateInputSystemByPackInputCiscoMerakiSyslogType1.CISCO_MERAKI_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesCiscoSecureFirewallSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesCiscoSecureFirewallSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "cisco-secure-firewall-syslog-source",
+        "type": models.CreateInputSystemByPackInputCiscoSecureFirewallSyslogType1.CISCO_SECURE_FIREWALL_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -308,7 +672,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -318,7 +682,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "hec_api": "/services/collector",
     })
 
@@ -337,7 +701,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -363,7 +727,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -395,7 +759,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -405,7 +769,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
     })
 
     # Handle response
@@ -423,7 +787,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -433,7 +797,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
     })
 
     # Handle response
@@ -451,7 +815,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -461,7 +825,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10090,
+        "port": 10090.0,
     })
 
     # Handle response
@@ -479,7 +843,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -507,7 +871,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -517,7 +881,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8126,
+        "port": 8126.0,
     })
 
     # Handle response
@@ -535,7 +899,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -547,7 +911,7 @@ with CriblControlPlane(
         "samples": [
             {
                 "sample": "sample.json",
-                "events_per_sec": 10,
+                "events_per_sec": 10.0,
             },
         ],
     })
@@ -567,7 +931,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -577,7 +941,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "discovery_type": models.CreateInputSystemByPackInputEdgePrometheusDiscoveryType.STATIC,
-        "interval": 60,
+        "interval": 60.0,
         "targets": [
             {
                 "host": "localhost",
@@ -600,7 +964,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -610,7 +974,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "localhost",
-        "port": 9200,
+        "port": 9200.0,
         "elastic_api": "/",
     })
 
@@ -629,7 +993,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -661,7 +1025,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -694,7 +1058,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -704,7 +1068,65 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "command": "echo \"Hello World\"",
-        "interval": 60,
+        "interval": 60.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesExtrahopRevealx360
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesExtrahopRevealx360" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "extrahop-revealx-360-source",
+        "type": models.CreateInputSystemByPackInputExtrahopRevealx360Type.EXTRAHOP_REVEALX_360,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesF5BigIp
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesF5BigIp" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "f5-big-ip-source",
+        "type": models.CreateInputSystemByPackInputF5BigIPType.F5_BIG_IP,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -722,7 +1144,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -749,7 +1171,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -759,7 +1181,64 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesFortiGateSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesFortiGateSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "fortigate-syslog-source",
+        "type": models.CreateInputSystemByPackInputFortigateSyslogType1.FORTIGATE_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesGigamonHec
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesGigamonHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "gigamon-hec-source",
+        "type": models.CreateInputSystemByPackInputGigamonHecType.GIGAMON_HEC,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -777,7 +1256,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -805,7 +1284,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -815,8 +1294,37 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
         "prometheus_api": "/api/prom/push",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesHashicorpHcpVaultDedicated
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesHashicorpHcpVaultDedicated" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "hashicorp-hcp-vault-dedicated-source",
+        "type": models.CreateInputSystemByPackInputHashicorpHcpVaultDedicatedType.HASHICORP_HCP_VAULT_DEDICATED,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -834,7 +1342,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -844,7 +1352,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
     })
 
     # Handle response
@@ -862,7 +1370,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -872,7 +1380,35 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesInfobloxSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesInfobloxSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "infoblox-syslog-source",
+        "type": models.CreateInputSystemByPackInputInfobloxSyslogType1.INFOBLOX_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -890,7 +1426,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -909,6 +1445,34 @@ with CriblControlPlane(
     print(res)
 
 ```
+### Example Usage: InputCreateExamplesJuniperJunosSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesJuniperJunosSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "juniper-junos-syslog-source",
+        "type": models.CreateInputSystemByPackInputJuniperJunosSyslogType1.JUNIPER_JUNOS_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
 ### Example Usage: InputCreateExamplesKafka
 
 <!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesKafka" -->
@@ -920,7 +1484,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -952,7 +1516,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -980,7 +1544,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1006,7 +1570,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1032,7 +1596,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1041,6 +1605,35 @@ with CriblControlPlane(
         "type": models.CreateInputSystemByPackInputKubeMetricsType.KUBE_METRICS,
         "send_to_routes": True,
         "pq_enabled": False,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesLiteLLM
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesLiteLLM" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "litellm-source",
+        "type": models.CreateInputSystemByPackInputLitellmType.LITELLM,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 10080.0,
+        "cribl_api": "/cribl",
     })
 
     # Handle response
@@ -1058,7 +1651,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1068,7 +1661,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
         "loki_api": "/loki/api/v1/push",
     })
 
@@ -1087,7 +1680,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1097,7 +1690,40 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "udp_port": 8125,
+        "udp_port": 8125.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesMicrosoftCopilot
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesMicrosoftCopilot" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "microsoft-copilot-source",
+        "type": models.CreateInputSystemByPackInputMicrosoftCopilotType.MICROSOFT_COPILOT,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "tenant_id": "00000000-0000-0000-0000-000000000000",
+        "client_id": "00000000-0000-0000-0000-000000000001",
+        "auth_type": models.CreateInputSystemByPackInputMicrosoftCopilotAuthenticationMethod.OAUTH_SECRET,
+        "cron_schedule": "*/15 * * * *",
+        "earliest": "-7d",
+        "latest": "now",
+        "text_secret": "microsoft-copilot-secret",
     })
 
     # Handle response
@@ -1115,7 +1741,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1126,6 +1752,35 @@ with CriblControlPlane(
         "pq_enabled": False,
         "url": "https://graph.microsoft.com/v1.0/admin/exchange/tracing/messageTraces",
         "interval": 15,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesMimecastHec
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesMimecastHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "mimecast-hec-source",
+        "type": models.CreateInputSystemByPackInputMimecastHecType.MIMECAST_HEC,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -1143,7 +1798,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1153,7 +1808,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 57000,
+        "port": 57000.0,
     })
 
     # Handle response
@@ -1171,7 +1826,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1205,7 +1860,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1215,7 +1870,79 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 2055,
+        "port": 2055.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesNetgatePfSenseSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesNetgatePfSenseSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "netgate-pfsense-syslog-source",
+        "type": models.CreateInputSystemByPackInputNetgatePfsenseSyslogType1.NETGATE_PFSENSE_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesNetskope
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesNetskope" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "netskope-source",
+        "type": models.CreateInputSystemByPackInputNetskopeType.NETSKOPE,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "tenant_url": "https://your-tenant.goskope.com",
+        "text_secret": "netskope-api-token-secret",
+        "content_config": [
+            {
+                "disabled": False,
+                "cursor_index": "cribl_netskope_collector_alerts_index",
+                "cron_schedule": "*/15 * * * *",
+                "job_timeout": "300",
+                "log_level": models.LogLevelOptionsContentConfigItemsDebugError.INFO,
+            },
+            {
+                "disabled": False,
+                "cursor_index": "cribl_netskope_collector_events_index",
+                "cron_schedule": "*/5 * * * *",
+                "job_timeout": "300",
+                "log_level": models.LogLevelOptionsContentConfigItemsDebugError.INFO,
+            },
+        ],
     })
 
     # Handle response
@@ -1233,7 +1960,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1262,7 +1989,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1290,7 +2017,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1318,7 +2045,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1349,7 +2076,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1399,7 +2126,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1435,7 +2162,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1445,7 +2172,36 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 4317,
+        "port": 4317.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesPingIdentityPingone
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesPingIdentityPingone" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "ping-identity-pingone-source",
+        "type": models.CreateInputSystemByPackInputPingIdentityPingoneType.PING_IDENTITY_PINGONE,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -1463,7 +2219,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1473,7 +2229,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "discovery_type": models.CreateInputSystemByPackInputPrometheusDiscoveryType.STATIC,
-        "interval": 60,
+        "interval": 60.0,
         "log_level": models.LogLevelOptions.INFO,
         "target_list": [
             "http://localhost:9090/metrics",
@@ -1495,7 +2251,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1505,8 +2261,37 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
         "prometheus_api": "/write",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesProofpointPod
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesProofpointPod" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "proofpoint-pod-source",
+        "type": models.CreateInputSystemByPackInputProofpointPodType.PROOFPOINT_POD,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "cluster_id": "my-pod-cluster",
+        "feed_type": models.CreateInputSystemByPackFeedType.MESSAGE,
+        "text_secret": "proofpoint-pod-token-secret",
     })
 
     # Handle response
@@ -1524,7 +2309,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1534,7 +2319,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 514,
+        "port": 514.0,
     })
 
     # Handle response
@@ -1552,7 +2337,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1580,17 +2365,108 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
     res = ccp_client.packs.sources.create(pack="<value>", request_body={
-        "id": "s3-inventory-source",
-        "type": models.CreateInputSystemByPackInputS3InventoryType.S3_INVENTORY,
+        "id": "<id>",
+        "type": models.CreateInputSystemByPackInputDatagenType.DATAGEN,
+        "samples": [
+            {
+                "sample": "<value>",
+                "events_per_sec": 4067.15,
+            },
+        ],
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesSailpointHec
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesSailpointHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "sailpoint-hec-source",
+        "type": models.CreateInputSystemByPackInputSailpointHecType.SAILPOINT_HEC,
         "send_to_routes": True,
         "pq_enabled": False,
-        "queue_name": "s3-inventory-queue",
-        "region": "us-east-1",
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesSalesforce
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesSalesforce" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "salesforce-source",
+        "type": models.CreateInputSystemByPackInputSalesforceType.SALESFORCE,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "salesforce_subdomain": "mycompany",
+        "salesforce_cloud": ".my.salesforce.com",
+        "salesforce_oauth_client_id": "your-connected-app-client-id",
+        "text_secret": "salesforce-client-secret",
+        "salesforce_api_version": "v64.0",
+        "content_config": [
+            {
+                "disabled": True,
+                "state_tracking": True,
+                "cron_schedule": "*/5 * * * *",
+                "earliest": "-7d@d",
+                "latest": "now",
+                "job_timeout": "60m",
+            },
+            {
+                "disabled": False,
+                "state_tracking": True,
+                "object_name": "LoginHistory",
+                "fields": [
+                    "Id",
+                    "LoginTime",
+                    "UserId",
+                    "LoginType",
+                    "Status",
+                    "SourceIp",
+                ],
+                "cursor": "LoginTime",
+                "filter_": "`CountryIso = 'US'`",
+                "cron_schedule": "*/5 * * * *",
+                "earliest": "-7d@d",
+                "latest": "now",
+                "job_timeout": "60m",
+            },
+        ],
     })
 
     # Handle response
@@ -1608,7 +2484,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1619,6 +2495,48 @@ with CriblControlPlane(
         "pq_enabled": False,
         "queue_name": "security-lake-queue",
         "region": "us-east-1",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesSentinelOneSearch
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesSentinelOneSearch" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "sentinelone-source",
+        "type": models.CreateInputSystemByPackInputSentineloneType.SENTINELONE,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "management_host": "usea1-yourorg",
+        "management_domain_suffix": "sentinelone.net",
+        "text_secret": "sentinelone-api-token-secret",
+        "content_config": [
+            {
+                "collect_method": "get",
+                "disabled": False,
+                "pagination_type": "response_body",
+                "pagination_attribute": [
+                    "nextCursor",
+                ],
+                "cron_schedule": "*/5 * * * *",
+                "earliest": "-6m@m",
+                "latest": "-1m@m",
+            },
+        ],
     })
 
     # Handle response
@@ -1636,7 +2554,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1673,7 +2591,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1683,7 +2601,63 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "192.168.1.1",
-        "port": 161,
+        "port": 161.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesSonicWallSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesSonicWallSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "sonicwall-syslog-source",
+        "type": models.CreateInputSystemByPackInputSonicwallSyslogType1.SONICWALL_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesSophosXgXgsFirewallSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesSophosXgXgsFirewallSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "sophos-xg-xgs-firewall-syslog-source",
+        "type": models.CreateInputSystemByPackInputSophosXgXgsFirewallSyslogType1.SOPHOS_XG_XGS_FIREWALL_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -1701,7 +2675,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1711,7 +2685,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 9997,
+        "port": 9997.0,
     })
 
     # Handle response
@@ -1729,7 +2703,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1739,7 +2713,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "splunk_hec_api": "/services/collector",
     })
 
@@ -1758,7 +2732,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1790,7 +2764,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1819,7 +2793,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1829,7 +2803,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "hec_api": "/services/collector",
     })
 
@@ -1848,7 +2822,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1858,7 +2832,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "udp_port": 514,
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -1876,7 +2850,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1895,7 +2869,7 @@ with CriblControlPlane(
             "on_backpressure": models.QueueFullBehaviorOptionsPq.DROP,
         },
         "host": "0.0.0.0",
-        "udp_port": 514,
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -1913,7 +2887,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1939,7 +2913,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1965,7 +2939,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -1975,7 +2949,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10090,
+        "port": 10090.0,
     })
 
     # Handle response
@@ -1993,7 +2967,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2003,7 +2977,93 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10090,
+        "port": 10090.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesTrellixHec
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesTrellixHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "trellix-hec-source",
+        "type": models.CreateInputSystemByPackInputTrellixHecType.TRELLIX_HEC,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesTrendMicroVisionOne
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesTrendMicroVisionOne" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "trend-micro-vision-one-source",
+        "type": models.CreateInputSystemByPackInputTrendMicroVisionOneType.TREND_MICRO_VISION_ONE,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesUbiquitiUnifiSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesUbiquitiUnifiSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "ubiquiti-unifi-syslog-source",
+        "type": models.CreateInputSystemByPackInputUbiquitiUnifiSyslogType1.UBIQUITI_UNIFI_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -2021,7 +3081,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2031,8 +3091,93 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesVMwareEsxiVCenterSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesVMwareEsxiVCenterSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "vmware-esxi-vcenter-syslog-source",
+        "type": models.CreateInputSystemByPackInputVmwareEsxiVcenterSyslogType1.VMWARE_ESXI_VCENTER_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesVectraAiHec
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesVectraAiHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "vectra-ai-hec-source",
+        "type": models.CreateInputSystemByPackInputVectraAiHecType.VECTRA_AI_HEC,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesWatchGuardFireboxSyslog
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesWatchGuardFireboxSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "watchguard-firebox-syslog-source",
+        "type": models.CreateInputSystemByPackInputWatchguardFireboxSyslogType1.WATCHGUARD_FIREBOX_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -2050,7 +3195,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2060,13 +3205,13 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 5985,
+        "port": 5985.0,
         "subscriptions": [
             {
                 "subscription_name": "subscription-1",
                 "content_format": models.CreateInputSystemByPackFormat.RENDERED_TEXT,
-                "heartbeat_interval": 60,
-                "batch_timeout": 5,
+                "heartbeat_interval": 60.0,
+                "batch_timeout": 5.0,
                 "targets": [],
             },
         ],
@@ -2087,7 +3232,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2117,7 +3262,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2143,7 +3288,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2173,7 +3318,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2183,7 +3328,36 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: InputCreateExamplesZoomWebhook
+
+<!-- UsageSnippet language="python" operationID="createInputSystemByPack" method="post" path="/p/{pack}/system/inputs" example="InputCreateExamplesZoomWebhook" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.create(pack="<value>", request_body={
+        "id": "zoom-webhook-source",
+        "type": models.CreateInputSystemByPackInputZoomWebhookType.ZOOM_WEBHOOK,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 10080.0,
+        "text_secret": "zoom-webhook-secret",
     })
 
     # Handle response
@@ -2201,7 +3375,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2211,7 +3385,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "hec_api": "/services/collector",
     })
 
@@ -2230,7 +3404,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2254,7 +3428,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2280,7 +3454,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2307,7 +3481,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2336,7 +3510,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2390,7 +3564,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2411,7 +3585,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2432,7 +3606,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2453,7 +3627,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2499,7 +3673,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2526,7 +3700,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2553,17 +3727,14 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
     res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
-        "id": "appscope-source",
-        "type": models.InputAppscopeType.APPSCOPE,
-        "send_to_routes": True,
-        "pq_enabled": False,
-        "host": "0.0.0.0",
-        "port": 9109,
+        "type": models.InputFirehoseType.FIREHOSE,
+        "host": "subdued-draft.name",
+        "port": 3762.63,
     })
 
     # Handle response
@@ -2581,7 +3752,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2608,7 +3779,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2618,7 +3789,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "hec_api": "/services/collector",
     })
 
@@ -2637,7 +3808,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2663,7 +3834,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2695,7 +3866,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2705,7 +3876,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
     })
 
     # Handle response
@@ -2723,7 +3894,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2733,7 +3904,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
     })
 
     # Handle response
@@ -2751,7 +3922,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2761,7 +3932,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10090,
+        "port": 10090.0,
     })
 
     # Handle response
@@ -2779,7 +3950,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2807,7 +3978,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2817,7 +3988,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8126,
+        "port": 8126.0,
     })
 
     # Handle response
@@ -2835,7 +4006,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2847,7 +4018,7 @@ with CriblControlPlane(
         "samples": [
             {
                 "sample": "sample.json",
-                "events_per_sec": 10,
+                "events_per_sec": 10.0,
             },
         ],
     })
@@ -2867,7 +4038,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2877,7 +4048,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "discovery_type": models.InputEdgePrometheusDiscoveryType.STATIC,
-        "interval": 60,
+        "interval": 60.0,
         "targets": [
             {
                 "host": "localhost",
@@ -2900,7 +4071,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2910,7 +4081,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "localhost",
-        "port": 9200,
+        "port": 9200.0,
         "elastic_api": "/",
     })
 
@@ -2929,7 +4100,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2961,7 +4132,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -2994,7 +4165,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3004,7 +4175,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "command": "echo \"Hello World\"",
-        "interval": 60,
+        "interval": 60.0,
     })
 
     # Handle response
@@ -3022,7 +4193,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3049,7 +4220,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3059,7 +4230,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
     })
 
     # Handle response
@@ -3077,7 +4248,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3105,7 +4276,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3115,7 +4286,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
         "prometheus_api": "/api/prom/push",
     })
 
@@ -3134,7 +4305,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3144,7 +4315,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
     })
 
     # Handle response
@@ -3162,7 +4333,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3172,7 +4343,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
     })
 
     # Handle response
@@ -3190,7 +4361,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3220,7 +4391,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3252,7 +4423,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3280,7 +4451,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3306,7 +4477,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3332,7 +4503,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3358,7 +4529,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3368,7 +4539,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
         "loki_api": "/loki/api/v1/push",
     })
 
@@ -3387,7 +4558,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3397,7 +4568,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "udp_port": 8125,
+        "udp_port": 8125.0,
     })
 
     # Handle response
@@ -3415,7 +4586,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3443,7 +4614,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3453,7 +4624,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 57000,
+        "port": 57000.0,
     })
 
     # Handle response
@@ -3471,7 +4642,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3505,7 +4676,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3515,7 +4686,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 2055,
+        "port": 2055.0,
     })
 
     # Handle response
@@ -3533,7 +4704,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3562,7 +4733,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3590,7 +4761,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3618,7 +4789,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3649,7 +4820,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3699,7 +4870,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3735,7 +4906,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3745,7 +4916,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 4317,
+        "port": 4317.0,
     })
 
     # Handle response
@@ -3763,7 +4934,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3773,7 +4944,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "discovery_type": models.InputPrometheusDiscoveryType.STATIC,
-        "interval": 60,
+        "interval": 60.0,
         "log_level": models.LogLevelOptions.INFO,
         "target_list": [
             "http://localhost:9090/metrics",
@@ -3795,7 +4966,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3805,7 +4976,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
         "prometheus_api": "/write",
     })
 
@@ -3824,7 +4995,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3834,7 +5005,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 514,
+        "port": 514.0,
     })
 
     # Handle response
@@ -3852,7 +5023,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3880,17 +5051,14 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
     res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
-        "id": "s3-inventory-source",
-        "type": models.InputS3InventoryType.S3_INVENTORY,
-        "send_to_routes": True,
-        "pq_enabled": False,
-        "queue_name": "s3-inventory-queue",
-        "region": "us-east-1",
+        "type": models.InputOpenTelemetryType.OPEN_TELEMETRY,
+        "host": "reflecting-daddy.com",
+        "port": 2476.4,
     })
 
     # Handle response
@@ -3908,7 +5076,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3936,7 +5104,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3973,7 +5141,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -3983,7 +5151,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "192.168.1.1",
-        "port": 161,
+        "port": 161.0,
     })
 
     # Handle response
@@ -4001,7 +5169,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4011,7 +5179,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 9997,
+        "port": 9997.0,
     })
 
     # Handle response
@@ -4029,7 +5197,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4039,7 +5207,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "splunk_hec_api": "/services/collector",
     })
 
@@ -4058,7 +5226,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4090,7 +5258,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4119,7 +5287,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4129,7 +5297,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "udp_port": 514,
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -4147,7 +5315,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4173,7 +5341,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4199,7 +5367,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4209,7 +5377,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10090,
+        "port": 10090.0,
     })
 
     # Handle response
@@ -4227,7 +5395,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4237,7 +5405,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10090,
+        "port": 10090.0,
     })
 
     # Handle response
@@ -4255,7 +5423,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4265,13 +5433,13 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 5985,
+        "port": 5985.0,
         "subscriptions": [
             {
                 "subscription_name": "subscription-1",
                 "content_format": models.InputWefFormat.RENDERED_TEXT,
-                "heartbeat_interval": 60,
-                "batch_timeout": 5,
+                "heartbeat_interval": 60.0,
+                "batch_timeout": 5.0,
                 "targets": [],
             },
         ],
@@ -4292,7 +5460,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4322,7 +5490,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4348,7 +5516,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4378,7 +5546,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4388,7 +5556,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
     })
 
     # Handle response
@@ -4406,7 +5574,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4416,7 +5584,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "hec_api": "/services/collector",
     })
 
@@ -4435,7 +5603,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4461,7 +5629,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4487,7 +5655,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4511,7 +5679,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4536,7 +5704,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4562,7 +5730,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4570,6 +5738,35 @@ with CriblControlPlane(
         "type": models.InputOffice365ServiceType.OFFICE365_SERVICE,
         "tenant_id": "<id>",
         "app_id": "<id>",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesAkamaiHec
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesAkamaiHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "akamai-hec-source",
+        "type": models.InputAkamaiHecType.AKAMAI_HEC,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -4587,7 +5784,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4597,6 +5794,47 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "text_secret": "anthropic-api-key-secret",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesAnthropicEnterpriseAnalytics
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesAnthropicEnterpriseAnalytics" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "anthropic-enterprise-analytics-source",
+        "type": models.InputAnthropicEnterpriseAnalyticsType.ANTHROPIC_ENTERPRISE_ANALYTICS,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "text_secret": "anthropic-api-key-secret",
+        "content_config": [
+            {
+                "content_type": models.ContentType.USAGE_REPORT,
+                "disabled": False,
+                "state_tracking": True,
+                "state_update_expression": "data_refreshed_at && data_refreshed_at > (state.latestDataRefreshedAt || '') ? {latestDataRefreshedAt: data_refreshed_at} : state",
+                "state_merge_expression": "(prevState.latestDataRefreshedAt || '') >= (newState.latestDataRefreshedAt || '') ? prevState : newState",
+                "group_by": [],
+                "bucket_width": models.BucketWidth.ONED,
+                "cron_schedule": "0 */4 * * *",
+                "earliest": "-7d@d",
+                "job_timeout": "300",
+            },
+        ],
     })
 
     # Handle response
@@ -4614,7 +5852,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4641,17 +5879,44 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
     res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
-        "id": "appscope-source",
-        "type": models.InputAppscopeType.APPSCOPE,
+        "type": models.InputF5BigIPType.F5_BIG_IP,
+        "host": "scornful-corral.name",
+        "port": 5190.63,
+        "hec_api": "<value>",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesAquaSecurityHec
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesAquaSecurityHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "aqua-security-hec-source",
+        "type": models.InputAquaSecurityHecType.AQUA_SECURITY_HEC,
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 9109,
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -4669,7 +5934,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4696,7 +5961,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4723,7 +5988,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4734,6 +5999,180 @@ with CriblControlPlane(
         "pq_enabled": False,
         "queue_name": "s3-notifications-queue",
         "region": "us-east-1",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesBeyondTrustHec
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesBeyondTrustHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "beyondtrust-hec-source",
+        "type": models.InputBeyondtrustHecType.BEYONDTRUST_HEC,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesCheckPointSaseSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesCheckPointSaseSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "check-point-sase-syslog-source",
+        "type": models.InputCheckPointSaseSyslogType.CHECK_POINT_SASE_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "tcp_port": 6514.0,
+        "tls": {
+            "disabled": False,
+            "priv_key_path": "$CRIBL_HOME/local/cribl/auth/certs/check-point-sase.key",
+            "cert_path": "$CRIBL_HOME/local/cribl/auth/certs/check-point-sase.crt",
+        },
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesCiscoAsaSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesCiscoAsaSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "cisco-asa-syslog-source",
+        "type": models.InputCiscoAsaSyslogType1.CISCO_ASA_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesCiscoIosSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesCiscoIosSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "cisco-ios-syslog-source",
+        "type": models.InputCiscoIosSyslogType1.CISCO_IOS_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesCiscoMerakiSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesCiscoMerakiSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "cisco-meraki-syslog-source",
+        "type": models.InputCiscoMerakiSyslogType1.CISCO_MERAKI_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesCiscoSecureFirewallSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesCiscoSecureFirewallSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "cisco-secure-firewall-syslog-source",
+        "type": models.InputCiscoSecureFirewallSyslogType1.CISCO_SECURE_FIREWALL_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -4751,7 +6190,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4761,7 +6200,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "hec_api": "/services/collector",
     })
 
@@ -4780,7 +6219,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4806,7 +6245,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4838,7 +6277,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4864,7 +6303,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4874,7 +6313,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
     })
 
     # Handle response
@@ -4892,7 +6331,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4902,7 +6341,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
     })
 
     # Handle response
@@ -4920,7 +6359,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4946,7 +6385,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -4956,7 +6395,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10090,
+        "port": 10090.0,
     })
 
     # Handle response
@@ -4974,7 +6413,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5002,7 +6441,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5012,7 +6451,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8126,
+        "port": 8126.0,
     })
 
     # Handle response
@@ -5030,7 +6469,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5042,7 +6481,7 @@ with CriblControlPlane(
         "samples": [
             {
                 "sample": "sample.json",
-                "events_per_sec": 10,
+                "events_per_sec": 10.0,
             },
         ],
     })
@@ -5062,7 +6501,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5072,7 +6511,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "discovery_type": models.InputEdgePrometheusDiscoveryType.STATIC,
-        "interval": 60,
+        "interval": 60.0,
         "targets": [
             {
                 "host": "localhost",
@@ -5095,7 +6534,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5105,7 +6544,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "localhost",
-        "port": 9200,
+        "port": 9200.0,
         "elastic_api": "/",
     })
 
@@ -5124,7 +6563,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5156,7 +6595,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5189,7 +6628,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5199,7 +6638,65 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "command": "echo \"Hello World\"",
-        "interval": 60,
+        "interval": 60.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesExtrahopRevealx360
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesExtrahopRevealx360" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "extrahop-revealx-360-source",
+        "type": models.InputExtrahopRevealx360Type.EXTRAHOP_REVEALX_360,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesF5BigIp
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesF5BigIp" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "f5-big-ip-source",
+        "type": models.InputF5BigIPType.F5_BIG_IP,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -5217,7 +6714,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5244,7 +6741,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5254,7 +6751,64 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesFortiGateSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesFortiGateSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "fortigate-syslog-source",
+        "type": models.InputFortigateSyslogType1.FORTIGATE_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesGigamonHec
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesGigamonHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "gigamon-hec-source",
+        "type": models.InputGigamonHecType.GIGAMON_HEC,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -5272,7 +6826,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5300,7 +6854,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5310,8 +6864,37 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
         "prometheus_api": "/api/prom/push",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesHashicorpHcpVaultDedicated
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesHashicorpHcpVaultDedicated" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "hashicorp-hcp-vault-dedicated-source",
+        "type": models.InputHashicorpHcpVaultDedicatedType.HASHICORP_HCP_VAULT_DEDICATED,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -5329,7 +6912,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5339,7 +6922,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
     })
 
     # Handle response
@@ -5357,7 +6940,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5367,7 +6950,35 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesInfobloxSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesInfobloxSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "infoblox-syslog-source",
+        "type": models.InputInfobloxSyslogType1.INFOBLOX_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -5385,7 +6996,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5404,6 +7015,34 @@ with CriblControlPlane(
     print(res)
 
 ```
+### Example Usage: UpdateInputExamplesJuniperJunosSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesJuniperJunosSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "juniper-junos-syslog-source",
+        "type": models.InputJuniperJunosSyslogType1.JUNIPER_JUNOS_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
 ### Example Usage: UpdateInputExamplesKafka
 
 <!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesKafka" -->
@@ -5415,7 +7054,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5447,7 +7086,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5475,7 +7114,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5501,7 +7140,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5527,7 +7166,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5536,6 +7175,35 @@ with CriblControlPlane(
         "type": models.InputKubeMetricsType.KUBE_METRICS,
         "send_to_routes": True,
         "pq_enabled": False,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesLiteLLM
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesLiteLLM" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "litellm-source",
+        "type": models.InputLitellmType.LITELLM,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 10080.0,
+        "cribl_api": "/cribl",
     })
 
     # Handle response
@@ -5553,7 +7221,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5563,7 +7231,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
         "loki_api": "/loki/api/v1/push",
     })
 
@@ -5582,7 +7250,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5592,7 +7260,40 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "udp_port": 8125,
+        "udp_port": 8125.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesMicrosoftCopilot
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesMicrosoftCopilot" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "microsoft-copilot-source",
+        "type": models.InputMicrosoftCopilotType.MICROSOFT_COPILOT,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "tenant_id": "00000000-0000-0000-0000-000000000000",
+        "client_id": "00000000-0000-0000-0000-000000000001",
+        "auth_type": models.InputMicrosoftCopilotAuthenticationMethod.OAUTH_SECRET,
+        "cron_schedule": "*/15 * * * *",
+        "earliest": "-7d",
+        "latest": "now",
+        "text_secret": "microsoft-copilot-secret",
     })
 
     # Handle response
@@ -5610,7 +7311,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5621,6 +7322,35 @@ with CriblControlPlane(
         "pq_enabled": False,
         "url": "https://graph.microsoft.com/v1.0/admin/exchange/tracing/messageTraces",
         "interval": 15,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesMimecastHec
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesMimecastHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "mimecast-hec-source",
+        "type": models.InputMimecastHecType.MIMECAST_HEC,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -5638,7 +7368,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5648,7 +7378,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 57000,
+        "port": 57000.0,
     })
 
     # Handle response
@@ -5666,7 +7396,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5700,7 +7430,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5710,7 +7440,79 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 2055,
+        "port": 2055.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesNetgatePfSenseSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesNetgatePfSenseSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "netgate-pfsense-syslog-source",
+        "type": models.InputNetgatePfsenseSyslogType1.NETGATE_PFSENSE_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesNetskope
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesNetskope" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "netskope-source",
+        "type": models.InputNetskopeType.NETSKOPE,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "tenant_url": "https://your-tenant.goskope.com",
+        "text_secret": "netskope-api-token-secret",
+        "content_config": [
+            {
+                "disabled": False,
+                "cursor_index": "cribl_netskope_collector_alerts_index",
+                "cron_schedule": "*/15 * * * *",
+                "job_timeout": "300",
+                "log_level": models.LogLevelOptionsContentConfigItemsDebugError.INFO,
+            },
+            {
+                "disabled": False,
+                "cursor_index": "cribl_netskope_collector_events_index",
+                "cron_schedule": "*/5 * * * *",
+                "job_timeout": "300",
+                "log_level": models.LogLevelOptionsContentConfigItemsDebugError.INFO,
+            },
+        ],
     })
 
     # Handle response
@@ -5728,7 +7530,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5757,7 +7559,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5785,7 +7587,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5813,7 +7615,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5844,7 +7646,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5894,7 +7696,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5930,7 +7732,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5940,7 +7742,36 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 4317,
+        "port": 4317.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesPingIdentityPingone
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesPingIdentityPingone" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "ping-identity-pingone-source",
+        "type": models.InputPingIdentityPingoneType.PING_IDENTITY_PINGONE,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
     })
 
     # Handle response
@@ -5958,7 +7789,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -5968,7 +7799,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "discovery_type": models.InputPrometheusDiscoveryType.STATIC,
-        "interval": 60,
+        "interval": 60.0,
         "log_level": models.LogLevelOptions.INFO,
         "target_list": [
             "http://localhost:9090/metrics",
@@ -5990,7 +7821,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6000,8 +7831,37 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
         "prometheus_api": "/write",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesProofpointPod
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesProofpointPod" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "proofpoint-pod-source",
+        "type": models.InputProofpointPodType.PROOFPOINT_POD,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "cluster_id": "my-pod-cluster",
+        "feed_type": models.FeedType.MESSAGE,
+        "text_secret": "proofpoint-pod-token-secret",
     })
 
     # Handle response
@@ -6019,7 +7879,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6029,7 +7889,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 514,
+        "port": 514.0,
     })
 
     # Handle response
@@ -6047,7 +7907,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6075,17 +7935,103 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
     res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
-        "id": "s3-inventory-source",
-        "type": models.InputS3InventoryType.S3_INVENTORY,
+        "type": models.InputCiscoMerakiSyslogType2.CISCO_MERAKI_SYSLOG,
+        "host": "vast-suspension.net",
+        "tcp_port": 4483.95,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesSailpointHec
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesSailpointHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "sailpoint-hec-source",
+        "type": models.InputSailpointHecType.SAILPOINT_HEC,
         "send_to_routes": True,
         "pq_enabled": False,
-        "queue_name": "s3-inventory-queue",
-        "region": "us-east-1",
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesSalesforce
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesSalesforce" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "salesforce-source",
+        "type": models.InputSalesforceType.SALESFORCE,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "salesforce_subdomain": "mycompany",
+        "salesforce_cloud": ".my.salesforce.com",
+        "salesforce_oauth_client_id": "your-connected-app-client-id",
+        "text_secret": "salesforce-client-secret",
+        "salesforce_api_version": "v64.0",
+        "content_config": [
+            {
+                "disabled": True,
+                "state_tracking": True,
+                "cron_schedule": "*/5 * * * *",
+                "earliest": "-7d@d",
+                "latest": "now",
+                "job_timeout": "60m",
+            },
+            {
+                "disabled": False,
+                "state_tracking": True,
+                "object_name": "LoginHistory",
+                "fields": [
+                    "Id",
+                    "LoginTime",
+                    "UserId",
+                    "LoginType",
+                    "Status",
+                    "SourceIp",
+                ],
+                "cursor": "LoginTime",
+                "filter_": "`CountryIso = 'US'`",
+                "cron_schedule": "*/5 * * * *",
+                "earliest": "-7d@d",
+                "latest": "now",
+                "job_timeout": "60m",
+            },
+        ],
     })
 
     # Handle response
@@ -6103,7 +8049,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6114,6 +8060,48 @@ with CriblControlPlane(
         "pq_enabled": False,
         "queue_name": "security-lake-queue",
         "region": "us-east-1",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesSentinelOneSearch
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesSentinelOneSearch" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "sentinelone-source",
+        "type": models.InputSentineloneType.SENTINELONE,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "management_host": "usea1-yourorg",
+        "management_domain_suffix": "sentinelone.net",
+        "text_secret": "sentinelone-api-token-secret",
+        "content_config": [
+            {
+                "collect_method": "get",
+                "disabled": False,
+                "pagination_type": "response_body",
+                "pagination_attribute": [
+                    "nextCursor",
+                ],
+                "cron_schedule": "*/5 * * * *",
+                "earliest": "-6m@m",
+                "latest": "-1m@m",
+            },
+        ],
     })
 
     # Handle response
@@ -6131,7 +8119,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6168,7 +8156,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6178,7 +8166,63 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "192.168.1.1",
-        "port": 161,
+        "port": 161.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesSonicWallSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesSonicWallSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "sonicwall-syslog-source",
+        "type": models.InputSonicwallSyslogType1.SONICWALL_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesSophosXgXgsFirewallSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesSophosXgXgsFirewallSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "sophos-xg-xgs-firewall-syslog-source",
+        "type": models.InputSophosXgXgsFirewallSyslogType1.SOPHOS_XG_XGS_FIREWALL_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -6196,7 +8240,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6206,7 +8250,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 9997,
+        "port": 9997.0,
     })
 
     # Handle response
@@ -6224,7 +8268,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6234,7 +8278,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "splunk_hec_api": "/services/collector",
     })
 
@@ -6253,7 +8297,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6285,7 +8329,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6314,7 +8358,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6324,7 +8368,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "hec_api": "/services/collector",
     })
 
@@ -6343,7 +8387,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6353,7 +8397,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "udp_port": 514,
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -6371,7 +8415,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6390,7 +8434,7 @@ with CriblControlPlane(
             "on_backpressure": models.QueueFullBehaviorOptionsPq.DROP,
         },
         "host": "0.0.0.0",
-        "udp_port": 514,
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -6408,7 +8452,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6434,7 +8478,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6460,7 +8504,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6470,7 +8514,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10090,
+        "port": 10090.0,
     })
 
     # Handle response
@@ -6488,7 +8532,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6498,7 +8542,93 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10090,
+        "port": 10090.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesTrellixHec
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesTrellixHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "trellix-hec-source",
+        "type": models.InputTrellixHecType.TRELLIX_HEC,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesTrendMicroVisionOne
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesTrendMicroVisionOne" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "trend-micro-vision-one-source",
+        "type": models.InputTrendMicroVisionOneType.TREND_MICRO_VISION_ONE,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesUbiquitiUnifiSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesUbiquitiUnifiSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "ubiquiti-unifi-syslog-source",
+        "type": models.InputUbiquitiUnifiSyslogType1.UBIQUITI_UNIFI_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -6516,7 +8646,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6526,8 +8656,93 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesVMwareEsxiVCenterSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesVMwareEsxiVCenterSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "vmware-esxi-vcenter-syslog-source",
+        "type": models.InputVmwareEsxiVcenterSyslogType1.VMWARE_ESXI_VCENTER_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesVectraAiHec
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesVectraAiHec" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "vectra-ai-hec-source",
+        "type": models.InputVectraAiHecType.VECTRA_AI_HEC,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 8088.0,
+        "hec_api": "/services/collector",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesWatchGuardFireboxSyslog
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesWatchGuardFireboxSyslog" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "watchguard-firebox-syslog-source",
+        "type": models.InputWatchguardFireboxSyslogType1.WATCHGUARD_FIREBOX_SYSLOG,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "udp_port": 514.0,
     })
 
     # Handle response
@@ -6545,7 +8760,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6555,13 +8770,13 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 5985,
+        "port": 5985.0,
         "subscriptions": [
             {
                 "subscription_name": "subscription-1",
                 "content_format": models.InputWefFormat.RENDERED_TEXT,
-                "heartbeat_interval": 60,
-                "batch_timeout": 5,
+                "heartbeat_interval": 60.0,
+                "batch_timeout": 5.0,
                 "targets": [],
             },
         ],
@@ -6582,7 +8797,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6612,7 +8827,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6638,7 +8853,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6668,7 +8883,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6678,7 +8893,36 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 10080,
+        "port": 10080.0,
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: UpdateInputExamplesZoomWebhook
+
+<!-- UsageSnippet language="python" operationID="updateInputSystemByPackAndId" method="patch" path="/p/{pack}/system/inputs/{id}" example="UpdateInputExamplesZoomWebhook" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.sources.update(id="<id>", pack="<value>", input_={
+        "id": "zoom-webhook-source",
+        "type": models.InputZoomWebhookType.ZOOM_WEBHOOK,
+        "send_to_routes": True,
+        "pq_enabled": False,
+        "host": "0.0.0.0",
+        "port": 10080.0,
+        "text_secret": "zoom-webhook-secret",
     })
 
     # Handle response
@@ -6696,7 +8940,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6706,7 +8950,7 @@ with CriblControlPlane(
         "send_to_routes": True,
         "pq_enabled": False,
         "host": "0.0.0.0",
-        "port": 8088,
+        "port": 8088.0,
         "hec_api": "/services/collector",
     })
 
@@ -6725,7 +8969,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6747,7 +8991,7 @@ with CriblControlPlane(
 | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | The <code>id</code> of the Source to update.                        |
 | `pack`                                                              | *str*                                                               | :heavy_check_mark:                                                  | The <code>id</code> of the Pack.                                    |
-| `input`                                                             | [models.Input](../../models/input.md)                               | :heavy_check_mark:                                                  | Input object.                                                       |
+| `input_`                                                            | [models.Input](../../models/input.md)                               | :heavy_check_mark:                                                  | Input object.                                                       |
 | `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
 
 ### Response
@@ -6777,7 +9021,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6798,7 +9042,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6819,7 +9063,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
@@ -6840,7 +9084,7 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 

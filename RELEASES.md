@@ -2409,3 +2409,13 @@ Based on:
 - [python v0.11.0b5] .
 ### Releases
 - [PyPI v0.11.0b5] https://pypi.org/project/cribl-control-plane/0.11.0b5 - .
+
+## 2026-12-26 00:06:52
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.4 (2.973.3) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v0.16.0b1] .
+### Releases
+- [PyPI v0.16.0b1] https://pypi.org/project/cribl-control-plane/0.16.0b1 - .

@@ -138,10 +138,10 @@ class Packs(BaseSDK):
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["400", "403", "423", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
+        if utils.match_response(http_res, ["503", "5XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
 
@@ -244,10 +244,10 @@ class Packs(BaseSDK):
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["400", "403", "423", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
+        if utils.match_response(http_res, ["503", "5XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
 
@@ -379,7 +379,7 @@ class Packs(BaseSDK):
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["403", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -517,7 +517,7 @@ class Packs(BaseSDK):
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["403", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -541,7 +541,7 @@ class Packs(BaseSDK):
         Upload a Pack file. Returns the <code>source</code> ID needed to install the Pack with <code>POST /packs</code>, which you must call separately.
 
         :param filename: Filename of the Pack file to upload.
-        :param request_body:
+        :param request_body: Binary contents of the <code>.crbl</code> Pack file to stage for installation
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -628,7 +628,7 @@ class Packs(BaseSDK):
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["403", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -652,7 +652,7 @@ class Packs(BaseSDK):
         Upload a Pack file. Returns the <code>source</code> ID needed to install the Pack with <code>POST /packs</code>, which you must call separately.
 
         :param filename: Filename of the Pack file to upload.
-        :param request_body:
+        :param request_body: Binary contents of the <code>.crbl</code> Pack file to stage for installation
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -739,7 +739,7 @@ class Packs(BaseSDK):
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["403", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -840,7 +840,7 @@ class Packs(BaseSDK):
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["409", "4XX"], "*"):
+        if utils.match_response(http_res, ["403", "409", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -941,7 +941,7 @@ class Packs(BaseSDK):
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["409", "4XX"], "*"):
+        if utils.match_response(http_res, ["403", "409", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -956,7 +956,9 @@ class Packs(BaseSDK):
         id: str,
         source: str,
         allow_custom_functions: Optional[bool] = None,
+        auth_type: Optional[models.PackUpgradeRequestAuthType] = None,
         minor: Optional[bool] = None,
+        secret: Optional[str] = None,
         spec: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -970,7 +972,9 @@ class Packs(BaseSDK):
         :param id: The <code>id</code> of the Pack to upgrade. Use the <code>id</code> field from the list response.
         :param source: Source of the upgraded Pack. Use the <code>source</code> value returned by <code>PUT /packs</code> for an uploaded file, or provide a direct URL to a <code>.crbl</code> file or a <code>git+&lt;repo-url&gt;</code> Git repository URL.
         :param allow_custom_functions: If <code>true</code> or omitted, allow the Pack to use custom JavaScript functions. If <code>false</code>, reject Packs that use custom JavaScript functions.
+        :param auth_type: Scheme to present <code>secret</code> with, and so which secret to accept: <code>basic</code> sends HTTP Basic from a <code>credentials</code> secret, <code>bearer</code> sends a bearer token from a <code>text</code> secret. Required whenever <code>secret</code> is given, and rejected without it. A <code>git+</code> source accepts <code>basic</code> only.
         :param minor: If <code>true</code>, allow the upgrade to install a minor (non-breaking) version. Otherwise, <code>false</code>.
+        :param secret: Id of the global secret to authenticate to the Pack's source with, as <code>folderId/secretId</code>. Only a global secret shared with this Worker Group or Edge Fleet can be used. Omit it, together with <code>authType</code>, to keep the secret the Pack was installed with; send an empty string to stop using one. Required together with <code>authType</code>. Not kept when the upgraded source is not fetched remotely — an uploaded or local <code>.crbl</code> file — since that source presents no credential.
         :param spec: Semver range constraint to apply when resolving the Pack version to install.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -991,7 +995,9 @@ class Packs(BaseSDK):
             id=id,
             pack_upgrade_request=models.PackUpgradeRequest(
                 allow_custom_functions=allow_custom_functions,
+                auth_type=auth_type,
                 minor=minor,
+                secret=secret,
                 source=source,
                 spec=spec,
             ),
@@ -1063,10 +1069,10 @@ class Packs(BaseSDK):
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["409", "4XX"], "*"):
+        if utils.match_response(http_res, ["400", "403", "409", "423", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
+        if utils.match_response(http_res, ["503", "5XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
 
@@ -1078,7 +1084,9 @@ class Packs(BaseSDK):
         id: str,
         source: str,
         allow_custom_functions: Optional[bool] = None,
+        auth_type: Optional[models.PackUpgradeRequestAuthType] = None,
         minor: Optional[bool] = None,
+        secret: Optional[str] = None,
         spec: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1092,7 +1100,9 @@ class Packs(BaseSDK):
         :param id: The <code>id</code> of the Pack to upgrade. Use the <code>id</code> field from the list response.
         :param source: Source of the upgraded Pack. Use the <code>source</code> value returned by <code>PUT /packs</code> for an uploaded file, or provide a direct URL to a <code>.crbl</code> file or a <code>git+&lt;repo-url&gt;</code> Git repository URL.
         :param allow_custom_functions: If <code>true</code> or omitted, allow the Pack to use custom JavaScript functions. If <code>false</code>, reject Packs that use custom JavaScript functions.
+        :param auth_type: Scheme to present <code>secret</code> with, and so which secret to accept: <code>basic</code> sends HTTP Basic from a <code>credentials</code> secret, <code>bearer</code> sends a bearer token from a <code>text</code> secret. Required whenever <code>secret</code> is given, and rejected without it. A <code>git+</code> source accepts <code>basic</code> only.
         :param minor: If <code>true</code>, allow the upgrade to install a minor (non-breaking) version. Otherwise, <code>false</code>.
+        :param secret: Id of the global secret to authenticate to the Pack's source with, as <code>folderId/secretId</code>. Only a global secret shared with this Worker Group or Edge Fleet can be used. Omit it, together with <code>authType</code>, to keep the secret the Pack was installed with; send an empty string to stop using one. Required together with <code>authType</code>. Not kept when the upgraded source is not fetched remotely — an uploaded or local <code>.crbl</code> file — since that source presents no credential.
         :param spec: Semver range constraint to apply when resolving the Pack version to install.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1113,7 +1123,9 @@ class Packs(BaseSDK):
             id=id,
             pack_upgrade_request=models.PackUpgradeRequest(
                 allow_custom_functions=allow_custom_functions,
+                auth_type=auth_type,
                 minor=minor,
+                secret=secret,
                 source=source,
                 spec=spec,
             ),
@@ -1185,10 +1197,10 @@ class Packs(BaseSDK):
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["409", "4XX"], "*"):
+        if utils.match_response(http_res, ["400", "403", "409", "423", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
+        if utils.match_response(http_res, ["503", "5XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
 
@@ -1286,10 +1298,10 @@ class Packs(BaseSDK):
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["409", "4XX"], "*"):
+        if utils.match_response(http_res, ["403", "409", "423", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
+        if utils.match_response(http_res, ["503", "5XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
 
@@ -1387,10 +1399,10 @@ class Packs(BaseSDK):
         if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorData, http_res)
             raise errors.Error(response_data, http_res)
-        if utils.match_response(http_res, ["409", "4XX"], "*"):
+        if utils.match_response(http_res, ["403", "409", "423", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
+        if utils.match_response(http_res, ["503", "5XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
 

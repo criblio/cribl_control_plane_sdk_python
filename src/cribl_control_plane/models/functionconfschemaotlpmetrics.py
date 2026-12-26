@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import field_serializer, model_serializer
@@ -49,7 +55,11 @@ class FunctionConfSchemaOtlpMetrics(BaseModel):
     r"""Top-level event fields to promote as OTLP resource attributes. Entries without `*` match the attribute name exactly (`cluster` matches only `cluster`). Append `*` for prefix matching (`cluster*` also matches `cluster_id` and `cluster.name`). Use `!` to exclude names; list exclusions before broader patterns (for example `!k8s.internal.*`, `k8s.*`). Matching is by whole top-level field name only; it does not walk nested objects. Use Eval to copy nested fields to the top level first."""
 
     resource_attribute_prefixes: Annotated[
-        Optional[List[str]], pydantic.Field(alias="resourceAttributePrefixes")
+        Optional[List[str]],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible.",
+            alias="resourceAttributePrefixes",
+        ),
     ] = None
     r"""Deprecated. Prefer 'Resource attributes', which supports exact and wildcard matching. This field lists prefixes of top-level attributes to add as resource attributes. Every entry is treated as a prefix, so `cluster` also matches `cluster_foo`, with no way to match an attribute name exactly. This field applies only when 'Resource attributes' is empty. Use Eval to copy nested attributes to the top level for matching."""
 
@@ -102,6 +112,9 @@ class FunctionConfSchemaOtlpMetrics(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -117,11 +130,15 @@ class FunctionConfSchemaOtlpMetrics(BaseModel):
                 "metadataCardinalityLimit",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

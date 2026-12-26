@@ -47,7 +47,13 @@ from .workerstypesystemsettingsconf import (
     WorkersTypeSystemSettingsConf,
     WorkersTypeSystemSettingsConfTypedDict,
 )
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import model_serializer
 from typing import Optional
@@ -56,39 +62,52 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class SystemSettingsConfTypedDict(TypedDict):
     api: APITypeSystemSettingsConfTypedDict
+    r"""API server configuration for the Cribl instance."""
     backups: BackupsSettingsUnionTypedDict
     pii: PiiSettingsUnionTypedDict
     proxy: ProxyTypeSystemSettingsConfTypedDict
+    r"""HTTP proxy configuration for outbound connections."""
     rollback: RollbackSettingsUnionTypedDict
     shutdown: ShutdownTypeSystemSettingsConfTypedDict
+    r"""Graceful shutdown configuration."""
     sni: SniSettingsUnionTypedDict
     system: SystemTypeSystemSettingsConfTypedDict
+    r"""System-level operational settings for the Cribl instance."""
     tls: TLSSettingsUnionTypedDict
     upgrade_group_settings: UpgradeGroupSettingsTypedDict
     upgrade_settings: UpgradeSettingsTypedDict
     workers: WorkersTypeSystemSettingsConfTypedDict
+    r"""Worker Process configuration."""
     apps: NotRequired[AppsTypeSystemSettingsConfTypedDict]
+    r"""App configuration."""
     custom_logo: NotRequired[CustomLogoTypeSystemSettingsConfTypedDict]
+    r"""Custom logo configuration for the Cribl UI login page and navigation bar."""
     sockets: NotRequired[SocketsTypeSystemSettingsConfTypedDict]
+    r"""Unix domain socket configuration."""
     support: NotRequired[SupportTypeSystemSettingsConfTypedDict]
+    r"""Support and diagnostics settings."""
 
 
 class SystemSettingsConf(BaseModel):
     api: APITypeSystemSettingsConf
+    r"""API server configuration for the Cribl instance."""
 
     backups: BackupsSettingsUnion
 
     pii: PiiSettingsUnion
 
     proxy: ProxyTypeSystemSettingsConf
+    r"""HTTP proxy configuration for outbound connections."""
 
     rollback: RollbackSettingsUnion
 
     shutdown: ShutdownTypeSystemSettingsConf
+    r"""Graceful shutdown configuration."""
 
     sni: SniSettingsUnion
 
     system: SystemTypeSystemSettingsConf
+    r"""System-level operational settings for the Cribl instance."""
 
     tls: TLSSettingsUnion
 
@@ -101,25 +120,37 @@ class SystemSettingsConf(BaseModel):
     ]
 
     workers: WorkersTypeSystemSettingsConf
+    r"""Worker Process configuration."""
 
     apps: Optional[AppsTypeSystemSettingsConf] = None
+    r"""App configuration."""
 
     custom_logo: Annotated[
         Optional[CustomLogoTypeSystemSettingsConf], pydantic.Field(alias="customLogo")
     ] = None
+    r"""Custom logo configuration for the Cribl UI login page and navigation bar."""
 
     sockets: Optional[SocketsTypeSystemSettingsConf] = None
+    r"""Unix domain socket configuration."""
 
     support: Optional[SupportTypeSystemSettingsConf] = None
+    r"""Support and diagnostics settings."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["apps", "customLogo", "sockets", "support"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

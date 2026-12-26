@@ -6,7 +6,13 @@ from .pipelinefunctionconf_input import (
     PipelineFunctionConfInput,
     PipelineFunctionConfInputTypedDict,
 )
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import model_serializer
 from typing import Dict, List, Optional
@@ -15,25 +21,38 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class PipelineGroupsTypedDict(TypedDict):
     name: str
+    r"""Name of the group."""
     description: NotRequired[str]
+    r"""Brief description of the group."""
     disabled: NotRequired[bool]
+    r"""Disable all items in the group."""
 
 
 class PipelineGroups(BaseModel):
     name: str
+    r"""Name of the group."""
 
     description: Optional[str] = None
+    r"""Brief description of the group."""
 
     disabled: Optional[bool] = None
+    r"""Disable all items in the group."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["description", "disabled"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -44,38 +63,46 @@ class PipelineGroups(BaseModel):
 
 
 class PipelineConfTypedDict(TypedDict):
+    r"""Configuration for the Pipeline, including functions and settings."""
+
     async_func_timeout: NotRequired[int]
-    r"""Time (in ms) to wait for an async function to complete processing of a data item"""
+    r"""Timeout (in milliseconds) for asynchronous Pipeline functions."""
     output: NotRequired[str]
-    r"""The output destination for events processed by this Pipeline"""
+    r"""The output destination for events processed by this Pipeline."""
     description: NotRequired[str]
+    r"""Brief description of the Pipeline."""
     streamtags: NotRequired[List[str]]
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
     functions: NotRequired[List[PipelineFunctionConfTypedDict]]
-    r"""List of Functions to pass data through"""
+    r"""List of Functions to pass data through the Pipeline."""
     groups: NotRequired[Dict[str, PipelineGroupsTypedDict]]
+    r"""Named groups of Pipeline functions for organizational display in the UI."""
     template_streamtags: NotRequired[str]
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
 
 class PipelineConf(BaseModel):
+    r"""Configuration for the Pipeline, including functions and settings."""
+
     async_func_timeout: Annotated[
         Optional[int], pydantic.Field(alias="asyncFuncTimeout")
     ] = None
-    r"""Time (in ms) to wait for an async function to complete processing of a data item"""
+    r"""Timeout (in milliseconds) for asynchronous Pipeline functions."""
 
     output: Optional[str] = None
-    r"""The output destination for events processed by this Pipeline"""
+    r"""The output destination for events processed by this Pipeline."""
 
     description: Optional[str] = None
+    r"""Brief description of the Pipeline."""
 
     streamtags: Optional[List[str]] = None
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
 
     functions: Optional[List[PipelineFunctionConf]] = None
-    r"""List of Functions to pass data through"""
+    r"""List of Functions to pass data through the Pipeline."""
 
     groups: Optional[Dict[str, PipelineGroups]] = None
+    r"""Named groups of Pipeline functions for organizational display in the UI."""
 
     template_streamtags: Annotated[
         Optional[str], pydantic.Field(alias="__template_streamtags")
@@ -83,6 +110,9 @@ class PipelineConf(BaseModel):
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -95,11 +125,15 @@ class PipelineConf(BaseModel):
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -111,48 +145,60 @@ class PipelineConf(BaseModel):
 
 class PipelineTypedDict(TypedDict):
     id: str
+    r"""Unique identifier for the Pipeline."""
     conf: PipelineConfTypedDict
+    r"""Configuration for the Pipeline, including functions and settings."""
 
 
 class Pipeline(BaseModel):
     id: str
+    r"""Unique identifier for the Pipeline."""
 
     conf: PipelineConf
+    r"""Configuration for the Pipeline, including functions and settings."""
 
 
 class ConfInputTypedDict(TypedDict):
+    r"""Configuration for the Pipeline, including functions and settings."""
+
     async_func_timeout: NotRequired[int]
-    r"""Time (in ms) to wait for an async function to complete processing of a data item"""
+    r"""Timeout (in milliseconds) for asynchronous Pipeline functions."""
     output: NotRequired[str]
-    r"""The output destination for events processed by this Pipeline"""
+    r"""The output destination for events processed by this Pipeline."""
     description: NotRequired[str]
+    r"""Brief description of the Pipeline."""
     streamtags: NotRequired[List[str]]
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
     functions: NotRequired[List[PipelineFunctionConfInputTypedDict]]
-    r"""List of Functions to pass data through"""
+    r"""List of Functions to pass data through the Pipeline."""
     groups: NotRequired[Dict[str, PipelineGroupsTypedDict]]
+    r"""Named groups of Pipeline functions for organizational display in the UI."""
     template_streamtags: NotRequired[str]
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
 
 class ConfInput(BaseModel):
+    r"""Configuration for the Pipeline, including functions and settings."""
+
     async_func_timeout: Annotated[
         Optional[int], pydantic.Field(alias="asyncFuncTimeout")
     ] = None
-    r"""Time (in ms) to wait for an async function to complete processing of a data item"""
+    r"""Timeout (in milliseconds) for asynchronous Pipeline functions."""
 
     output: Optional[str] = None
-    r"""The output destination for events processed by this Pipeline"""
+    r"""The output destination for events processed by this Pipeline."""
 
     description: Optional[str] = None
+    r"""Brief description of the Pipeline."""
 
     streamtags: Optional[List[str]] = None
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
 
     functions: Optional[List[PipelineFunctionConfInput]] = None
-    r"""List of Functions to pass data through"""
+    r"""List of Functions to pass data through the Pipeline."""
 
     groups: Optional[Dict[str, PipelineGroups]] = None
+    r"""Named groups of Pipeline functions for organizational display in the UI."""
 
     template_streamtags: Annotated[
         Optional[str], pydantic.Field(alias="__template_streamtags")
@@ -160,6 +206,9 @@ class ConfInput(BaseModel):
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -172,11 +221,15 @@ class ConfInput(BaseModel):
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -188,13 +241,17 @@ class ConfInput(BaseModel):
 
 class PipelineInputTypedDict(TypedDict):
     id: str
+    r"""Unique identifier for the Pipeline."""
     conf: ConfInputTypedDict
+    r"""Configuration for the Pipeline, including functions and settings."""
 
 
 class PipelineInput(BaseModel):
     id: str
+    r"""Unique identifier for the Pipeline."""
 
     conf: ConfInput
+    r"""Configuration for the Pipeline, including functions and settings."""
 
 
 try:

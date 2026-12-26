@@ -10,12 +10,22 @@ from .keyvaluemetadataconfoutputfilesystem import (
 )
 from .modeoptions import ModeOptions
 from .queuefullbehavioroptions import QueueFullBehaviorOptions
+from .schemamonitorsettingstypeoptional import (
+    SchemaMonitorSettingsTypeOptional,
+    SchemaMonitorSettingsTypeOptionalTypedDict,
+)
 from .tlssettingsclientsidetypeextended import (
     TLSSettingsClientSideTypeExtended,
     TLSSettingsClientSideTypeExtendedTypedDict,
 )
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import field_serializer, model_serializer
@@ -24,16 +34,22 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class OutputGoogleCloudObservabilityType(str, Enum):
+    r"""Connector type identifier."""
+
     GOOGLE_CLOUD_OBSERVABILITY = "google_cloud_observability"
 
 
 class OutputGoogleCloudObservabilityProtocol(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""Discriminator value."""
+
     GRPC = "grpc"
 
 
 class OutputGoogleCloudObservabilityOtlpVersion(
     str, Enum, metaclass=utils.OpenEnumMeta
 ):
+    r"""Discriminator value."""
+
     ONE_DOT_3_DOT_1 = "1.3.1"
 
 
@@ -55,19 +71,20 @@ class OutputGoogleCloudObservabilityGoogleAuthenticationMethod(
 
 
 class OutputGoogleCloudObservabilityPqControlsTypedDict(TypedDict):
-    pass
+    r"""Persistent queue controls."""
 
 
 class OutputGoogleCloudObservabilityPqControls(BaseModel):
-    pass
+    r"""Persistent queue controls."""
 
 
 class OutputGoogleCloudObservabilityTypedDict(TypedDict):
     type: OutputGoogleCloudObservabilityType
+    r"""Connector type identifier."""
     google_auth_method: OutputGoogleCloudObservabilityGoogleAuthenticationMethod
     r"""Choose Auto to use Google Application Default Credentials (ADC). Choose Secret to select or create a stored secret that references Google service account credentials."""
     id: NotRequired[str]
-    r"""Unique ID for this output"""
+    r"""Unique name for this output"""
     pipeline: NotRequired[str]
     r"""Pipeline to process data before sending out to this output"""
     system_fields: NotRequired[List[str]]
@@ -75,11 +92,17 @@ class OutputGoogleCloudObservabilityTypedDict(TypedDict):
     environment: NotRequired[str]
     r"""Optionally, enable this config only on a specified Git branch. If empty, will be enabled everywhere."""
     streamtags: NotRequired[List[str]]
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
+    schema_monitor_settings: NotRequired[SchemaMonitorSettingsTypeOptionalTypedDict]
+    r"""Configuration for Schema Monitor on this Destination."""
     protocol: NotRequired[OutputGoogleCloudObservabilityProtocol]
+    r"""Discriminator value."""
     otlp_version: NotRequired[OutputGoogleCloudObservabilityOtlpVersion]
+    r"""Discriminator value."""
     endpoint: NotRequired[OutputGoogleCloudObservabilityEndpoint]
     r"""Fixed Google Cloud Observability gRPC endpoint. All three signals share this transport; the OTLP service path determines whether the call lands on traces, metrics, or logs."""
+    preserve_native_any_value: NotRequired[bool]
+    r"""Values already in OTLP AnyValue form (e.g. {string_value: \"...\"}) are serialized directly instead of being wrapped as key-value maps"""
     metadata: NotRequired[List[KeyValueMetadataConfOutputFilesystemTypedDict]]
     r"""List of key-value pairs to send with each gRPC request. Value supports JavaScript expressions that are evaluated just once, when the destination gets started. To pass credentials as metadata, use 'C.Secret'."""
     dynamic_headers_enabled: NotRequired[bool]
@@ -92,6 +115,8 @@ class OutputGoogleCloudObservabilityTypedDict(TypedDict):
     r"""Maximum size, in KB, of the request body sent to Google Cloud Observability"""
     timeout_sec: NotRequired[float]
     r"""Amount of time, in seconds, to wait for a request to complete before canceling it"""
+    max_connection_reuse_sec: NotRequired[float]
+    r"""How long, in seconds, to reuse a keep-alive connection after its first use before forcing it closed. Set to 0 to disable the time-based close and reuse connections for as long as the destination server permits."""
     flush_period_sec: NotRequired[float]
     r"""Maximum time between requests. Small values could cause the payload size to be smaller than the configured Body size limit."""
     failed_request_logging_mode: NotRequired[FailedRequestLoggingModeOptions]
@@ -101,11 +126,13 @@ class OutputGoogleCloudObservabilityTypedDict(TypedDict):
     keep_alive_time: NotRequired[float]
     r"""How often the sender should ping the peer to keep the connection open"""
     tls: NotRequired[TLSSettingsClientSideTypeExtendedTypedDict]
+    r"""TLS settings (client side)"""
     max_payload_events: NotRequired[float]
     r"""Max number of events to include in the request body. Default is 0 (unlimited). Use to keep outgoing data points within GCO request limits. For metrics, combine with the OTLP Metrics function batchSize."""
     on_backpressure: NotRequired[BackpressureBehaviorOptions]
     r"""How to handle events when all receivers are exerting backpressure"""
     description: NotRequired[str]
+    r"""Optional description for this configuration."""
     secret: NotRequired[str]
     r"""Select or create a stored text secret"""
     pq_strict_ordering: NotRequired[bool]
@@ -123,7 +150,7 @@ class OutputGoogleCloudObservabilityTypedDict(TypedDict):
     pq_max_size: NotRequired[str]
     r"""The maximum disk space that the queue can consume (as an average per Worker Process) before queueing stops. Enter a numeral with units of KB, MB, etc."""
     pq_path: NotRequired[str]
-    r"""The location for the persistent queue files. To this field's value, the system will append: /<worker-id>/<output-id>."""
+    r"""The location for the persistent queue files. To this field's value, the system will append: /<worker-id>/<output-id>. Defaults to $CRIBL_HOME/state/queues."""
     pq_compress: NotRequired[CompressionOptionsPq]
     r"""Codec to use to compress the persisted data"""
     pq_on_backpressure: NotRequired[QueueFullBehaviorOptions]
@@ -131,6 +158,7 @@ class OutputGoogleCloudObservabilityTypedDict(TypedDict):
     pq_max_buffer_size_bytes: NotRequired[str]
     r"""The maximum size to hold in memory before writing events to disk. Enter a numeral with units of KB, MB, etc. The minimum value is 64KB and the maximum value is 10MB."""
     pq_controls: NotRequired[OutputGoogleCloudObservabilityPqControlsTypedDict]
+    r"""Persistent queue controls."""
     template_streamtags: NotRequired[str]
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
     template_failed_request_logging_mode: NotRequired[str]
@@ -141,6 +169,7 @@ class OutputGoogleCloudObservabilityTypedDict(TypedDict):
 
 class OutputGoogleCloudObservability(BaseModel):
     type: OutputGoogleCloudObservabilityType
+    r"""Connector type identifier."""
 
     google_auth_method: Annotated[
         OutputGoogleCloudObservabilityGoogleAuthenticationMethod,
@@ -149,7 +178,7 @@ class OutputGoogleCloudObservability(BaseModel):
     r"""Choose Auto to use Google Application Default Credentials (ADC). Choose Secret to select or create a stored secret that references Google service account credentials."""
 
     id: Optional[str] = None
-    r"""Unique ID for this output"""
+    r"""Unique name for this output"""
 
     pipeline: Optional[str] = None
     r"""Pipeline to process data before sending out to this output"""
@@ -163,17 +192,30 @@ class OutputGoogleCloudObservability(BaseModel):
     r"""Optionally, enable this config only on a specified Git branch. If empty, will be enabled everywhere."""
 
     streamtags: Optional[List[str]] = None
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
+
+    schema_monitor_settings: Annotated[
+        Optional[SchemaMonitorSettingsTypeOptional],
+        pydantic.Field(alias="schemaMonitorSettings"),
+    ] = None
+    r"""Configuration for Schema Monitor on this Destination."""
 
     protocol: Optional[OutputGoogleCloudObservabilityProtocol] = None
+    r"""Discriminator value."""
 
     otlp_version: Annotated[
         Optional[OutputGoogleCloudObservabilityOtlpVersion],
         pydantic.Field(alias="otlpVersion"),
     ] = None
+    r"""Discriminator value."""
 
     endpoint: Optional[OutputGoogleCloudObservabilityEndpoint] = None
     r"""Fixed Google Cloud Observability gRPC endpoint. All three signals share this transport; the OTLP service path determines whether the call lands on traces, metrics, or logs."""
+
+    preserve_native_any_value: Annotated[
+        Optional[bool], pydantic.Field(alias="preserveNativeAnyValue")
+    ] = None
+    r"""Values already in OTLP AnyValue form (e.g. {string_value: \"...\"}) are serialized directly instead of being wrapped as key-value maps"""
 
     metadata: Optional[List[KeyValueMetadataConfOutputFilesystem]] = None
     r"""List of key-value pairs to send with each gRPC request. Value supports JavaScript expressions that are evaluated just once, when the destination gets started. To pass credentials as metadata, use 'C.Secret'."""
@@ -199,6 +241,11 @@ class OutputGoogleCloudObservability(BaseModel):
     timeout_sec: Annotated[Optional[float], pydantic.Field(alias="timeoutSec")] = None
     r"""Amount of time, in seconds, to wait for a request to complete before canceling it"""
 
+    max_connection_reuse_sec: Annotated[
+        Optional[float], pydantic.Field(alias="maxConnectionReuseSec")
+    ] = None
+    r"""How long, in seconds, to reuse a keep-alive connection after its first use before forcing it closed. Set to 0 to disable the time-based close and reuse connections for as long as the destination server permits."""
+
     flush_period_sec: Annotated[
         Optional[float], pydantic.Field(alias="flushPeriodSec")
     ] = None
@@ -221,6 +268,7 @@ class OutputGoogleCloudObservability(BaseModel):
     r"""How often the sender should ping the peer to keep the connection open"""
 
     tls: Optional[TLSSettingsClientSideTypeExtended] = None
+    r"""TLS settings (client side)"""
 
     max_payload_events: Annotated[
         Optional[float], pydantic.Field(alias="maxPayloadEvents")
@@ -233,6 +281,7 @@ class OutputGoogleCloudObservability(BaseModel):
     r"""How to handle events when all receivers are exerting backpressure"""
 
     description: Optional[str] = None
+    r"""Optional description for this configuration."""
 
     secret: Optional[str] = None
     r"""Select or create a stored text secret"""
@@ -269,7 +318,7 @@ class OutputGoogleCloudObservability(BaseModel):
     r"""The maximum disk space that the queue can consume (as an average per Worker Process) before queueing stops. Enter a numeral with units of KB, MB, etc."""
 
     pq_path: Annotated[Optional[str], pydantic.Field(alias="pqPath")] = None
-    r"""The location for the persistent queue files. To this field's value, the system will append: /<worker-id>/<output-id>."""
+    r"""The location for the persistent queue files. To this field's value, the system will append: /<worker-id>/<output-id>. Defaults to $CRIBL_HOME/state/queues."""
 
     pq_compress: Annotated[
         Optional[CompressionOptionsPq], pydantic.Field(alias="pqCompress")
@@ -290,6 +339,7 @@ class OutputGoogleCloudObservability(BaseModel):
         Optional[OutputGoogleCloudObservabilityPqControls],
         pydantic.Field(alias="pqControls"),
     ] = None
+    r"""Persistent queue controls."""
 
     template_streamtags: Annotated[
         Optional[str], pydantic.Field(alias="__template_streamtags")
@@ -390,6 +440,9 @@ class OutputGoogleCloudObservability(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -398,15 +451,18 @@ class OutputGoogleCloudObservability(BaseModel):
                 "systemFields",
                 "environment",
                 "streamtags",
+                "schemaMonitorSettings",
                 "protocol",
                 "otlpVersion",
                 "endpoint",
+                "preserveNativeAnyValue",
                 "metadata",
                 "dynamicHeadersEnabled",
                 "dynamicHeadersField",
                 "concurrency",
                 "maxPayloadSizeKB",
                 "timeoutSec",
+                "maxConnectionReuseSec",
                 "flushPeriodSec",
                 "failedRequestLoggingMode",
                 "connectionTimeout",
@@ -433,11 +489,15 @@ class OutputGoogleCloudObservability(BaseModel):
                 "__template_onBackpressure",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

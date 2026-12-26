@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 from .emptyobject import EmptyObject, EmptyObjectTypedDict
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import model_serializer
 from typing import Optional, Union
@@ -11,29 +17,42 @@ from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 class RollbackSettingsTypedDict(TypedDict):
     rollback_enabled: bool
-    rollback_retries: NotRequired[float]
-    rollback_timeout: NotRequired[float]
+    r"""If <code>true</code>, enable automatic rollback if an upgrade fails. Otherwise, <code>false</code>."""
+    rollback_retries: NotRequired[int]
+    r"""Number of times to retry a rollback before marking it as failed."""
+    rollback_timeout: NotRequired[int]
+    r"""Maximum duration in milliseconds to wait for a rollback to complete before marking it as failed."""
 
 
 class RollbackSettings(BaseModel):
     rollback_enabled: Annotated[bool, pydantic.Field(alias="rollbackEnabled")]
+    r"""If <code>true</code>, enable automatic rollback if an upgrade fails. Otherwise, <code>false</code>."""
 
     rollback_retries: Annotated[
-        Optional[float], pydantic.Field(alias="rollbackRetries")
+        Optional[int], pydantic.Field(alias="rollbackRetries")
     ] = None
+    r"""Number of times to retry a rollback before marking it as failed."""
 
     rollback_timeout: Annotated[
-        Optional[float], pydantic.Field(alias="rollbackTimeout")
+        Optional[int], pydantic.Field(alias="rollbackTimeout")
     ] = None
+    r"""Maximum duration in milliseconds to wait for a rollback to complete before marking it as failed."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["rollbackRetries", "rollbackTimeout"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

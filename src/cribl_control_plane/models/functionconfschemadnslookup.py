@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import ConfigDict, field_serializer, model_serializer
@@ -39,6 +45,7 @@ class ResourceRecordType(str, Enum, metaclass=utils.OpenEnumMeta):
 
 class DNSLookupFieldTypedDict(TypedDict):
     in_field_name: NotRequired[str]
+    r"""Name of the field containing the hostname or IP address to look up."""
     resource_record_type: NotRequired[ResourceRecordType]
     r"""The DNS record type (RR) to return. Defaults to 'A'."""
     out_field_name: NotRequired[str]
@@ -47,6 +54,7 @@ class DNSLookupFieldTypedDict(TypedDict):
 
 class DNSLookupField(BaseModel):
     in_field_name: Annotated[Optional[str], pydantic.Field(alias="inFieldName")] = None
+    r"""Name of the field containing the hostname or IP address to look up."""
 
     resource_record_type: Annotated[
         Optional[ResourceRecordType], pydantic.Field(alias="resourceRecordType")
@@ -68,13 +76,20 @@ class DNSLookupField(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["inFieldName", "resourceRecordType", "outFieldName"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -101,13 +116,20 @@ class ReverseLookupField(BaseModel):
     r"""Name of field to add the resolved domain to. Leave blank to overwrite the lookup field."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["inFieldName", "outFieldName"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -118,6 +140,8 @@ class ReverseLookupField(BaseModel):
 
 
 class LogLevelForFailedLookups(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""Log level to use when a DNS lookup fails."""
+
     # silly
     SILLY = "silly"
     # debug
@@ -148,6 +172,7 @@ class FunctionConfSchemaDNSLookupTypedDict(TypedDict):
     domain_overrides: NotRequired[List[str]]
     r"""Specify fallback values for the DNS resolver to use when it cannot resolve a DNS short name"""
     lookup_fail_log_level: NotRequired[LogLevelForFailedLookups]
+    r"""Log level to use when a DNS lookup fails."""
 
 
 class FunctionConfSchemaDNSLookup(BaseModel):
@@ -197,6 +222,7 @@ class FunctionConfSchemaDNSLookup(BaseModel):
     lookup_fail_log_level: Annotated[
         Optional[LogLevelForFailedLookups], pydantic.Field(alias="lookupFailLogLevel")
     ] = None
+    r"""Log level to use when a DNS lookup fails."""
 
     @property
     def additional_properties(self):
@@ -216,6 +242,9 @@ class FunctionConfSchemaDNSLookup(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -230,11 +259,15 @@ class FunctionConfSchemaDNSLookup(BaseModel):
                 "lookupFailLogLevel",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
             serialized.pop(k, serialized.pop(n, None))
 

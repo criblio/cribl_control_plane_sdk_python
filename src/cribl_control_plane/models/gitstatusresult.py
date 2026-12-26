@@ -8,20 +8,20 @@ from typing_extensions import Annotated, TypedDict
 
 
 class FileTypedDict(TypedDict):
-    index: str
-    r"""Status code for the file in the index (staging area), using Git short-format notation."""
     path: str
     r"""File path relative to the configuration root."""
+    index: str
+    r"""Status code for the file in the index (staging area), using Git short-format notation."""
     working_dir: str
     r"""Status code for the file in the working directory, using Git short-format notation."""
 
 
 class File(BaseModel):
-    index: str
-    r"""Status code for the file in the index (staging area), using Git short-format notation."""
-
     path: str
     r"""File path relative to the configuration root."""
+
+    index: str
+    r"""Status code for the file in the index (staging area), using Git short-format notation."""
 
     working_dir: str
     r"""Status code for the file in the working directory, using Git short-format notation."""

@@ -49,6 +49,10 @@ from .functionlocalsearchdatatypeparser import (
     FunctionLocalSearchDatatypeParser,
     FunctionLocalSearchDatatypeParserTypedDict,
 )
+from .functionlocalsearchdatatypeschemamapper import (
+    FunctionLocalSearchDatatypeSchemaMapper,
+    FunctionLocalSearchDatatypeSchemaMapperTypedDict,
+)
 from .functionlocalsearchrulesetrunner import (
     FunctionLocalSearchRulesetRunner,
     FunctionLocalSearchRulesetRunnerTypedDict,
@@ -68,6 +72,10 @@ from .functionlocalsearchtransformer import (
 from .functionlookup import FunctionLookup, FunctionLookupTypedDict
 from .functionmask import FunctionMask, FunctionMaskTypedDict
 from .functionmetricsexport import FunctionMetricsExport, FunctionMetricsExportTypedDict
+from .functionmetricstimerangegate import (
+    FunctionMetricsTimeRangeGate,
+    FunctionMetricsTimeRangeGateTypedDict,
+)
 from .functionmvexpand import FunctionMvExpand, FunctionMvExpandTypedDict
 from .functionmvpull import FunctionMvPull, FunctionMvPullTypedDict
 from .functionnotificationpolicies import (
@@ -112,7 +120,6 @@ from .functionsort import FunctionSort, FunctionSortTypedDict
 from .functionstore import FunctionStore, FunctionStoreTypedDict
 from .functionsuppress import FunctionSuppress, FunctionSuppressTypedDict
 from .functiontee import FunctionTee, FunctionTeeTypedDict
-from .functiontrimtimestamp import FunctionTrimTimestamp, FunctionTrimTimestampTypedDict
 from .functionunion import FunctionUnion, FunctionUnionTypedDict
 from .functionunroll import FunctionUnroll, FunctionUnrollTypedDict
 from .functionwindow import FunctionWindow, FunctionWindowTypedDict
@@ -159,6 +166,7 @@ FunctionResponseTypedDict = TypeAliasType(
         FunctionLakehouseEngineMetricsNormalizerTypedDict,
         FunctionLimitTypedDict,
         FunctionLocalSearchDatatypeParserTypedDict,
+        FunctionLocalSearchDatatypeSchemaMapperTypedDict,
         FunctionLocalSearchRulesetRunnerTypedDict,
         FunctionLocalSearchSchemaMapperTypedDict,
         FunctionLocalSearchTimeRangeNormalizerTypedDict,
@@ -166,6 +174,7 @@ FunctionResponseTypedDict = TypeAliasType(
         FunctionLookupTypedDict,
         FunctionMaskTypedDict,
         FunctionMetricsExportTypedDict,
+        FunctionMetricsTimeRangeGateTypedDict,
         FunctionMvExpandTypedDict,
         FunctionMvPullTypedDict,
         FunctionNotificationPoliciesTypedDict,
@@ -195,7 +204,6 @@ FunctionResponseTypedDict = TypeAliasType(
         FunctionStoreTypedDict,
         FunctionSuppressTypedDict,
         FunctionTeeTypedDict,
-        FunctionTrimTimestampTypedDict,
         FunctionUnionTypedDict,
         FunctionUnrollTypedDict,
         FunctionWindowTypedDict,
@@ -245,6 +253,7 @@ _FUNCTION_RESPONSE_VARIANTS: dict[str, Any] = {
     "lakehouse_engine_metrics_normalizer": FunctionLakehouseEngineMetricsNormalizer,
     "limit": FunctionLimit,
     "local_search_datatype_parser": FunctionLocalSearchDatatypeParser,
+    "local_search_datatype_schema_mapper": FunctionLocalSearchDatatypeSchemaMapper,
     "local_search_ruleset_runner": FunctionLocalSearchRulesetRunner,
     "local_search_schema_mapper": FunctionLocalSearchSchemaMapper,
     "local_search_time_range_normalizer": FunctionLocalSearchTimeRangeNormalizer,
@@ -252,6 +261,7 @@ _FUNCTION_RESPONSE_VARIANTS: dict[str, Any] = {
     "lookup": FunctionLookup,
     "mask": FunctionMask,
     "metrics_export": FunctionMetricsExport,
+    "metrics_time_range_gate": FunctionMetricsTimeRangeGate,
     "mv_expand": FunctionMvExpand,
     "mv_pull": FunctionMvPull,
     "notification_policies": FunctionNotificationPolicies,
@@ -281,7 +291,6 @@ _FUNCTION_RESPONSE_VARIANTS: dict[str, Any] = {
     "store": FunctionStore,
     "suppress": FunctionSuppress,
     "tee": FunctionTee,
-    "trim_timestamp": FunctionTrimTimestamp,
     "union": FunctionUnion,
     "unroll": FunctionUnroll,
     "window": FunctionWindow,
@@ -321,6 +330,7 @@ FunctionResponse = Annotated[
         FunctionLakehouseEngineMetricsNormalizer,
         FunctionLimit,
         FunctionLocalSearchDatatypeParser,
+        FunctionLocalSearchDatatypeSchemaMapper,
         FunctionLocalSearchRulesetRunner,
         FunctionLocalSearchSchemaMapper,
         FunctionLocalSearchTimeRangeNormalizer,
@@ -328,6 +338,7 @@ FunctionResponse = Annotated[
         FunctionLookup,
         FunctionMask,
         FunctionMetricsExport,
+        FunctionMetricsTimeRangeGate,
         FunctionMvExpand,
         FunctionMvPull,
         FunctionNotificationPolicies,
@@ -357,7 +368,6 @@ FunctionResponse = Annotated[
         FunctionStore,
         FunctionSuppress,
         FunctionTee,
-        FunctionTrimTimestamp,
         FunctionUnion,
         FunctionUnroll,
         FunctionWindow,

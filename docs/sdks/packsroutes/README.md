@@ -24,14 +24,39 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
     res = ccp_client.packs.routes.list(pack="<value>")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+### Example Usage: RoutesResponseExamplesDefaultRoutingTable2
+
+<!-- UsageSnippet language="python" operationID="getRoutesByPack" method="get" path="/p/{pack}/routes" example="RoutesResponseExamplesDefaultRoutingTable2" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.routes.list(pack="<value>")
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: RoutesResponseExamplesMultiRouteTable
@@ -45,14 +70,39 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
     res = ccp_client.packs.routes.list(pack="<value>")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+### Example Usage: RoutesResponseExamplesMultiRouteTable2
+
+<!-- UsageSnippet language="python" operationID="getRoutesByPack" method="get" path="/p/{pack}/routes" example="RoutesResponseExamplesMultiRouteTable2" -->
+```python
+from cribl_control_plane import CriblControlPlane, models
+import os
+
+
+with CriblControlPlane(
+    "https://api.example.com",
+    security=models.Security(
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
+    ),
+) as ccp_client:
+
+    res = ccp_client.packs.routes.list(pack="<value>")
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 
@@ -61,11 +111,13 @@ with CriblControlPlane(
 | Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | `pack`                                                              | *str*                                                               | :heavy_check_mark:                                                  | The <code>id</code> of the Pack.                                    |
+| `offset`                                                            | *Optional[int]*                                                     | :heavy_minus_sign:                                                  | Pagination offset                                                   |
+| `limit`                                                             | *Optional[int]*                                                     | :heavy_minus_sign:                                                  | Maximum number of items to return                                   |
 | `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
 
 ### Response
 
-**[models.CountedRoutes](../../models/countedroutes.md)**
+**[models.GetRoutesByPackResponse](../../models/getroutesbypackresponse.md)**
 
 ### Errors
 
@@ -90,11 +142,11 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.get(id="<id>", pack="<value>")
+    res = ccp_client.packs.routes.get(pack="<value>")
 
     # Handle response
     print(res)
@@ -111,11 +163,11 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.get(id="<id>", pack="<value>")
+    res = ccp_client.packs.routes.get(pack="<value>")
 
     # Handle response
     print(res)
@@ -124,11 +176,10 @@ with CriblControlPlane(
 
 ### Parameters
 
-| Parameter                                                                                     | Type                                                                                          | Required                                                                                      | Description                                                                                   |
-| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `id`                                                                                          | *str*                                                                                         | :heavy_check_mark:                                                                            | The <code>id</code> of the Routing table to get. The supported value is <code>default</code>. |
-| `pack`                                                                                        | *str*                                                                                         | :heavy_check_mark:                                                                            | The <code>id</code> of the Pack.                                                              |
-| `retries`                                                                                     | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                              | :heavy_minus_sign:                                                                            | Configuration to override the default retry behavior of the client.                           |
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `pack`                                                              | *str*                                                               | :heavy_check_mark:                                                  | The <code>id</code> of the Pack.                                    |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
 
 ### Response
 
@@ -157,11 +208,11 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.update(id_param="<value>", pack="<value>", id="<id>", routes=[])
+    res = ccp_client.packs.routes.update(pack="<value>", id="<id>", routes=[])
 
     # Handle response
     print(res)
@@ -178,11 +229,11 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.update(id_param="<value>", pack="<value>", id="<id>", routes=[])
+    res = ccp_client.packs.routes.update(pack="<value>", id="<id>", routes=[])
 
     # Handle response
     print(res)
@@ -199,18 +250,18 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.update(id_param="<value>", pack="<value>", id="default", routes=[
+    res = ccp_client.packs.routes.update(pack="<value>", id="default", routes=[
         {
             "description": "Route access logs to main Pipeline",
             "filter_": "source == \"access.log\"",
             "name": "my-route",
             "pipeline": "main",
-            "final": True,
             "id": "default",
+            "final": True,
         },
     ])
 
@@ -229,19 +280,19 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.update(id_param="<value>", pack="<value>", id="default", routes=[
+    res = ccp_client.packs.routes.update(pack="<value>", id="default", routes=[
         {
             "description": "Route speedtest logs",
             "filter_": "source == \"speedtest.log\"",
             "name": "speedtest",
             "output": "default",
             "pipeline": "main",
-            "final": False,
             "id": "route-speedtest",
+            "final": False,
         },
         {
             "description": "Route mtr logs",
@@ -249,8 +300,8 @@ with CriblControlPlane(
             "name": "mtr",
             "output": "default",
             "pipeline": "passthru",
-            "final": False,
             "id": "route-mtr",
+            "final": False,
         },
         {
             "description": "Route statsd metrics",
@@ -258,8 +309,8 @@ with CriblControlPlane(
             "name": "statsd",
             "output": "devnull",
             "pipeline": "prometheus_metrics",
-            "final": False,
             "id": "route-statsd",
+            "final": False,
         },
         {
             "description": "Catch-all Route for all other events",
@@ -267,8 +318,8 @@ with CriblControlPlane(
             "name": "default",
             "output": "default",
             "pipeline": "main",
-            "final": True,
             "id": "route-default",
+            "final": True,
         },
     ])
 
@@ -287,11 +338,11 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.update(id_param="<value>", pack="<value>", id="default", routes=[
+    res = ccp_client.packs.routes.update(pack="<value>", id="default", routes=[
         {
             "description": "Route access logs to main Pipeline",
             "filter_": "source == \"access.log\"",
@@ -315,11 +366,11 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.update(id_param="<value>", pack="<value>", id="default", routes=[
+    res = ccp_client.packs.routes.update(pack="<value>", id="default", routes=[
         {
             "description": "Route with dynamic Destination based on environment",
             "enable_output_expression": True,
@@ -327,8 +378,8 @@ with CriblControlPlane(
             "name": "dynamic-output",
             "output_expression": "`myDest_${C.logStreamEnv}`",
             "pipeline": "main",
-            "final": True,
             "id": "route-dynamic",
+            "final": True,
         },
     ])
 
@@ -347,11 +398,11 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.update(id_param="<value>", pack="<value>", id="<id>", routes=[])
+    res = ccp_client.packs.routes.update(pack="<value>", id="<id>", routes=[])
 
     # Handle response
     print(res)
@@ -362,7 +413,6 @@ with CriblControlPlane(
 
 | Parameter                                                                                                      | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    |
 | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `id_param`                                                                                                     | *str*                                                                                                          | :heavy_check_mark:                                                                                             | The <code>id</code> of the Routing table to update. The supported value is <code>default</code>.               |
 | `pack`                                                                                                         | *str*                                                                                                          | :heavy_check_mark:                                                                                             | The <code>id</code> of the Pack.                                                                               |
 | `id`                                                                                                           | *str*                                                                                                          | :heavy_check_mark:                                                                                             | Unique identifier for the Routing table. The supported value is <code>default</code>.                          |
 | `routes`                                                                                                       | List[[models.RouteConfInput](../../models/routeconfinput.md)]                                                  | :heavy_check_mark:                                                                                             | Array of Route configurations that define how events are processed and routed.                                 |
@@ -397,19 +447,19 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.append(id="<id>", pack="<value>", request_body=[
+    res = ccp_client.packs.routes.append(pack="<value>", request_body=[
         {
             "description": "Route audit logs",
             "filter_": "source == \"audit.log\"",
             "name": "audit",
             "output": "default",
             "pipeline": "main",
-            "final": False,
             "id": "route-audit",
+            "final": False,
         },
         {
             "description": "Route security logs",
@@ -417,8 +467,8 @@ with CriblControlPlane(
             "name": "security",
             "output": "devnull",
             "pipeline": "passthru",
-            "final": False,
             "id": "route-security",
+            "final": False,
         },
     ])
 
@@ -437,11 +487,11 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.append(id="<id>", pack="<value>", request_body=[
+    res = ccp_client.packs.routes.append(pack="<value>", request_body=[
         {
             "description": "Route with server-generated id and default final value",
             "filter_": "source == \"new.log\"",
@@ -465,11 +515,11 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.append(id="<id>", pack="<value>", request_body=[
+    res = ccp_client.packs.routes.append(pack="<value>", request_body=[
         {
             "description": "Route with dynamic Destination based on environment",
             "enable_output_expression": True,
@@ -477,8 +527,8 @@ with CriblControlPlane(
             "name": "dynamic-append",
             "output_expression": "`myDest_${C.logStreamEnv}`",
             "pipeline": "main",
-            "final": True,
             "id": "route-dynamic-append",
+            "final": True,
         },
     ])
 
@@ -497,18 +547,18 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.append(id="<id>", pack="<value>", request_body=[
+    res = ccp_client.packs.routes.append(pack="<value>", request_body=[
         {
             "description": "Route new logs to main pipeline",
             "filter_": "source == \"new.log\"",
             "name": "new-route",
             "pipeline": "main",
-            "final": True,
             "id": "route-new",
+            "final": True,
         },
     ])
 
@@ -527,11 +577,11 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.append(id="<id>", pack="<value>", request_body=[
+    res = ccp_client.packs.routes.append(pack="<value>", request_body=[
         {
             "name": "<value>",
             "pipeline": "<value>",
@@ -553,11 +603,11 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.append(id="<id>", pack="<value>", request_body=[])
+    res = ccp_client.packs.routes.append(pack="<value>", request_body=[])
 
     # Handle response
     print(res)
@@ -574,11 +624,11 @@ import os
 with CriblControlPlane(
     "https://api.example.com",
     security=models.Security(
-        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH", ""),
+        bearer_auth=os.getenv("CRIBLCONTROLPLANE_BEARER_AUTH"),
     ),
 ) as ccp_client:
 
-    res = ccp_client.packs.routes.append(id="<id>", pack="<value>", request_body=[
+    res = ccp_client.packs.routes.append(pack="<value>", request_body=[
         {
             "name": "<value>",
             "pipeline": "<value>",
@@ -592,12 +642,11 @@ with CriblControlPlane(
 
 ### Parameters
 
-| Parameter                                                                                                  | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
-| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `id`                                                                                                       | *str*                                                                                                      | :heavy_check_mark:                                                                                         | The <code>id</code> of the Routing table to add the Route to. The supported value is <code>default</code>. |
-| `pack`                                                                                                     | *str*                                                                                                      | :heavy_check_mark:                                                                                         | The <code>id</code> of the Pack.                                                                           |
-| `request_body`                                                                                             | List[[models.RouteConfInput](../../models/routeconfinput.md)]                                              | :heavy_check_mark:                                                                                         | RouteDefinitions object.                                                                                   |
-| `retries`                                                                                                  | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                           | :heavy_minus_sign:                                                                                         | Configuration to override the default retry behavior of the client.                                        |
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `pack`                                                              | *str*                                                               | :heavy_check_mark:                                                  | The <code>id</code> of the Pack.                                    |
+| `request_body`                                                      | List[[models.RouteConfInput](../../models/routeconfinput.md)]       | :heavy_check_mark:                                                  | RouteDefinitions object.                                            |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
 
 ### Response
 

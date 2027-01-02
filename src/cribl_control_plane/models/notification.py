@@ -11,27 +11,19 @@ from .notificationtargetdetails import (
     NotificationTargetDetails,
     NotificationTargetDetailsTypedDict,
 )
+from .templatetargetpair import TemplateTargetPair, TemplateTargetPairTypedDict
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import field_serializer, model_serializer
 from typing import Any, Dict, List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
-
-
-class NotificationTemplateTargetPairTypedDict(TypedDict):
-    target_id: str
-    r"""The <code>id</code> of the Notification target to send the Notification to."""
-    template_id: str
-    r"""The <code>id</code> of the Notification template to use."""
-
-
-class NotificationTemplateTargetPair(BaseModel):
-    target_id: Annotated[str, pydantic.Field(alias="targetId")]
-    r"""The <code>id</code> of the Notification target to send the Notification to."""
-
-    template_id: Annotated[str, pydantic.Field(alias="templateId")]
-    r"""The <code>id</code> of the Notification template to use."""
 
 
 class NotificationTypedDict(TypedDict):
@@ -43,6 +35,10 @@ class NotificationTypedDict(TypedDict):
     r"""Unique identifier."""
     targets: List[str]
     r"""List of the <code>id</code> values for the Notification targets to send the Notification to."""
+    src_group: NotRequired[str]
+    r"""Fleet or group id this entity was inherited from when served by a Config Helper for a child fleet. Present when inherited from parent, including when the child has a local overlay. Omitted when the entity is local and not inherited. Display-only; never persisted."""
+    src_overridden: NotRequired[bool]
+    r"""If true, the child fleet has a local overlay on an inherited entity. Omitted when inherited and unmodified, or when local and not inherited. Display-only; never persisted."""
     disabled: NotRequired[bool]
     r"""If <code>true</code>, the Notification is disabled and the specified condition will not trigger it."""
     group: NotRequired[str]
@@ -56,7 +52,7 @@ class NotificationTypedDict(TypedDict):
     r"""Override settings to apply for each referenced Notification target."""
     target_details: NotRequired[List[NotificationTargetDetailsTypedDict]]
     r"""Additional details about referenced Notification targets. Optionally populated on request."""
-    template_target_pairs: NotRequired[List[NotificationTemplateTargetPairTypedDict]]
+    template_target_pairs: NotRequired[List[TemplateTargetPairTypedDict]]
     r"""If <code>mode</code> is <code>direct</code>, the key-value pairs that define the Notification templates and targets to use for sending Notifications."""
 
 
@@ -72,6 +68,14 @@ class Notification(BaseModel):
 
     targets: List[str]
     r"""List of the <code>id</code> values for the Notification targets to send the Notification to."""
+
+    src_group: Annotated[Optional[str], pydantic.Field(alias="__srcGroup")] = None
+    r"""Fleet or group id this entity was inherited from when served by a Config Helper for a child fleet. Present when inherited from parent, including when the child has a local overlay. Omitted when the entity is local and not inherited. Display-only; never persisted."""
+
+    src_overridden: Annotated[
+        Optional[bool], pydantic.Field(alias="__srcOverridden")
+    ] = None
+    r"""If true, the child fleet has a local overlay on an inherited entity. Omitted when inherited and unmodified, or when local and not inherited. Display-only; never persisted."""
 
     disabled: Optional[bool] = None
     r"""If <code>true</code>, the Notification is disabled and the specified condition will not trigger it."""
@@ -98,8 +102,7 @@ class Notification(BaseModel):
     r"""Additional details about referenced Notification targets. Optionally populated on request."""
 
     template_target_pairs: Annotated[
-        Optional[List[NotificationTemplateTargetPair]],
-        pydantic.Field(alias="templateTargetPairs"),
+        Optional[List[TemplateTargetPair]], pydantic.Field(alias="templateTargetPairs")
     ] = None
     r"""If <code>mode</code> is <code>direct</code>, the key-value pairs that define the Notification templates and targets to use for sending Notifications."""
 
@@ -113,9 +116,14 @@ class Notification(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "__srcGroup",
+                "__srcOverridden",
                 "disabled",
                 "group",
                 "metadata",
@@ -126,11 +134,15 @@ class Notification(BaseModel):
                 "templateTargetPairs",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -140,10 +152,6 @@ class Notification(BaseModel):
         return m
 
 
-try:
-    NotificationTemplateTargetPair.model_rebuild()
-except NameError:
-    pass
 try:
     Notification.model_rebuild()
 except NameError:

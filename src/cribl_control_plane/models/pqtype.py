@@ -5,7 +5,13 @@ from .compressionoptionspq import CompressionOptionsPq
 from .modeoptionspq import ModeOptionsPq
 from .queuefullbehavioroptionspq import QueueFullBehaviorOptionsPq
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import field_serializer, model_serializer
 from typing import Optional
@@ -21,6 +27,8 @@ class PqTypePqControls(BaseModel):
 
 
 class PqTypeTypedDict(TypedDict):
+    r"""Persistent queue settings for this Source."""
+
     mode: NotRequired[ModeOptionsPq]
     r"""With Smart mode (deprecated), PQ will write events to the filesystem only when it detects backpressure from the processing engine. Smart mode will have no new development starting July 2026, followed by End of Support and feature removal (auto-migrating to Always On) in January 2027. We recommend using Always On mode instead. With Always On mode, PQ will always write events directly to the queue before forwarding them to the processing engine."""
     max_buffer_size_bytes: NotRequired[str]
@@ -44,6 +52,8 @@ class PqTypeTypedDict(TypedDict):
 
 
 class PqType(BaseModel):
+    r"""Persistent queue settings for this Source."""
+
     mode: Optional[ModeOptionsPq] = None
     r"""With Smart mode (deprecated), PQ will write events to the filesystem only when it detects backpressure from the processing engine. Smart mode will have no new development starting July 2026, followed by End of Support and feature removal (auto-migrating to Always On) in January 2027. We recommend using Always On mode instead. With Always On mode, PQ will always write events directly to the queue before forwarding them to the processing engine."""
 
@@ -53,7 +63,11 @@ class PqType(BaseModel):
     r"""The maximum size to hold in memory before writing events to disk. Enter a numeral with units of KB, MB, etc. The minimum value is 64KB and the maximum value is 10MB."""
 
     max_buffer_size: Annotated[
-        Optional[float], pydantic.Field(alias="maxBufferSize")
+        Optional[float],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible.",
+            alias="maxBufferSize",
+        ),
     ] = None
     r"""Maximum number of events to hold in memory before writing the events to disk. Deprecated and only supported in workers < v4.17.0. Use maxBufferSizeBytes instead."""
 
@@ -112,6 +126,9 @@ class PqType(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -127,11 +144,15 @@ class PqType(BaseModel):
                 "pqControls",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

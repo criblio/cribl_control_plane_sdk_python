@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import field_serializer, model_serializer
@@ -17,33 +23,33 @@ class DeployMode(str, Enum, metaclass=utils.OpenEnumMeta):
     MANUAL = "manual"
 
 
-class ConfigGroupLookupsLookupTypedDict(TypedDict):
+class LookupTypedDict(TypedDict):
     file: str
     r"""File name of the deployed lookup."""
-    deploy_mode: NotRequired[DeployMode]
-    r"""Deploy mode configured on the lookup file."""
-    deployed_version: NotRequired[str]
-    r"""Version of the lookup file currently deployed on the Worker or Node."""
     version: NotRequired[str]
     r"""Version of the lookup file currently staged for deployment."""
+    deployed_version: NotRequired[str]
+    r"""Version of the lookup file currently deployed on the Worker or Node."""
+    deploy_mode: NotRequired[DeployMode]
+    r"""Deploy mode configured on the lookup file."""
 
 
-class ConfigGroupLookupsLookup(BaseModel):
+class Lookup(BaseModel):
     file: str
     r"""File name of the deployed lookup."""
 
-    deploy_mode: Annotated[Optional[DeployMode], pydantic.Field(alias="deployMode")] = (
-        None
-    )
-    r"""Deploy mode configured on the lookup file."""
+    version: Optional[str] = None
+    r"""Version of the lookup file currently staged for deployment."""
 
     deployed_version: Annotated[
         Optional[str], pydantic.Field(alias="deployedVersion")
     ] = None
     r"""Version of the lookup file currently deployed on the Worker or Node."""
 
-    version: Optional[str] = None
-    r"""Version of the lookup file currently staged for deployment."""
+    deploy_mode: Annotated[Optional[DeployMode], pydantic.Field(alias="deployMode")] = (
+        None
+    )
+    r"""Deploy mode configured on the lookup file."""
 
     @field_serializer("deploy_mode")
     def serialize_deploy_mode(self, value):
@@ -55,13 +61,20 @@ class ConfigGroupLookupsLookup(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
-        optional_fields = set(["deployMode", "deployedVersion", "version"])
+        optional_fields = set(["version", "deployedVersion", "deployMode"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -74,7 +87,7 @@ class ConfigGroupLookupsLookup(BaseModel):
 class ConfigGroupLookupsTypedDict(TypedDict):
     context: str
     r"""The Worker or Node context for the lookup deployment."""
-    lookups: List[ConfigGroupLookupsLookupTypedDict]
+    lookups: List[LookupTypedDict]
     r"""List of lookup files deployed to this context."""
 
 
@@ -82,11 +95,11 @@ class ConfigGroupLookups(BaseModel):
     context: str
     r"""The Worker or Node context for the lookup deployment."""
 
-    lookups: List[ConfigGroupLookupsLookup]
+    lookups: List[Lookup]
     r"""List of lookup files deployed to this context."""
 
 
 try:
-    ConfigGroupLookupsLookup.model_rebuild()
+    Lookup.model_rebuild()
 except NameError:
     pass

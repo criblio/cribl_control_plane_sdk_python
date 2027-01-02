@@ -17,7 +17,13 @@ from .modeoptionshost import ModeOptionsHost
 from .pqtype import PqType, PqTypeTypedDict
 from .processtype import ProcessType, ProcessTypeTypedDict
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import field_serializer, model_serializer
@@ -45,6 +51,8 @@ class InputWindowsMetricsSystemMode(str, Enum, metaclass=utils.OpenEnumMeta):
 
 
 class InputWindowsMetricsSystemTypedDict(TypedDict):
+    r"""Select the level of details for system metrics"""
+
     mode: NotRequired[InputWindowsMetricsSystemMode]
     r"""Select the level of details for system metrics"""
     detail: NotRequired[bool]
@@ -52,6 +60,8 @@ class InputWindowsMetricsSystemTypedDict(TypedDict):
 
 
 class InputWindowsMetricsSystem(BaseModel):
+    r"""Select the level of details for system metrics"""
+
     mode: Optional[InputWindowsMetricsSystemMode] = None
     r"""Select the level of details for system metrics"""
 
@@ -68,13 +78,20 @@ class InputWindowsMetricsSystem(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["mode", "detail"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -98,6 +115,8 @@ class InputWindowsMetricsCPUMode(str, Enum, metaclass=utils.OpenEnumMeta):
 
 
 class InputWindowsMetricsCPUTypedDict(TypedDict):
+    r"""Select the level of details for CPU metrics"""
+
     mode: NotRequired[InputWindowsMetricsCPUMode]
     r"""Select the level of details for CPU metrics"""
     per_cpu: NotRequired[bool]
@@ -109,6 +128,8 @@ class InputWindowsMetricsCPUTypedDict(TypedDict):
 
 
 class InputWindowsMetricsCPU(BaseModel):
+    r"""Select the level of details for CPU metrics"""
+
     mode: Optional[InputWindowsMetricsCPUMode] = None
     r"""Select the level of details for CPU metrics"""
 
@@ -131,13 +152,20 @@ class InputWindowsMetricsCPU(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["mode", "perCpu", "detail", "time"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -161,6 +189,8 @@ class InputWindowsMetricsMemoryMode(str, Enum, metaclass=utils.OpenEnumMeta):
 
 
 class InputWindowsMetricsMemoryTypedDict(TypedDict):
+    r"""Select the level of details for memory metrics"""
+
     mode: NotRequired[InputWindowsMetricsMemoryMode]
     r"""Select the level of details for memory metrics"""
     detail: NotRequired[bool]
@@ -168,6 +198,8 @@ class InputWindowsMetricsMemoryTypedDict(TypedDict):
 
 
 class InputWindowsMetricsMemory(BaseModel):
+    r"""Select the level of details for memory metrics"""
+
     mode: Optional[InputWindowsMetricsMemoryMode] = None
     r"""Select the level of details for memory metrics"""
 
@@ -184,13 +216,20 @@ class InputWindowsMetricsMemory(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["mode", "detail"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -214,6 +253,8 @@ class InputWindowsMetricsNetworkMode(str, Enum, metaclass=utils.OpenEnumMeta):
 
 
 class InputWindowsMetricsNetworkTypedDict(TypedDict):
+    r"""Select the level of details for network metrics"""
+
     mode: NotRequired[InputWindowsMetricsNetworkMode]
     r"""Select the level of details for network metrics"""
     detail: NotRequired[bool]
@@ -227,6 +268,8 @@ class InputWindowsMetricsNetworkTypedDict(TypedDict):
 
 
 class InputWindowsMetricsNetwork(BaseModel):
+    r"""Select the level of details for network metrics"""
+
     mode: Optional[InputWindowsMetricsNetworkMode] = None
     r"""Select the level of details for network metrics"""
 
@@ -254,15 +297,22 @@ class InputWindowsMetricsNetwork(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             ["mode", "detail", "protocols", "devices", "perInterface"]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -286,6 +336,8 @@ class InputWindowsMetricsDiskMode(str, Enum, metaclass=utils.OpenEnumMeta):
 
 
 class InputWindowsMetricsDiskTypedDict(TypedDict):
+    r"""Select the level of details for disk metrics"""
+
     mode: NotRequired[InputWindowsMetricsDiskMode]
     r"""Select the level of details for disk metrics"""
     per_volume: NotRequired[bool]
@@ -297,6 +349,8 @@ class InputWindowsMetricsDiskTypedDict(TypedDict):
 
 
 class InputWindowsMetricsDisk(BaseModel):
+    r"""Select the level of details for disk metrics"""
+
     mode: Optional[InputWindowsMetricsDiskMode] = None
     r"""Select the level of details for disk metrics"""
 
@@ -319,13 +373,20 @@ class InputWindowsMetricsDisk(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["mode", "perVolume", "detail", "volumes"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -336,32 +397,53 @@ class InputWindowsMetricsDisk(BaseModel):
 
 
 class InputWindowsMetricsCustomTypedDict(TypedDict):
+    r"""Custom host metric collection settings."""
+
     system: NotRequired[InputWindowsMetricsSystemTypedDict]
+    r"""Select the level of details for system metrics"""
     cpu: NotRequired[InputWindowsMetricsCPUTypedDict]
+    r"""Select the level of details for CPU metrics"""
     memory: NotRequired[InputWindowsMetricsMemoryTypedDict]
+    r"""Select the level of details for memory metrics"""
     network: NotRequired[InputWindowsMetricsNetworkTypedDict]
+    r"""Select the level of details for network metrics"""
     disk: NotRequired[InputWindowsMetricsDiskTypedDict]
+    r"""Select the level of details for disk metrics"""
 
 
 class InputWindowsMetricsCustom(BaseModel):
+    r"""Custom host metric collection settings."""
+
     system: Optional[InputWindowsMetricsSystem] = None
+    r"""Select the level of details for system metrics"""
 
     cpu: Optional[InputWindowsMetricsCPU] = None
+    r"""Select the level of details for CPU metrics"""
 
     memory: Optional[InputWindowsMetricsMemory] = None
+    r"""Select the level of details for memory metrics"""
 
     network: Optional[InputWindowsMetricsNetwork] = None
+    r"""Select the level of details for network metrics"""
 
     disk: Optional[InputWindowsMetricsDisk] = None
+    r"""Select the level of details for disk metrics"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["system", "cpu", "memory", "network", "disk"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -372,16 +454,22 @@ class InputWindowsMetricsCustom(BaseModel):
 
 
 class InputWindowsMetricsHostTypedDict(TypedDict):
+    r"""Select level of detail for host metrics"""
+
     mode: NotRequired[ModeOptionsHost]
     r"""Select level of detail for host metrics"""
     custom: NotRequired[InputWindowsMetricsCustomTypedDict]
+    r"""Custom host metric collection settings."""
 
 
 class InputWindowsMetricsHost(BaseModel):
+    r"""Select level of detail for host metrics"""
+
     mode: Optional[ModeOptionsHost] = None
     r"""Select level of detail for host metrics"""
 
     custom: Optional[InputWindowsMetricsCustom] = None
+    r"""Custom host metric collection settings."""
 
     @field_serializer("mode")
     def serialize_mode(self, value):
@@ -393,13 +481,20 @@ class InputWindowsMetricsHost(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["mode", "custom"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -457,6 +552,9 @@ class InputWindowsMetricsPersistence(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -468,11 +566,15 @@ class InputWindowsMetricsPersistence(BaseModel):
                 "destPath",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -486,7 +588,7 @@ class InputWindowsMetricsInputTypedDict(TypedDict):
     type: InputWindowsMetricsType
     r"""Connector type identifier."""
     id: NotRequired[str]
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -502,11 +604,15 @@ class InputWindowsMetricsInputTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     interval: NotRequired[float]
     r"""Time, in seconds, between consecutive metric collections. Default is 10 seconds."""
     host: NotRequired[InputWindowsMetricsHostTypedDict]
+    r"""Select level of detail for host metrics"""
     process: NotRequired[ProcessTypeTypedDict]
+    r"""Process metric collection settings."""
     gpu: NotRequired[GpuTypeTypedDict]
+    r"""Select the level of detail for GPU metrics"""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     persistence: NotRequired[InputWindowsMetricsPersistenceTypedDict]
@@ -526,7 +632,7 @@ class InputWindowsMetricsInput(BaseModel):
     r"""Connector type identifier."""
 
     id: Optional[str] = None
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -552,15 +658,19 @@ class InputWindowsMetricsInput(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     interval: Optional[float] = None
     r"""Time, in seconds, between consecutive metric collections. Default is 10 seconds."""
 
     host: Optional[InputWindowsMetricsHost] = None
+    r"""Select level of detail for host metrics"""
 
     process: Optional[ProcessType] = None
+    r"""Process metric collection settings."""
 
     gpu: Optional[GpuType] = None
+    r"""Select the level of detail for GPU metrics"""
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
@@ -587,6 +697,9 @@ class InputWindowsMetricsInput(BaseModel):
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -611,11 +724,15 @@ class InputWindowsMetricsInput(BaseModel):
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

@@ -7,7 +7,13 @@ from .paginatedmasterworkerentry import (
 )
 from .productscore import ProductsCore
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from cribl_control_plane.utils import (
     FieldMetadata,
     PathParamMetadata,
@@ -31,9 +37,9 @@ class GetProductsWorkersByProductRequestTypedDict(TypedDict):
     sort: NotRequired[str]
     r"""JSON-stringified sorting object to evaluate against Nodes to specify the sort order for the response."""
     limit: NotRequired[int]
-    r"""Maximum number of Nodes to return in the response for this request. Use with <code>offset</code> to paginate the response into manageable batches."""
+    r"""Maximum number of Nodes to return in the response for this request. Use with <code>offset</code> to paginate the response into manageable batches. In API v2, if omitted, defaults to <code>100</code>. Values greater than <code>1000</code> are clamped to <code>1000</code>. A negative value such as <code>-1</code> returns a 400 error."""
     offset: NotRequired[int]
-    r"""Starting point from which to retrieve results for this request. Use with <code>limit</code> to paginate the response into manageable batches."""
+    r"""Starting point from which to retrieve results for this request. Use with <code>limit</code> to paginate the response into manageable batches. In API v2, a negative value returns a 400 error."""
 
 
 class GetProductsWorkersByProductRequest(BaseModel):
@@ -74,13 +80,13 @@ class GetProductsWorkersByProductRequest(BaseModel):
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Maximum number of Nodes to return in the response for this request. Use with <code>offset</code> to paginate the response into manageable batches."""
+    r"""Maximum number of Nodes to return in the response for this request. Use with <code>offset</code> to paginate the response into manageable batches. In API v2, if omitted, defaults to <code>100</code>. Values greater than <code>1000</code> are clamped to <code>1000</code>. A negative value such as <code>-1</code> returns a 400 error."""
 
     offset: Annotated[
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Starting point from which to retrieve results for this request. Use with <code>limit</code> to paginate the response into manageable batches."""
+    r"""Starting point from which to retrieve results for this request. Use with <code>limit</code> to paginate the response into manageable batches. In API v2, a negative value returns a 400 error."""
 
     @field_serializer("product")
     def serialize_product(self, value):
@@ -92,15 +98,22 @@ class GetProductsWorkersByProductRequest(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             ["filterExp", "sortExp", "filter", "sort", "limit", "offset"]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

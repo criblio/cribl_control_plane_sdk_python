@@ -10,7 +10,13 @@ from .regexlistconfserdetyperegex import (
     RegexListConfSerdeTypeRegexTypedDict,
 )
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from cribl_control_plane.utils.unions import parse_open_union
 from enum import Enum
 from functools import partial
@@ -72,8 +78,6 @@ class SerdeTypeGrokTypedDict(TypedDict):
     r"""Name of the field to add fields to. Extract mode only."""
     pattern_list: NotRequired[List[PatternListConfSerdeTypeGrokTypedDict]]
     r"""Additional Grok patterns to apply to the source field."""
-    tag_datatype: NotRequired[bool]
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
     keep: NotRequired[List[str]]
     r"""List of fields to keep. Supports wildcards (*). Takes precedence over 'Fields to remove'."""
     remove: NotRequired[List[str]]
@@ -119,9 +123,6 @@ class SerdeTypeGrok(BaseModel):
         pydantic.Field(alias="patternList"),
     ] = None
     r"""Additional Grok patterns to apply to the source field."""
-
-    tag_datatype: Annotated[Optional[bool], pydantic.Field(alias="tagDatatype")] = None
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
 
     keep: Optional[List[str]] = None
     r"""List of fields to keep. Supports wildcards (*). Takes precedence over 'Fields to remove'."""
@@ -185,13 +186,15 @@ class SerdeTypeGrok(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
                 "srcField",
                 "dstField",
                 "patternList",
-                "tagDatatype",
                 "keep",
                 "remove",
                 "fieldFilterExpr",
@@ -205,11 +208,15 @@ class SerdeTypeGrok(BaseModel):
                 "overwrite",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -270,8 +277,6 @@ class SerdeTypeRegexTypedDict(TypedDict):
     r"""JavaScript expression to format field names when _NAME_n and _VALUE_n capturing groups are used. Original field name is in global variable 'name'. Example: To append XX to all field names, use `${name}_XX` (backticks are literal). If empty, names will be sanitized using this regex: /^[_0-9]+|[^a-zA-Z0-9_]+/g. You can access other fields values via __e.<fieldName>."""
     overwrite: NotRequired[bool]
     r"""Overwrite existing event fields with extracted values. If disabled, existing fields will be converted to an array."""
-    tag_datatype: NotRequired[bool]
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
     keep: NotRequired[List[str]]
     r"""List of fields to keep. Supports wildcards (*). Takes precedence over 'Fields to remove'."""
     remove: NotRequired[List[str]]
@@ -321,9 +326,6 @@ class SerdeTypeRegex(BaseModel):
 
     overwrite: Optional[bool] = None
     r"""Overwrite existing event fields with extracted values. If disabled, existing fields will be converted to an array."""
-
-    tag_datatype: Annotated[Optional[bool], pydantic.Field(alias="tagDatatype")] = None
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
 
     keep: Optional[List[str]] = None
     r"""List of fields to keep. Supports wildcards (*). Takes precedence over 'Fields to remove'."""
@@ -377,6 +379,9 @@ class SerdeTypeRegex(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -386,7 +391,6 @@ class SerdeTypeRegex(BaseModel):
                 "iterations",
                 "fieldNameExpression",
                 "overwrite",
-                "tagDatatype",
                 "keep",
                 "remove",
                 "fieldFilterExpr",
@@ -397,11 +401,15 @@ class SerdeTypeRegex(BaseModel):
                 "patternList",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -458,8 +466,6 @@ class SerdeTypeJSONTypedDict(TypedDict):
     r"""List of fields to remove. Supports wildcards (*). Cannot remove fields that match 'Fields to keep'."""
     field_filter_expr: NotRequired[str]
     r"""Expression evaluated against {index, name, value} context. Return truthy to keep a field, or falsy to remove it."""
-    tag_datatype: NotRequired[bool]
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
     allowed_key_chars: NotRequired[List[str]]
     r"""A list of characters that may be present in a key name, even though they are normally separator or control characters"""
     allowed_value_chars: NotRequired[List[str]]
@@ -505,9 +511,6 @@ class SerdeTypeJSON(BaseModel):
         Optional[str], pydantic.Field(alias="fieldFilterExpr")
     ] = None
     r"""Expression evaluated against {index, name, value} context. Return truthy to keep a field, or falsy to remove it."""
-
-    tag_datatype: Annotated[Optional[bool], pydantic.Field(alias="tagDatatype")] = None
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
 
     allowed_key_chars: Annotated[
         Optional[List[str]], pydantic.Field(alias="allowedKeyChars")
@@ -569,6 +572,9 @@ class SerdeTypeJSON(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -577,7 +583,6 @@ class SerdeTypeJSON(BaseModel):
                 "keep",
                 "remove",
                 "fieldFilterExpr",
-                "tagDatatype",
                 "allowedKeyChars",
                 "allowedValueChars",
                 "fields",
@@ -590,11 +595,15 @@ class SerdeTypeJSON(BaseModel):
                 "patternList",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -653,8 +662,6 @@ class SerdeTypeCsvTypedDict(TypedDict):
     r"""List of fields to remove. Supports wildcards (*). Cannot remove fields that match 'Fields to keep'."""
     field_filter_expr: NotRequired[str]
     r"""Expression evaluated against {index, name, value} context. Return truthy to keep a field, or falsy to remove it."""
-    tag_datatype: NotRequired[bool]
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
     allowed_key_chars: NotRequired[List[str]]
     r"""A list of characters that may be present in a key name, even though they are normally separator or control characters"""
     allowed_value_chars: NotRequired[List[str]]
@@ -701,9 +708,6 @@ class SerdeTypeCsv(BaseModel):
         Optional[str], pydantic.Field(alias="fieldFilterExpr")
     ] = None
     r"""Expression evaluated against {index, name, value} context. Return truthy to keep a field, or falsy to remove it."""
-
-    tag_datatype: Annotated[Optional[bool], pydantic.Field(alias="tagDatatype")] = None
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
 
     allowed_key_chars: Annotated[
         Optional[List[str]], pydantic.Field(alias="allowedKeyChars")
@@ -762,6 +766,9 @@ class SerdeTypeCsv(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -771,7 +778,6 @@ class SerdeTypeCsv(BaseModel):
                 "keep",
                 "remove",
                 "fieldFilterExpr",
-                "tagDatatype",
                 "allowedKeyChars",
                 "allowedValueChars",
                 "regex",
@@ -783,11 +789,15 @@ class SerdeTypeCsv(BaseModel):
                 "patternList",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -854,8 +864,6 @@ class SerdeTypeDelimTypedDict(TypedDict):
     r"""Escape character used to escape delimiter or quote character"""
     null_value: NotRequired[str]
     r"""Field value representing the null value. Null fields will be omitted."""
-    tag_datatype: NotRequired[bool]
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
     allowed_key_chars: NotRequired[List[str]]
     r"""A list of characters that may be present in a key name, even though they are normally separator or control characters"""
     allowed_value_chars: NotRequired[List[str]]
@@ -915,9 +923,6 @@ class SerdeTypeDelim(BaseModel):
     null_value: Annotated[Optional[str], pydantic.Field(alias="nullValue")] = None
     r"""Field value representing the null value. Null fields will be omitted."""
 
-    tag_datatype: Annotated[Optional[bool], pydantic.Field(alias="tagDatatype")] = None
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
-
     allowed_key_chars: Annotated[
         Optional[List[str]], pydantic.Field(alias="allowedKeyChars")
     ] = None
@@ -975,6 +980,9 @@ class SerdeTypeDelim(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -988,7 +996,6 @@ class SerdeTypeDelim(BaseModel):
                 "quoteChar",
                 "escapeChar",
                 "nullValue",
-                "tagDatatype",
                 "allowedKeyChars",
                 "allowedValueChars",
                 "regex",
@@ -1000,11 +1007,15 @@ class SerdeTypeDelim(BaseModel):
                 "patternList",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1067,8 +1078,6 @@ class SerdeTypeKvpTypedDict(TypedDict):
     r"""A list of characters that may be present in a key name, even though they are normally separator or control characters"""
     allowed_value_chars: NotRequired[List[str]]
     r"""A list of characters that may be present in a value, even though they are normally separator or control characters"""
-    tag_datatype: NotRequired[bool]
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
     fields: NotRequired[List[str]]
     r"""The fields to be extracted, listed in order. Will auto-generate if empty."""
     regex: NotRequired[str]
@@ -1124,9 +1133,6 @@ class SerdeTypeKvp(BaseModel):
     ] = None
     r"""A list of characters that may be present in a value, even though they are normally separator or control characters"""
 
-    tag_datatype: Annotated[Optional[bool], pydantic.Field(alias="tagDatatype")] = None
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
-
     fields: Optional[List[str]] = None
     r"""The fields to be extracted, listed in order. Will auto-generate if empty."""
 
@@ -1177,6 +1183,9 @@ class SerdeTypeKvp(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -1188,7 +1197,6 @@ class SerdeTypeKvp(BaseModel):
                 "cleanFields",
                 "allowedKeyChars",
                 "allowedValueChars",
-                "tagDatatype",
                 "fields",
                 "regex",
                 "regexList",
@@ -1199,11 +1207,15 @@ class SerdeTypeKvp(BaseModel):
                 "patternList",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1250,8 +1262,6 @@ class SerdeTypeAutoTypedDict(TypedDict):
     r"""Parser or formatter type to use."""
     mode: SerdeTypeAutoOperationMode
     r"""Extract creates new fields. Reserialize extracts and filters fields, and then reserializes."""
-    tag_datatype: NotRequired[bool]
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
     keep: NotRequired[List[str]]
     r"""List of fields to keep. Supports wildcards (*). Takes precedence over 'Fields to remove'."""
     remove: NotRequired[List[str]]
@@ -1286,9 +1296,6 @@ class SerdeTypeAuto(BaseModel):
 
     mode: SerdeTypeAutoOperationMode
     r"""Extract creates new fields. Reserialize extracts and filters fields, and then reserializes."""
-
-    tag_datatype: Annotated[Optional[bool], pydantic.Field(alias="tagDatatype")] = None
-    r"""Keep the detected datatype field and set isParsed to true on each event. Enable this when events are bound for downstream Cribl Search processing."""
 
     keep: Optional[List[str]] = None
     r"""List of fields to keep. Supports wildcards (*). Takes precedence over 'Fields to remove'."""
@@ -1361,10 +1368,12 @@ class SerdeTypeAuto(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
-                "tagDatatype",
                 "keep",
                 "remove",
                 "fieldFilterExpr",
@@ -1380,11 +1389,15 @@ class SerdeTypeAuto(BaseModel):
                 "patternList",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1494,13 +1507,20 @@ class PipelineFunctionSerde(BaseModel):
     r"""Unique identifier of the group that contains the Pipeline Function."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["filter", "description", "disabled", "final", "groupId"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

@@ -3,7 +3,13 @@
 from __future__ import annotations
 from .modeoptionsgpu import ModeOptionsGpu
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import field_serializer, model_serializer
 from typing import Optional
@@ -11,6 +17,8 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class GpuTypeTypedDict(TypedDict):
+    r"""Select the level of detail for GPU metrics"""
+
     mode: NotRequired[ModeOptionsGpu]
     r"""Select the level of detail for GPU metrics"""
     per_gpu: NotRequired[bool]
@@ -20,6 +28,8 @@ class GpuTypeTypedDict(TypedDict):
 
 
 class GpuType(BaseModel):
+    r"""Select the level of detail for GPU metrics"""
+
     mode: Optional[ModeOptionsGpu] = None
     r"""Select the level of detail for GPU metrics"""
 
@@ -39,13 +49,20 @@ class GpuType(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["mode", "perGpu", "detail"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

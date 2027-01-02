@@ -3,8 +3,8 @@
 from __future__ import annotations
 from .authenticationmethodoptions import AuthenticationMethodOptions
 from .authenticationmethodoptionsauth import AuthenticationMethodOptionsAuth
-from .authenticationmethodoptionsauthtokensitems import (
-    AuthenticationMethodOptionsAuthTokensItems,
+from .authenticationmethodoptionsauthtokensextitems import (
+    AuthenticationMethodOptionsAuthTokensExtItems,
 )
 from .authenticationmethodoptionsclientassertionclientassertionrpc import (
     AuthenticationMethodOptionsClientAssertionClientAssertionrpc,
@@ -36,17 +36,13 @@ from .connectionconfinputcollection import (
     ConnectionConfInputCollection,
     ConnectionConfInputCollectionTypedDict,
 )
-from .createinputsystembypack_inputkubemetrics import (
-    CreateInputSystemByPackInputAnthropicCompliance,
-    CreateInputSystemByPackInputAnthropicComplianceTypedDict,
-    CreateInputSystemByPackInputAppleUnifiedLogs,
-    CreateInputSystemByPackInputAppleUnifiedLogsTypedDict,
-    CreateInputSystemByPackInputAppscope,
-    CreateInputSystemByPackInputAppscopeTypedDict,
-    CreateInputSystemByPackInputBedrockS3,
-    CreateInputSystemByPackInputBedrockS3TypedDict,
-    CreateInputSystemByPackInputCloudflareHec,
-    CreateInputSystemByPackInputCloudflareHecTypedDict,
+from .createinputsystembypack_inputsystemmetrics_network_mode import (
+    CreateInputSystemByPackInputCheckPointSaseSyslog,
+    CreateInputSystemByPackInputCheckPointSaseSyslogTypedDict,
+    CreateInputSystemByPackInputCiscoAsaSyslogUnion,
+    CreateInputSystemByPackInputCiscoAsaSyslogUnionTypedDict,
+    CreateInputSystemByPackInputCiscoMerakiSyslogUnion,
+    CreateInputSystemByPackInputCiscoMerakiSyslogUnionTypedDict,
     CreateInputSystemByPackInputCriblmetrics,
     CreateInputSystemByPackInputCriblmetricsTypedDict,
     CreateInputSystemByPackInputCrowdstrike,
@@ -57,10 +53,12 @@ from .createinputsystembypack_inputkubemetrics import (
     CreateInputSystemByPackInputDatagenTypedDict,
     CreateInputSystemByPackInputFile,
     CreateInputSystemByPackInputFileTypedDict,
+    CreateInputSystemByPackInputFortigateSyslogUnion,
+    CreateInputSystemByPackInputFortigateSyslogUnionTypedDict,
     CreateInputSystemByPackInputHTTPRaw,
     CreateInputSystemByPackInputHTTPRawTypedDict,
-    CreateInputSystemByPackInputJournalFiles,
-    CreateInputSystemByPackInputJournalFilesTypedDict,
+    CreateInputSystemByPackInputInfobloxSyslogUnion,
+    CreateInputSystemByPackInputInfobloxSyslogUnionTypedDict,
     CreateInputSystemByPackInputKinesis,
     CreateInputSystemByPackInputKinesisTypedDict,
     CreateInputSystemByPackInputKubeEvents,
@@ -73,48 +71,128 @@ from .createinputsystembypack_inputkubemetrics import (
     CreateInputSystemByPackInputMetricsTypedDict,
     CreateInputSystemByPackInputModelDrivenTelemetry,
     CreateInputSystemByPackInputModelDrivenTelemetryTypedDict,
-    CreateInputSystemByPackInputNetflow,
-    CreateInputSystemByPackInputNetflowTypedDict,
-    CreateInputSystemByPackInputOkta,
-    CreateInputSystemByPackInputOktaTypedDict,
+    CreateInputSystemByPackInputNetgatePfsenseSyslogUnion,
+    CreateInputSystemByPackInputNetgatePfsenseSyslogUnionTypedDict,
     CreateInputSystemByPackInputOpenTelemetry,
     CreateInputSystemByPackInputOpenTelemetryTypedDict,
+    CreateInputSystemByPackInputS3,
+    CreateInputSystemByPackInputS3TypedDict,
+    CreateInputSystemByPackInputSnmp,
+    CreateInputSystemByPackInputSnmpTypedDict,
+    CreateInputSystemByPackInputSonicwallSyslogUnion,
+    CreateInputSystemByPackInputSonicwallSyslogUnionTypedDict,
+    CreateInputSystemByPackInputSophosXgXgsFirewallSyslogUnion,
+    CreateInputSystemByPackInputSophosXgXgsFirewallSyslogUnionTypedDict,
+    CreateInputSystemByPackInputSqs,
+    CreateInputSystemByPackInputSqsTypedDict,
+    CreateInputSystemByPackInputSyslogUnion,
+    CreateInputSystemByPackInputSyslogUnionTypedDict,
+    CreateInputSystemByPackInputSystemMetricsCPU,
+    CreateInputSystemByPackInputSystemMetricsCPUTypedDict,
+    CreateInputSystemByPackInputSystemMetricsMemory,
+    CreateInputSystemByPackInputSystemMetricsMemoryTypedDict,
+    CreateInputSystemByPackInputSystemMetricsNetworkMode,
+    CreateInputSystemByPackInputSystemMetricsSystem,
+    CreateInputSystemByPackInputSystemMetricsSystemTypedDict,
+    CreateInputSystemByPackInputSystemMetricsType,
+    CreateInputSystemByPackInputSystemState,
+    CreateInputSystemByPackInputSystemStateTypedDict,
+    CreateInputSystemByPackInputTCP,
+    CreateInputSystemByPackInputTCPTypedDict,
+    CreateInputSystemByPackInputUbiquitiUnifiSyslogUnion,
+    CreateInputSystemByPackInputUbiquitiUnifiSyslogUnionTypedDict,
+    CreateInputSystemByPackInputVmwareEsxiVcenterSyslogUnion,
+    CreateInputSystemByPackInputVmwareEsxiVcenterSyslogUnionTypedDict,
+    CreateInputSystemByPackInputWatchguardFireboxSyslogUnion,
+    CreateInputSystemByPackInputWatchguardFireboxSyslogUnionTypedDict,
+    CreateInputSystemByPackInputWef,
+    CreateInputSystemByPackInputWefTypedDict,
+    CreateInputSystemByPackInputWindowsMetrics,
+    CreateInputSystemByPackInputWindowsMetricsTypedDict,
+)
+from .createinputsystembypack_query import (
+    CreateInputSystemByPackInputAkamaiHec,
+    CreateInputSystemByPackInputAkamaiHecTypedDict,
+    CreateInputSystemByPackInputAnthropicCompliance,
+    CreateInputSystemByPackInputAnthropicComplianceTypedDict,
+    CreateInputSystemByPackInputAnthropicEnterpriseAnalytics,
+    CreateInputSystemByPackInputAnthropicEnterpriseAnalyticsTypedDict,
+    CreateInputSystemByPackInputAppleUnifiedLogs,
+    CreateInputSystemByPackInputAppleUnifiedLogsTypedDict,
+    CreateInputSystemByPackInputAquaSecurityHec,
+    CreateInputSystemByPackInputAquaSecurityHecTypedDict,
+    CreateInputSystemByPackInputBedrockS3,
+    CreateInputSystemByPackInputBedrockS3TypedDict,
+    CreateInputSystemByPackInputBeyondtrustHec,
+    CreateInputSystemByPackInputBeyondtrustHecTypedDict,
+    CreateInputSystemByPackInputCiscoIosSyslogUnion,
+    CreateInputSystemByPackInputCiscoIosSyslogUnionTypedDict,
+    CreateInputSystemByPackInputCiscoSecureFirewallSyslogUnion,
+    CreateInputSystemByPackInputCiscoSecureFirewallSyslogUnionTypedDict,
+    CreateInputSystemByPackInputCloudflareHec,
+    CreateInputSystemByPackInputCloudflareHecTypedDict,
+    CreateInputSystemByPackInputExtrahopRevealx360,
+    CreateInputSystemByPackInputExtrahopRevealx360TypedDict,
+    CreateInputSystemByPackInputF5BigIP,
+    CreateInputSystemByPackInputF5BigIPTypedDict,
+    CreateInputSystemByPackInputGigamonHec,
+    CreateInputSystemByPackInputGigamonHecTypedDict,
+    CreateInputSystemByPackInputHashicorpHcpVaultDedicated,
+    CreateInputSystemByPackInputHashicorpHcpVaultDedicatedTypedDict,
+    CreateInputSystemByPackInputJournalFiles,
+    CreateInputSystemByPackInputJournalFilesTypedDict,
+    CreateInputSystemByPackInputJuniperJunosSyslogUnion,
+    CreateInputSystemByPackInputJuniperJunosSyslogUnionTypedDict,
+    CreateInputSystemByPackInputLitellm,
+    CreateInputSystemByPackInputLitellmTypedDict,
+    CreateInputSystemByPackInputMicrosoftCopilot,
+    CreateInputSystemByPackInputMicrosoftCopilotTypedDict,
+    CreateInputSystemByPackInputMimecastHec,
+    CreateInputSystemByPackInputMimecastHecTypedDict,
+    CreateInputSystemByPackInputNetflow,
+    CreateInputSystemByPackInputNetflowTypedDict,
+    CreateInputSystemByPackInputNetskope,
+    CreateInputSystemByPackInputNetskopeTypedDict,
+    CreateInputSystemByPackInputOkta,
+    CreateInputSystemByPackInputOktaTypedDict,
     CreateInputSystemByPackInputOpenai,
     CreateInputSystemByPackInputOpenaiComplianceLogs,
     CreateInputSystemByPackInputOpenaiComplianceLogsTypedDict,
     CreateInputSystemByPackInputOpenaiTypedDict,
+    CreateInputSystemByPackInputPingIdentityPingone,
+    CreateInputSystemByPackInputPingIdentityPingoneTypedDict,
+    CreateInputSystemByPackInputProofpointPod,
+    CreateInputSystemByPackInputProofpointPodTypedDict,
     CreateInputSystemByPackInputRawUDP,
     CreateInputSystemByPackInputRawUDPTypedDict,
-    CreateInputSystemByPackInputS3,
-    CreateInputSystemByPackInputS3Inventory,
-    CreateInputSystemByPackInputS3InventoryTypedDict,
-    CreateInputSystemByPackInputS3TypedDict,
+    CreateInputSystemByPackInputSailpointHec,
+    CreateInputSystemByPackInputSailpointHecTypedDict,
+    CreateInputSystemByPackInputSalesforce,
+    CreateInputSystemByPackInputSalesforceTypedDict,
     CreateInputSystemByPackInputSecurityLake,
     CreateInputSystemByPackInputSecurityLakeTypedDict,
+    CreateInputSystemByPackInputSentinelone,
+    CreateInputSystemByPackInputSentineloneTypedDict,
     CreateInputSystemByPackInputServicenowTable,
     CreateInputSystemByPackInputServicenowTableTypedDict,
-    CreateInputSystemByPackInputSnmp,
-    CreateInputSystemByPackInputSnmpTypedDict,
-    CreateInputSystemByPackInputSqs,
-    CreateInputSystemByPackInputSqsTypedDict,
     CreateInputSystemByPackInputSysdigHec,
     CreateInputSystemByPackInputSysdigHecTypedDict,
-    CreateInputSystemByPackInputSyslogUnion,
-    CreateInputSystemByPackInputSyslogUnionTypedDict,
-    CreateInputSystemByPackInputTCP,
-    CreateInputSystemByPackInputTCPTypedDict,
+    CreateInputSystemByPackInputTrellixHec,
+    CreateInputSystemByPackInputTrellixHecTypedDict,
+    CreateInputSystemByPackInputTrendMicroVisionOne,
+    CreateInputSystemByPackInputTrendMicroVisionOneTypedDict,
     CreateInputSystemByPackInputUpwindHec,
     CreateInputSystemByPackInputUpwindHecTypedDict,
-    CreateInputSystemByPackInputWef,
-    CreateInputSystemByPackInputWefTypedDict,
+    CreateInputSystemByPackInputVectraAiHec,
+    CreateInputSystemByPackInputVectraAiHecTypedDict,
     CreateInputSystemByPackInputWinEventLogs,
     CreateInputSystemByPackInputWinEventLogsTypedDict,
-    CreateInputSystemByPackInputWindowsMetrics,
-    CreateInputSystemByPackInputWindowsMetricsTypedDict,
     CreateInputSystemByPackInputWiz,
     CreateInputSystemByPackInputWizTypedDict,
     CreateInputSystemByPackInputWizWebhook,
     CreateInputSystemByPackInputWizWebhookTypedDict,
+    CreateInputSystemByPackInputZoomWebhook,
+    CreateInputSystemByPackInputZoomWebhookTypedDict,
     CreateInputSystemByPackInputZscalerHec,
     CreateInputSystemByPackInputZscalerHecTypedDict,
 )
@@ -122,6 +200,10 @@ from .datacompressionformatoptionspersistence import (
     DataCompressionFormatOptionsPersistence,
 )
 from .diskspoolingtype import DiskSpoolingType, DiskSpoolingTypeTypedDict
+from .eventtypediscoverytype import (
+    EventTypeDiscoveryType,
+    EventTypeDiscoveryTypeTypedDict,
+)
 from .extrahttpheaderconfinputelastic import (
     ExtraHTTPHeaderConfInputElastic,
     ExtraHTTPHeaderConfInputElasticTypedDict,
@@ -154,10 +236,7 @@ from .refreshrequestparamconfhealthcheckauthenticationoauthsecret import (
     RefreshRequestParamConfHealthCheckAuthenticationOauthSecretTypedDict,
 )
 from .retryrulestype import RetryRulesType, RetryRulesTypeTypedDict
-from .retryrulestypecodesenableheader import (
-    RetryRulesTypeCodesEnableHeader,
-    RetryRulesTypeCodesEnableHeaderTypedDict,
-)
+from .retryrulestypefailed import RetryRulesTypeFailed, RetryRulesTypeFailedTypedDict
 from .searchfilterconfinputprometheus import (
     SearchFilterConfInputPrometheus,
     SearchFilterConfInputPrometheusTypedDict,
@@ -185,7 +264,13 @@ from .typeoptionsprometheus import TypeOptionsPrometheus
 from .typeoptionssplunk import TypeOptionsSplunk
 from .typeoptionstcpjson import TypeOptionsTcpjson
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from cribl_control_plane.utils import (
     FieldMetadata,
     PathParamMetadata,
@@ -199,843 +284,9 @@ from typing import List, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
-class CreateInputSystemByPackInputSystemStateType(str, Enum):
-    r"""Connector type identifier."""
-
-    SYSTEM_STATE = "system_state"
-
-
-class CreateInputSystemByPackHostsFileTypedDict(TypedDict):
-    r"""Creates events based on entries collected from the hosts file"""
-
-    enable: NotRequired[bool]
-    r"""Enabled"""
-
-
-class CreateInputSystemByPackHostsFile(BaseModel):
-    r"""Creates events based on entries collected from the hosts file"""
-
-    enable: Optional[bool] = None
-    r"""Enabled"""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["enable"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackInterfacesTypedDict(TypedDict):
-    r"""Creates events for each of the host’s network interfaces"""
-
-    enable: NotRequired[bool]
-    r"""Enabled"""
-
-
-class CreateInputSystemByPackInterfaces(BaseModel):
-    r"""Creates events for each of the host’s network interfaces"""
-
-    enable: Optional[bool] = None
-    r"""Enabled"""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["enable"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackDisksAndFileSystemsTypedDict(TypedDict):
-    r"""Creates events for physical disks, partitions, and file systems"""
-
-    enable: NotRequired[bool]
-    r"""Enabled"""
-
-
-class CreateInputSystemByPackDisksAndFileSystems(BaseModel):
-    r"""Creates events for physical disks, partitions, and file systems"""
-
-    enable: Optional[bool] = None
-    r"""Enabled"""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["enable"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackHostInfoTypedDict(TypedDict):
-    r"""Creates events based on the host system’s current state"""
-
-    enable: NotRequired[bool]
-    r"""Enabled"""
-
-
-class CreateInputSystemByPackHostInfo(BaseModel):
-    r"""Creates events based on the host system’s current state"""
-
-    enable: Optional[bool] = None
-    r"""Enabled"""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["enable"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackRoutesTypedDict(TypedDict):
-    r"""Creates events based on entries collected from the host’s network routes"""
-
-    enable: NotRequired[bool]
-    r"""Enabled"""
-
-
-class CreateInputSystemByPackRoutes(BaseModel):
-    r"""Creates events based on entries collected from the host’s network routes"""
-
-    enable: Optional[bool] = None
-    r"""Enabled"""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["enable"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackDNSTypedDict(TypedDict):
-    r"""Creates events for DNS resolvers and search entries"""
-
-    enable: NotRequired[bool]
-    r"""Enabled"""
-
-
-class CreateInputSystemByPackDNS(BaseModel):
-    r"""Creates events for DNS resolvers and search entries"""
-
-    enable: Optional[bool] = None
-    r"""Enabled"""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["enable"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackUsersAndGroupsTypedDict(TypedDict):
-    r"""Creates events for local users and groups"""
-
-    enable: NotRequired[bool]
-    r"""Enabled"""
-
-
-class CreateInputSystemByPackUsersAndGroups(BaseModel):
-    r"""Creates events for local users and groups"""
-
-    enable: Optional[bool] = None
-    r"""Enabled"""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["enable"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackFirewallTypedDict(TypedDict):
-    r"""Creates events for Firewall rules entries"""
-
-    enable: NotRequired[bool]
-    r"""Enabled"""
-
-
-class CreateInputSystemByPackFirewall(BaseModel):
-    r"""Creates events for Firewall rules entries"""
-
-    enable: Optional[bool] = None
-    r"""Enabled"""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["enable"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackServicesTypedDict(TypedDict):
-    r"""Creates events from the list of services"""
-
-    enable: NotRequired[bool]
-    r"""Enabled"""
-
-
-class CreateInputSystemByPackServices(BaseModel):
-    r"""Creates events from the list of services"""
-
-    enable: Optional[bool] = None
-    r"""Enabled"""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["enable"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackListeningPortsTypedDict(TypedDict):
-    r"""Creates events from list of listening ports"""
-
-    enable: NotRequired[bool]
-    r"""Enabled"""
-
-
-class CreateInputSystemByPackListeningPorts(BaseModel):
-    r"""Creates events from list of listening ports"""
-
-    enable: Optional[bool] = None
-    r"""Enabled"""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["enable"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackLoggedInUsersTypedDict(TypedDict):
-    r"""Creates events from list of logged-in users"""
-
-    enable: NotRequired[bool]
-    r"""Enabled"""
-
-
-class CreateInputSystemByPackLoggedInUsers(BaseModel):
-    r"""Creates events from list of logged-in users"""
-
-    enable: Optional[bool] = None
-    r"""Enabled"""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["enable"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackCollectorsTypedDict(TypedDict):
-    hostsfile: NotRequired[CreateInputSystemByPackHostsFileTypedDict]
-    r"""Creates events based on entries collected from the hosts file"""
-    interfaces: NotRequired[CreateInputSystemByPackInterfacesTypedDict]
-    r"""Creates events for each of the host’s network interfaces"""
-    disk: NotRequired[CreateInputSystemByPackDisksAndFileSystemsTypedDict]
-    r"""Creates events for physical disks, partitions, and file systems"""
-    metadata: NotRequired[CreateInputSystemByPackHostInfoTypedDict]
-    r"""Creates events based on the host system’s current state"""
-    routes: NotRequired[CreateInputSystemByPackRoutesTypedDict]
-    r"""Creates events based on entries collected from the host’s network routes"""
-    dns: NotRequired[CreateInputSystemByPackDNSTypedDict]
-    r"""Creates events for DNS resolvers and search entries"""
-    user: NotRequired[CreateInputSystemByPackUsersAndGroupsTypedDict]
-    r"""Creates events for local users and groups"""
-    firewall: NotRequired[CreateInputSystemByPackFirewallTypedDict]
-    r"""Creates events for Firewall rules entries"""
-    services: NotRequired[CreateInputSystemByPackServicesTypedDict]
-    r"""Creates events from the list of services"""
-    ports: NotRequired[CreateInputSystemByPackListeningPortsTypedDict]
-    r"""Creates events from list of listening ports"""
-    login_users: NotRequired[CreateInputSystemByPackLoggedInUsersTypedDict]
-    r"""Creates events from list of logged-in users"""
-
-
-class CreateInputSystemByPackCollectors(BaseModel):
-    hostsfile: Optional[CreateInputSystemByPackHostsFile] = None
-    r"""Creates events based on entries collected from the hosts file"""
-
-    interfaces: Optional[CreateInputSystemByPackInterfaces] = None
-    r"""Creates events for each of the host’s network interfaces"""
-
-    disk: Optional[CreateInputSystemByPackDisksAndFileSystems] = None
-    r"""Creates events for physical disks, partitions, and file systems"""
-
-    metadata: Optional[CreateInputSystemByPackHostInfo] = None
-    r"""Creates events based on the host system’s current state"""
-
-    routes: Optional[CreateInputSystemByPackRoutes] = None
-    r"""Creates events based on entries collected from the host’s network routes"""
-
-    dns: Optional[CreateInputSystemByPackDNS] = None
-    r"""Creates events for DNS resolvers and search entries"""
-
-    user: Optional[CreateInputSystemByPackUsersAndGroups] = None
-    r"""Creates events for local users and groups"""
-
-    firewall: Optional[CreateInputSystemByPackFirewall] = None
-    r"""Creates events for Firewall rules entries"""
-
-    services: Optional[CreateInputSystemByPackServices] = None
-    r"""Creates events from the list of services"""
-
-    ports: Optional[CreateInputSystemByPackListeningPorts] = None
-    r"""Creates events from list of listening ports"""
-
-    login_users: Annotated[
-        Optional[CreateInputSystemByPackLoggedInUsers],
-        pydantic.Field(alias="loginUsers"),
-    ] = None
-    r"""Creates events from list of logged-in users"""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(
-            [
-                "hostsfile",
-                "interfaces",
-                "disk",
-                "metadata",
-                "routes",
-                "dns",
-                "user",
-                "firewall",
-                "services",
-                "ports",
-                "loginUsers",
-            ]
-        )
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackInputSystemStatePersistenceTypedDict(TypedDict):
-    enable: NotRequired[bool]
-    r"""Spool metrics to disk for Cribl Edge and Search"""
-    time_window: NotRequired[str]
-    r"""Time span for each file bucket"""
-    max_data_size: NotRequired[str]
-    r"""Maximum disk space allowed to be consumed (examples: 420MB, 4GB). When limit is reached, older data will be deleted."""
-    max_data_time: NotRequired[str]
-    r"""Maximum amount of time to retain data (examples: 2h, 4d). When limit is reached, older data will be deleted."""
-    compress: NotRequired[DataCompressionFormatOptionsPersistence]
-    r"""Data compression format"""
-    dest_path: NotRequired[str]
-    r"""Path to use to write metrics. Defaults to $CRIBL_HOME/state/system_state"""
-
-
-class CreateInputSystemByPackInputSystemStatePersistence(BaseModel):
-    enable: Optional[bool] = None
-    r"""Spool metrics to disk for Cribl Edge and Search"""
-
-    time_window: Annotated[Optional[str], pydantic.Field(alias="timeWindow")] = None
-    r"""Time span for each file bucket"""
-
-    max_data_size: Annotated[Optional[str], pydantic.Field(alias="maxDataSize")] = None
-    r"""Maximum disk space allowed to be consumed (examples: 420MB, 4GB). When limit is reached, older data will be deleted."""
-
-    max_data_time: Annotated[Optional[str], pydantic.Field(alias="maxDataTime")] = None
-    r"""Maximum amount of time to retain data (examples: 2h, 4d). When limit is reached, older data will be deleted."""
-
-    compress: Optional[DataCompressionFormatOptionsPersistence] = None
-    r"""Data compression format"""
-
-    dest_path: Annotated[Optional[str], pydantic.Field(alias="destPath")] = None
-    r"""Path to use to write metrics. Defaults to $CRIBL_HOME/state/system_state"""
-
-    @field_serializer("compress")
-    def serialize_compress(self, value):
-        if isinstance(value, str):
-            try:
-                return models.DataCompressionFormatOptionsPersistence(value)
-            except ValueError:
-                return value
-        return value
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(
-            [
-                "enable",
-                "timeWindow",
-                "maxDataSize",
-                "maxDataTime",
-                "compress",
-                "destPath",
-            ]
-        )
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackInputSystemStateTypedDict(TypedDict):
-    id: str
-    r"""Unique ID for this input"""
-    type: CreateInputSystemByPackInputSystemStateType
-    r"""Connector type identifier."""
-    disabled: NotRequired[bool]
-    r"""If true, the Source is disabled and will not collect data."""
-    pipeline: NotRequired[str]
-    r"""Pipeline to process data from this Source before sending it through the Routes"""
-    send_to_routes: NotRequired[bool]
-    r"""Select whether to send data to Routes, or directly to Destinations."""
-    environment: NotRequired[str]
-    r"""Optionally, enable this config only on a specified Git branch. If empty, will be enabled everywhere."""
-    pq_enabled: NotRequired[bool]
-    r"""Use a disk queue to minimize data loss when connected services block. See [Cribl Docs](https://docs.cribl.io/stream/persistent-queues) for PQ defaults (Cribl-managed Cloud Workers) and configuration options (on-prem and hybrid Workers)."""
-    streamtags: NotRequired[List[str]]
-    r"""Metadata tags used for categorization and filtering."""
-    connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
-    r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
-    pq: NotRequired[PqTypeTypedDict]
-    interval: NotRequired[float]
-    r"""Time, in seconds, between consecutive state collections. Default is 300 seconds (5 minutes)."""
-    metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
-    r"""Fields to add to events from this input"""
-    collectors: NotRequired[CreateInputSystemByPackCollectorsTypedDict]
-    persistence: NotRequired[
-        CreateInputSystemByPackInputSystemStatePersistenceTypedDict
-    ]
-    disable_native_module: NotRequired[bool]
-    r"""Enable to use built-in tools (PowerShell) to collect events instead of native API (default) [Learn more](https://docs.cribl.io/edge/sources-system-state/#advanced-tab)"""
-    disable_native_last_log_module: NotRequired[bool]
-    r"""Enable only to collect LastLog data via legacy implementation. This option will be removed in a future release. Please contact Support before enabling. [Learn more](https://docs.cribl.io/edge/sources-system-state/#advanced-tab)"""
-    description: NotRequired[str]
-    r"""Optional description for this configuration."""
-    template_environment: NotRequired[str]
-    r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
-    template_streamtags: NotRequired[str]
-    r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
-
-
-class CreateInputSystemByPackInputSystemState(BaseModel):
-    id: str
-    r"""Unique ID for this input"""
-
-    type: CreateInputSystemByPackInputSystemStateType
-    r"""Connector type identifier."""
-
-    disabled: Optional[bool] = None
-    r"""If true, the Source is disabled and will not collect data."""
-
-    pipeline: Optional[str] = None
-    r"""Pipeline to process data from this Source before sending it through the Routes"""
-
-    send_to_routes: Annotated[Optional[bool], pydantic.Field(alias="sendToRoutes")] = (
-        None
-    )
-    r"""Select whether to send data to Routes, or directly to Destinations."""
-
-    environment: Optional[str] = None
-    r"""Optionally, enable this config only on a specified Git branch. If empty, will be enabled everywhere."""
-
-    pq_enabled: Annotated[Optional[bool], pydantic.Field(alias="pqEnabled")] = None
-    r"""Use a disk queue to minimize data loss when connected services block. See [Cribl Docs](https://docs.cribl.io/stream/persistent-queues) for PQ defaults (Cribl-managed Cloud Workers) and configuration options (on-prem and hybrid Workers)."""
-
-    streamtags: Optional[List[str]] = None
-    r"""Metadata tags used for categorization and filtering."""
-
-    connections: Optional[List[ConnectionConfInputCollection]] = None
-    r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
-
-    pq: Optional[PqType] = None
-
-    interval: Optional[float] = None
-    r"""Time, in seconds, between consecutive state collections. Default is 300 seconds (5 minutes)."""
-
-    metadata: Optional[List[MetadataConfInputCollection]] = None
-    r"""Fields to add to events from this input"""
-
-    collectors: Optional[CreateInputSystemByPackCollectors] = None
-
-    persistence: Optional[CreateInputSystemByPackInputSystemStatePersistence] = None
-
-    disable_native_module: Annotated[
-        Optional[bool], pydantic.Field(alias="disableNativeModule")
-    ] = None
-    r"""Enable to use built-in tools (PowerShell) to collect events instead of native API (default) [Learn more](https://docs.cribl.io/edge/sources-system-state/#advanced-tab)"""
-
-    disable_native_last_log_module: Annotated[
-        Optional[bool], pydantic.Field(alias="disableNativeLastLogModule")
-    ] = None
-    r"""Enable only to collect LastLog data via legacy implementation. This option will be removed in a future release. Please contact Support before enabling. [Learn more](https://docs.cribl.io/edge/sources-system-state/#advanced-tab)"""
-
-    description: Optional[str] = None
-    r"""Optional description for this configuration."""
-
-    template_environment: Annotated[
-        Optional[str], pydantic.Field(alias="__template_environment")
-    ] = None
-    r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
-
-    template_streamtags: Annotated[
-        Optional[str], pydantic.Field(alias="__template_streamtags")
-    ] = None
-    r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(
-            [
-                "disabled",
-                "pipeline",
-                "sendToRoutes",
-                "environment",
-                "pqEnabled",
-                "streamtags",
-                "connections",
-                "pq",
-                "interval",
-                "metadata",
-                "collectors",
-                "persistence",
-                "disableNativeModule",
-                "disableNativeLastLogModule",
-                "description",
-                "__template_environment",
-                "__template_streamtags",
-            ]
-        )
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackInputSystemMetricsType(str, Enum):
-    r"""Connector type identifier."""
-
-    SYSTEM_METRICS = "system_metrics"
-
-
-class CreateInputSystemByPackInputSystemMetricsSystemMode(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    r"""Select the level of detail for system metrics"""
-
-    # Basic
-    BASIC = "basic"
-    # All
-    ALL = "all"
-    # Custom
-    CUSTOM = "custom"
-    # Disabled
-    DISABLED = "disabled"
-
-
-class CreateInputSystemByPackInputSystemMetricsSystemTypedDict(TypedDict):
-    mode: NotRequired[CreateInputSystemByPackInputSystemMetricsSystemMode]
-    r"""Select the level of detail for system metrics"""
-    processes: NotRequired[bool]
-    r"""Generate metrics for the numbers of processes in various states"""
-
-
-class CreateInputSystemByPackInputSystemMetricsSystem(BaseModel):
-    mode: Optional[CreateInputSystemByPackInputSystemMetricsSystemMode] = None
-    r"""Select the level of detail for system metrics"""
-
-    processes: Optional[bool] = None
-    r"""Generate metrics for the numbers of processes in various states"""
-
-    @field_serializer("mode")
-    def serialize_mode(self, value):
-        if isinstance(value, str):
-            try:
-                return models.CreateInputSystemByPackInputSystemMetricsSystemMode(value)
-            except ValueError:
-                return value
-        return value
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["mode", "processes"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackInputSystemMetricsCPUMode(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    r"""Select the level of detail for CPU metrics"""
-
-    # Basic
-    BASIC = "basic"
-    # All
-    ALL = "all"
-    # Custom
-    CUSTOM = "custom"
-    # Disabled
-    DISABLED = "disabled"
-
-
-class CreateInputSystemByPackInputSystemMetricsCPUTypedDict(TypedDict):
-    mode: NotRequired[CreateInputSystemByPackInputSystemMetricsCPUMode]
-    r"""Select the level of detail for CPU metrics"""
-    per_cpu: NotRequired[bool]
-    r"""Generate metrics for each CPU"""
-    detail: NotRequired[bool]
-    r"""Generate metrics for all CPU states"""
-    time: NotRequired[bool]
-    r"""Generate raw, monotonic CPU time counters"""
-
-
-class CreateInputSystemByPackInputSystemMetricsCPU(BaseModel):
-    mode: Optional[CreateInputSystemByPackInputSystemMetricsCPUMode] = None
-    r"""Select the level of detail for CPU metrics"""
-
-    per_cpu: Annotated[Optional[bool], pydantic.Field(alias="perCpu")] = None
-    r"""Generate metrics for each CPU"""
-
-    detail: Optional[bool] = None
-    r"""Generate metrics for all CPU states"""
-
-    time: Optional[bool] = None
-    r"""Generate raw, monotonic CPU time counters"""
-
-    @field_serializer("mode")
-    def serialize_mode(self, value):
-        if isinstance(value, str):
-            try:
-                return models.CreateInputSystemByPackInputSystemMetricsCPUMode(value)
-            except ValueError:
-                return value
-        return value
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["mode", "perCpu", "detail", "time"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackInputSystemMetricsMemoryMode(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
-    r"""Select the level of detail for memory metrics"""
-
-    # Basic
-    BASIC = "basic"
-    # All
-    ALL = "all"
-    # Custom
-    CUSTOM = "custom"
-    # Disabled
-    DISABLED = "disabled"
-
-
-class CreateInputSystemByPackInputSystemMetricsMemoryTypedDict(TypedDict):
-    mode: NotRequired[CreateInputSystemByPackInputSystemMetricsMemoryMode]
-    r"""Select the level of detail for memory metrics"""
-    detail: NotRequired[bool]
-    r"""Generate metrics for all memory states"""
-
-
-class CreateInputSystemByPackInputSystemMetricsMemory(BaseModel):
-    mode: Optional[CreateInputSystemByPackInputSystemMetricsMemoryMode] = None
-    r"""Select the level of detail for memory metrics"""
-
-    detail: Optional[bool] = None
-    r"""Generate metrics for all memory states"""
-
-    @field_serializer("mode")
-    def serialize_mode(self, value):
-        if isinstance(value, str):
-            try:
-                return models.CreateInputSystemByPackInputSystemMetricsMemoryMode(value)
-            except ValueError:
-                return value
-        return value
-
-    @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
-        optional_fields = set(["mode", "detail"])
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias or n
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class CreateInputSystemByPackInputSystemMetricsNetworkMode(
-    str, Enum, metaclass=utils.OpenEnumMeta
-):
+class CreateInputSystemByPackInputSystemMetricsNetworkTypedDict(TypedDict):
     r"""Select the level of detail for network metrics"""
 
-    # Basic
-    BASIC = "basic"
-    # All
-    ALL = "all"
-    # Custom
-    CUSTOM = "custom"
-    # Disabled
-    DISABLED = "disabled"
-
-
-class CreateInputSystemByPackInputSystemMetricsNetworkTypedDict(TypedDict):
     mode: NotRequired[CreateInputSystemByPackInputSystemMetricsNetworkMode]
     r"""Select the level of detail for network metrics"""
     detail: NotRequired[bool]
@@ -1049,6 +300,8 @@ class CreateInputSystemByPackInputSystemMetricsNetworkTypedDict(TypedDict):
 
 
 class CreateInputSystemByPackInputSystemMetricsNetwork(BaseModel):
+    r"""Select the level of detail for network metrics"""
+
     mode: Optional[CreateInputSystemByPackInputSystemMetricsNetworkMode] = None
     r"""Select the level of detail for network metrics"""
 
@@ -1078,15 +331,22 @@ class CreateInputSystemByPackInputSystemMetricsNetwork(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             ["mode", "detail", "protocols", "devices", "perInterface"]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1112,6 +372,8 @@ class CreateInputSystemByPackInputSystemMetricsDiskMode(
 
 
 class CreateInputSystemByPackInputSystemMetricsDiskTypedDict(TypedDict):
+    r"""Select the level of detail for disk metrics"""
+
     mode: NotRequired[CreateInputSystemByPackInputSystemMetricsDiskMode]
     r"""Select the level of detail for disk metrics"""
     detail: NotRequired[bool]
@@ -1129,6 +391,8 @@ class CreateInputSystemByPackInputSystemMetricsDiskTypedDict(TypedDict):
 
 
 class CreateInputSystemByPackInputSystemMetricsDisk(BaseModel):
+    r"""Select the level of detail for disk metrics"""
+
     mode: Optional[CreateInputSystemByPackInputSystemMetricsDiskMode] = None
     r"""Select the level of detail for disk metrics"""
 
@@ -1160,6 +424,9 @@ class CreateInputSystemByPackInputSystemMetricsDisk(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -1172,11 +439,15 @@ class CreateInputSystemByPackInputSystemMetricsDisk(BaseModel):
                 "perDevice",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1187,32 +458,53 @@ class CreateInputSystemByPackInputSystemMetricsDisk(BaseModel):
 
 
 class CreateInputSystemByPackInputSystemMetricsCustomTypedDict(TypedDict):
+    r"""Custom host metric collection settings."""
+
     system: NotRequired[CreateInputSystemByPackInputSystemMetricsSystemTypedDict]
+    r"""Select the level of detail for system metrics"""
     cpu: NotRequired[CreateInputSystemByPackInputSystemMetricsCPUTypedDict]
+    r"""Select the level of detail for CPU metrics"""
     memory: NotRequired[CreateInputSystemByPackInputSystemMetricsMemoryTypedDict]
+    r"""Select the level of detail for memory metrics"""
     network: NotRequired[CreateInputSystemByPackInputSystemMetricsNetworkTypedDict]
+    r"""Select the level of detail for network metrics"""
     disk: NotRequired[CreateInputSystemByPackInputSystemMetricsDiskTypedDict]
+    r"""Select the level of detail for disk metrics"""
 
 
 class CreateInputSystemByPackInputSystemMetricsCustom(BaseModel):
+    r"""Custom host metric collection settings."""
+
     system: Optional[CreateInputSystemByPackInputSystemMetricsSystem] = None
+    r"""Select the level of detail for system metrics"""
 
     cpu: Optional[CreateInputSystemByPackInputSystemMetricsCPU] = None
+    r"""Select the level of detail for CPU metrics"""
 
     memory: Optional[CreateInputSystemByPackInputSystemMetricsMemory] = None
+    r"""Select the level of detail for memory metrics"""
 
     network: Optional[CreateInputSystemByPackInputSystemMetricsNetwork] = None
+    r"""Select the level of detail for network metrics"""
 
     disk: Optional[CreateInputSystemByPackInputSystemMetricsDisk] = None
+    r"""Select the level of detail for disk metrics"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["system", "cpu", "memory", "network", "disk"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1223,16 +515,22 @@ class CreateInputSystemByPackInputSystemMetricsCustom(BaseModel):
 
 
 class CreateInputSystemByPackInputSystemMetricsHostTypedDict(TypedDict):
+    r"""Select level of detail for host metrics"""
+
     mode: NotRequired[ModeOptionsHost]
     r"""Select level of detail for host metrics"""
     custom: NotRequired[CreateInputSystemByPackInputSystemMetricsCustomTypedDict]
+    r"""Custom host metric collection settings."""
 
 
 class CreateInputSystemByPackInputSystemMetricsHost(BaseModel):
+    r"""Select level of detail for host metrics"""
+
     mode: Optional[ModeOptionsHost] = None
     r"""Select level of detail for host metrics"""
 
     custom: Optional[CreateInputSystemByPackInputSystemMetricsCustom] = None
+    r"""Custom host metric collection settings."""
 
     @field_serializer("mode")
     def serialize_mode(self, value):
@@ -1244,13 +542,20 @@ class CreateInputSystemByPackInputSystemMetricsHost(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["mode", "custom"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1273,24 +578,26 @@ class CreateInputSystemByPackContainerMode(str, Enum, metaclass=utils.OpenEnumMe
     DISABLED = "disabled"
 
 
-class CreateInputSystemByPackInputSystemMetricsFilterTypedDict(TypedDict):
+class CreateInputSystemByPackFilterTypedDict(TypedDict):
     expr: str
     r"""Expression"""
 
 
-class CreateInputSystemByPackInputSystemMetricsFilter(BaseModel):
+class CreateInputSystemByPackFilter(BaseModel):
     expr: str
     r"""Expression"""
 
 
 class CreateInputSystemByPackContainerTypedDict(TypedDict):
+    r"""Select the level of detail for container metrics"""
+
     mode: NotRequired[CreateInputSystemByPackContainerMode]
     r"""Select the level of detail for container metrics"""
     docker_socket: NotRequired[List[str]]
     r"""Full paths for Docker's UNIX-domain socket"""
     docker_timeout: NotRequired[float]
     r"""Timeout, in seconds, for the Docker API"""
-    filters: NotRequired[List[CreateInputSystemByPackInputSystemMetricsFilterTypedDict]]
+    filters: NotRequired[List[CreateInputSystemByPackFilterTypedDict]]
     r"""Containers matching any of these will be included. All are included if no filters are added."""
     all_containers: NotRequired[bool]
     r"""Include stopped and paused containers"""
@@ -1301,6 +608,8 @@ class CreateInputSystemByPackContainerTypedDict(TypedDict):
 
 
 class CreateInputSystemByPackContainer(BaseModel):
+    r"""Select the level of detail for container metrics"""
+
     mode: Optional[CreateInputSystemByPackContainerMode] = None
     r"""Select the level of detail for container metrics"""
 
@@ -1314,7 +623,7 @@ class CreateInputSystemByPackContainer(BaseModel):
     ] = None
     r"""Timeout, in seconds, for the Docker API"""
 
-    filters: Optional[List[CreateInputSystemByPackInputSystemMetricsFilter]] = None
+    filters: Optional[List[CreateInputSystemByPackFilter]] = None
     r"""Containers matching any of these will be included. All are included if no filters are added."""
 
     all_containers: Annotated[Optional[bool], pydantic.Field(alias="allContainers")] = (
@@ -1338,6 +647,9 @@ class CreateInputSystemByPackContainer(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -1350,11 +662,15 @@ class CreateInputSystemByPackContainer(BaseModel):
                 "detail",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1412,6 +728,9 @@ class CreateInputSystemByPackInputSystemMetricsPersistence(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -1423,11 +742,15 @@ class CreateInputSystemByPackInputSystemMetricsPersistence(BaseModel):
                 "destPath",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1439,7 +762,7 @@ class CreateInputSystemByPackInputSystemMetricsPersistence(BaseModel):
 
 class CreateInputSystemByPackInputSystemMetricsTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputSystemMetricsType
     r"""Connector type identifier."""
     disabled: NotRequired[bool]
@@ -1457,12 +780,17 @@ class CreateInputSystemByPackInputSystemMetricsTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     interval: NotRequired[float]
     r"""Time, in seconds, between consecutive metric collections. Default is 10 seconds."""
     host: NotRequired[CreateInputSystemByPackInputSystemMetricsHostTypedDict]
+    r"""Select level of detail for host metrics"""
     process: NotRequired[ProcessTypeTypedDict]
+    r"""Process metric collection settings."""
     container: NotRequired[CreateInputSystemByPackContainerTypedDict]
+    r"""Select the level of detail for container metrics"""
     gpu: NotRequired[GpuTypeTypedDict]
+    r"""Select the level of detail for GPU metrics"""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     persistence: NotRequired[
@@ -1479,7 +807,7 @@ class CreateInputSystemByPackInputSystemMetricsTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputSystemMetrics(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputSystemMetricsType
     r"""Connector type identifier."""
@@ -1508,17 +836,22 @@ class CreateInputSystemByPackInputSystemMetrics(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     interval: Optional[float] = None
     r"""Time, in seconds, between consecutive metric collections. Default is 10 seconds."""
 
     host: Optional[CreateInputSystemByPackInputSystemMetricsHost] = None
+    r"""Select level of detail for host metrics"""
 
     process: Optional[ProcessType] = None
+    r"""Process metric collection settings."""
 
     container: Optional[CreateInputSystemByPackContainer] = None
+    r"""Select the level of detail for container metrics"""
 
     gpu: Optional[GpuType] = None
+    r"""Select the level of detail for GPU metrics"""
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
@@ -1540,6 +873,9 @@ class CreateInputSystemByPackInputSystemMetrics(BaseModel):
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -1563,11 +899,15 @@ class CreateInputSystemByPackInputSystemMetrics(BaseModel):
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1579,7 +919,7 @@ class CreateInputSystemByPackInputSystemMetrics(BaseModel):
 
 class CreateInputSystemByPackInputTcpjsonTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: TypeOptionsTcpjson
     r"""Connector type identifier."""
     host: str
@@ -1601,6 +941,7 @@ class CreateInputSystemByPackInputTcpjsonTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     ip_whitelist_regex: NotRequired[str]
@@ -1619,7 +960,7 @@ class CreateInputSystemByPackInputTcpjsonTypedDict(TypedDict):
     r"""Fields to add to events from this input"""
     enable_load_balancing: NotRequired[bool]
     r"""Load balance traffic across all Worker Processes"""
-    auth_type: NotRequired[AuthenticationMethodOptionsAuthTokensItems]
+    auth_type: NotRequired[AuthenticationMethodOptionsAuthTokensExtItems]
     r"""Select Manual to enter an auth token directly, or select Secret to use a text secret to authenticate"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
@@ -1639,7 +980,7 @@ class CreateInputSystemByPackInputTcpjsonTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputTcpjson(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: TypeOptionsTcpjson
     r"""Connector type identifier."""
@@ -1674,6 +1015,7 @@ class CreateInputSystemByPackInputTcpjson(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -1717,7 +1059,7 @@ class CreateInputSystemByPackInputTcpjson(BaseModel):
     r"""Load balance traffic across all Worker Processes"""
 
     auth_type: Annotated[
-        Optional[AuthenticationMethodOptionsAuthTokensItems],
+        Optional[AuthenticationMethodOptionsAuthTokensExtItems],
         pydantic.Field(alias="authType"),
     ] = None
     r"""Select Manual to enter an auth token directly, or select Secret to use a text secret to authenticate"""
@@ -1755,12 +1097,15 @@ class CreateInputSystemByPackInputTcpjson(BaseModel):
     def serialize_auth_type(self, value):
         if isinstance(value, str):
             try:
-                return models.AuthenticationMethodOptionsAuthTokensItems(value)
+                return models.AuthenticationMethodOptionsAuthTokensExtItems(value)
             except ValueError:
                 return value
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -1791,11 +1136,15 @@ class CreateInputSystemByPackInputTcpjson(BaseModel):
                 "__template_port",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1811,33 +1160,52 @@ class CreateInputSystemByPackInputCriblLakeHTTPType(str, Enum):
     CRIBL_LAKE_HTTP = "cribl_lake_http"
 
 
-class CreateInputSystemByPackSplunkHecMetadataTypedDict(TypedDict):
+class CreateInputSystemByPackInputHTTPAuthTypeSecretConstraintSplunkHecMetadataTypedDict(
+    TypedDict
+):
+    r"""Splunk HEC metadata associated with the authentication token."""
+
     enabled: NotRequired[bool]
     r"""When enabled, the token value is available on events as __hecToken"""
     default_dataset: NotRequired[str]
+    r"""Default Lake Dataset for events received with the token."""
     allowed_indexes_at_token: NotRequired[List[str]]
+    r"""Splunk indexes that the token can write to."""
 
 
-class CreateInputSystemByPackSplunkHecMetadata(BaseModel):
+class CreateInputSystemByPackInputHTTPAuthTypeSecretConstraintSplunkHecMetadata(
+    BaseModel
+):
+    r"""Splunk HEC metadata associated with the authentication token."""
+
     enabled: Optional[bool] = None
     r"""When enabled, the token value is available on events as __hecToken"""
 
     default_dataset: Annotated[
         Optional[str], pydantic.Field(alias="defaultDataset")
     ] = None
+    r"""Default Lake Dataset for events received with the token."""
 
     allowed_indexes_at_token: Annotated[
         Optional[List[str]], pydantic.Field(alias="allowedIndexesAtToken")
     ] = None
+    r"""Splunk indexes that the token can write to."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["enabled", "defaultDataset", "allowedIndexesAtToken"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1847,28 +1215,45 @@ class CreateInputSystemByPackSplunkHecMetadata(BaseModel):
         return m
 
 
-class CreateInputSystemByPackElasticsearchMetadataTypedDict(TypedDict):
+class CreateInputSystemByPackInputHTTPAuthTypeSecretConstraintElasticsearchMetadataTypedDict(
+    TypedDict
+):
+    r"""Elasticsearch metadata associated with the authentication token."""
+
     enabled: NotRequired[bool]
     r"""Elasticsearch"""
     default_dataset: NotRequired[str]
+    r"""Default Lake Dataset for Elasticsearch events received with the token."""
 
 
-class CreateInputSystemByPackElasticsearchMetadata(BaseModel):
+class CreateInputSystemByPackInputHTTPAuthTypeSecretConstraintElasticsearchMetadata(
+    BaseModel
+):
+    r"""Elasticsearch metadata associated with the authentication token."""
+
     enabled: Optional[bool] = None
     r"""Elasticsearch"""
 
     default_dataset: Annotated[
         Optional[str], pydantic.Field(alias="defaultDataset")
     ] = None
+    r"""Default Lake Dataset for Elasticsearch events received with the token."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["enabled", "defaultDataset"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1878,47 +1263,98 @@ class CreateInputSystemByPackElasticsearchMetadata(BaseModel):
         return m
 
 
-class CreateInputSystemByPackAuthTokensExtTypedDict(TypedDict):
-    token: str
+class CreateInputSystemByPackInputCriblLakeHTTPInputHTTPAuthTypeSecretConstraintTypedDict(
+    TypedDict
+):
+    auth_type: AuthenticationMethodOptionsAuthTokensExtItems
+    r"""Select Manual to enter an auth token directly, or select Secret to use a text secret to authenticate"""
+    token_secret: NotRequired[str]
+    r"""Select or create a stored text secret"""
+    token: NotRequired[str]
     r"""Token"""
     description: NotRequired[str]
+    r"""Optional description of the authentication token."""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
-    r"""Fields to add to events referencing this token"""
-    splunk_hec_metadata: NotRequired[CreateInputSystemByPackSplunkHecMetadataTypedDict]
-    elasticsearch_metadata: NotRequired[
-        CreateInputSystemByPackElasticsearchMetadataTypedDict
+    r"""Fields to add to events that reference the authentication token"""
+    splunk_hec_metadata: NotRequired[
+        CreateInputSystemByPackInputHTTPAuthTypeSecretConstraintSplunkHecMetadataTypedDict
     ]
+    r"""Splunk HEC metadata associated with the authentication token."""
+    elasticsearch_metadata: NotRequired[
+        CreateInputSystemByPackInputHTTPAuthTypeSecretConstraintElasticsearchMetadataTypedDict
+    ]
+    r"""Elasticsearch metadata associated with the authentication token."""
 
 
-class CreateInputSystemByPackAuthTokensExt(BaseModel):
-    token: str
+class CreateInputSystemByPackInputCriblLakeHTTPInputHTTPAuthTypeSecretConstraint(
+    BaseModel
+):
+    auth_type: Annotated[
+        AuthenticationMethodOptionsAuthTokensExtItems, pydantic.Field(alias="authType")
+    ]
+    r"""Select Manual to enter an auth token directly, or select Secret to use a text secret to authenticate"""
+
+    token_secret: Annotated[Optional[str], pydantic.Field(alias="tokenSecret")] = None
+    r"""Select or create a stored text secret"""
+
+    token: Optional[str] = None
     r"""Token"""
 
     description: Optional[str] = None
+    r"""Optional description of the authentication token."""
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
-    r"""Fields to add to events referencing this token"""
+    r"""Fields to add to events that reference the authentication token"""
 
     splunk_hec_metadata: Annotated[
-        Optional[CreateInputSystemByPackSplunkHecMetadata],
+        Optional[
+            CreateInputSystemByPackInputHTTPAuthTypeSecretConstraintSplunkHecMetadata
+        ],
         pydantic.Field(alias="splunkHecMetadata"),
     ] = None
+    r"""Splunk HEC metadata associated with the authentication token."""
 
     elasticsearch_metadata: Annotated[
-        Optional[CreateInputSystemByPackElasticsearchMetadata],
+        Optional[
+            CreateInputSystemByPackInputHTTPAuthTypeSecretConstraintElasticsearchMetadata
+        ],
         pydantic.Field(alias="elasticsearchMetadata"),
     ] = None
+    r"""Elasticsearch metadata associated with the authentication token."""
+
+    @field_serializer("auth_type")
+    def serialize_auth_type(self, value):
+        if isinstance(value, str):
+            try:
+                return models.AuthenticationMethodOptionsAuthTokensExtItems(value)
+            except ValueError:
+                return value
+        return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
-            ["description", "metadata", "splunkHecMetadata", "elasticsearchMetadata"]
+            [
+                "tokenSecret",
+                "token",
+                "description",
+                "metadata",
+                "splunkHecMetadata",
+                "elasticsearchMetadata",
+            ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1926,11 +1362,230 @@ class CreateInputSystemByPackAuthTokensExt(BaseModel):
                     m[k] = val
 
         return m
+
+
+class CreateInputSystemByPackInputHTTPAuthTokensExtItemsTypeSplunkHecMetadataTypedDict(
+    TypedDict
+):
+    r"""Splunk HEC metadata associated with the authentication token."""
+
+    enabled: NotRequired[bool]
+    r"""When enabled, the token value is available on events as __hecToken"""
+    default_dataset: NotRequired[str]
+    r"""Default Lake Dataset for events received with the token."""
+    allowed_indexes_at_token: NotRequired[List[str]]
+    r"""Splunk indexes that the token can write to."""
+
+
+class CreateInputSystemByPackInputHTTPAuthTokensExtItemsTypeSplunkHecMetadata(
+    BaseModel
+):
+    r"""Splunk HEC metadata associated with the authentication token."""
+
+    enabled: Optional[bool] = None
+    r"""When enabled, the token value is available on events as __hecToken"""
+
+    default_dataset: Annotated[
+        Optional[str], pydantic.Field(alias="defaultDataset")
+    ] = None
+    r"""Default Lake Dataset for events received with the token."""
+
+    allowed_indexes_at_token: Annotated[
+        Optional[List[str]], pydantic.Field(alias="allowedIndexesAtToken")
+    ] = None
+    r"""Splunk indexes that the token can write to."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["enabled", "defaultDataset", "allowedIndexesAtToken"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+class CreateInputSystemByPackInputHTTPAuthTokensExtItemsTypeElasticsearchMetadataTypedDict(
+    TypedDict
+):
+    r"""Elasticsearch metadata associated with the authentication token."""
+
+    enabled: NotRequired[bool]
+    r"""Elasticsearch"""
+    default_dataset: NotRequired[str]
+    r"""Default Lake Dataset for Elasticsearch events received with the token."""
+
+
+class CreateInputSystemByPackInputHTTPAuthTokensExtItemsTypeElasticsearchMetadata(
+    BaseModel
+):
+    r"""Elasticsearch metadata associated with the authentication token."""
+
+    enabled: Optional[bool] = None
+    r"""Elasticsearch"""
+
+    default_dataset: Annotated[
+        Optional[str], pydantic.Field(alias="defaultDataset")
+    ] = None
+    r"""Default Lake Dataset for Elasticsearch events received with the token."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["enabled", "defaultDataset"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+class CreateInputSystemByPackInputHTTPAuthTokensExtItemsTypeTypedDict(TypedDict):
+    token: str
+    r"""Token"""
+    auth_type: NotRequired[AuthenticationMethodOptionsAuthTokensExtItems]
+    r"""Select Manual to enter an auth token directly, or select Secret to use a text secret to authenticate"""
+    token_secret: NotRequired[str]
+    r"""Select or create a stored text secret"""
+    description: NotRequired[str]
+    r"""Optional description of the authentication token."""
+    metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
+    r"""Fields to add to events that reference the authentication token"""
+    splunk_hec_metadata: NotRequired[
+        CreateInputSystemByPackInputHTTPAuthTokensExtItemsTypeSplunkHecMetadataTypedDict
+    ]
+    r"""Splunk HEC metadata associated with the authentication token."""
+    elasticsearch_metadata: NotRequired[
+        CreateInputSystemByPackInputHTTPAuthTokensExtItemsTypeElasticsearchMetadataTypedDict
+    ]
+    r"""Elasticsearch metadata associated with the authentication token."""
+
+
+class CreateInputSystemByPackInputHTTPAuthTokensExtItemsType(BaseModel):
+    token: str
+    r"""Token"""
+
+    auth_type: Annotated[
+        Optional[AuthenticationMethodOptionsAuthTokensExtItems],
+        pydantic.Field(alias="authType"),
+    ] = None
+    r"""Select Manual to enter an auth token directly, or select Secret to use a text secret to authenticate"""
+
+    token_secret: Annotated[Optional[str], pydantic.Field(alias="tokenSecret")] = None
+    r"""Select or create a stored text secret"""
+
+    description: Optional[str] = None
+    r"""Optional description of the authentication token."""
+
+    metadata: Optional[List[MetadataConfInputCollection]] = None
+    r"""Fields to add to events that reference the authentication token"""
+
+    splunk_hec_metadata: Annotated[
+        Optional[
+            CreateInputSystemByPackInputHTTPAuthTokensExtItemsTypeSplunkHecMetadata
+        ],
+        pydantic.Field(alias="splunkHecMetadata"),
+    ] = None
+    r"""Splunk HEC metadata associated with the authentication token."""
+
+    elasticsearch_metadata: Annotated[
+        Optional[
+            CreateInputSystemByPackInputHTTPAuthTokensExtItemsTypeElasticsearchMetadata
+        ],
+        pydantic.Field(alias="elasticsearchMetadata"),
+    ] = None
+    r"""Elasticsearch metadata associated with the authentication token."""
+
+    @field_serializer("auth_type")
+    def serialize_auth_type(self, value):
+        if isinstance(value, str):
+            try:
+                return models.AuthenticationMethodOptionsAuthTokensExtItems(value)
+            except ValueError:
+                return value
+        return value
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(
+            [
+                "authType",
+                "tokenSecret",
+                "description",
+                "metadata",
+                "splunkHecMetadata",
+                "elasticsearchMetadata",
+            ]
+        )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+CreateInputSystemByPackInputCriblLakeHTTPAuthTokensExtTypedDict = TypeAliasType(
+    "CreateInputSystemByPackInputCriblLakeHTTPAuthTokensExtTypedDict",
+    Union[
+        CreateInputSystemByPackInputHTTPAuthTokensExtItemsTypeTypedDict,
+        CreateInputSystemByPackInputCriblLakeHTTPInputHTTPAuthTypeSecretConstraintTypedDict,
+    ],
+)
+
+
+CreateInputSystemByPackInputCriblLakeHTTPAuthTokensExt = TypeAliasType(
+    "CreateInputSystemByPackInputCriblLakeHTTPAuthTokensExt",
+    Union[
+        CreateInputSystemByPackInputHTTPAuthTokensExtItemsType,
+        CreateInputSystemByPackInputCriblLakeHTTPInputHTTPAuthTypeSecretConstraint,
+    ],
+)
 
 
 class CreateInputSystemByPackInputCriblLakeHTTPTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputCriblLakeHTTPType
     r"""Source type identifier."""
     host: str
@@ -1952,6 +1607,7 @@ class CreateInputSystemByPackInputCriblLakeHTTPTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     auth_tokens: NotRequired[List[str]]
     r"""Shared secrets to be provided by any client (Authorization: <token>). If empty, unauthorized access is permitted."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
@@ -1963,7 +1619,7 @@ class CreateInputSystemByPackInputCriblLakeHTTPTypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -1988,10 +1644,14 @@ class CreateInputSystemByPackInputCriblLakeHTTPTypedDict(TypedDict):
     r"""Enable Splunk HEC acknowledgements"""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
-    auth_tokens_ext: NotRequired[List[CreateInputSystemByPackAuthTokensExtTypedDict]]
+    auth_tokens_ext: NotRequired[
+        List[CreateInputSystemByPackInputCriblLakeHTTPAuthTokensExtTypedDict]
+    ]
     r"""Auth tokens"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -2012,7 +1672,7 @@ class CreateInputSystemByPackInputCriblLakeHTTPTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputCriblLakeHTTP(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputCriblLakeHTTPType
     r"""Source type identifier."""
@@ -2047,6 +1707,7 @@ class CreateInputSystemByPackInputCriblLakeHTTP(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     auth_tokens: Annotated[Optional[List[str]], pydantic.Field(alias="authTokens")] = (
         None
@@ -2074,7 +1735,7 @@ class CreateInputSystemByPackInputCriblLakeHTTP(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -2131,13 +1792,18 @@ class CreateInputSystemByPackInputCriblLakeHTTP(BaseModel):
     r"""Fields to add to events from this input"""
 
     auth_tokens_ext: Annotated[
-        Optional[List[CreateInputSystemByPackAuthTokensExt]],
+        Optional[List[CreateInputSystemByPackInputCriblLakeHTTPAuthTokensExt]],
         pydantic.Field(alias="authTokensExt"),
     ] = None
     r"""Auth tokens"""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
+
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -2180,6 +1846,9 @@ class CreateInputSystemByPackInputCriblLakeHTTP(BaseModel):
     r"""Binds 'splunkHecAPI' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'splunkHecAPI' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -2211,6 +1880,7 @@ class CreateInputSystemByPackInputCriblLakeHTTP(BaseModel):
                 "metadata",
                 "authTokensExt",
                 "description",
+                "captureHeadersField",
                 "__template_environment",
                 "__template_streamtags",
                 "__template_host",
@@ -2221,11 +1891,15 @@ class CreateInputSystemByPackInputCriblLakeHTTP(BaseModel):
                 "__template_splunkHecAPI",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -2243,7 +1917,7 @@ class CreateInputSystemByPackInputCriblHTTPType(str, Enum):
 
 class CreateInputSystemByPackInputCriblHTTPTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputCriblHTTPType
     r"""Source type identifier."""
     host: str
@@ -2265,6 +1939,7 @@ class CreateInputSystemByPackInputCriblHTTPTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     auth_tokens: NotRequired[List[AuthTokenConfInputCriblTCPTypedDict]]
     r"""Shared secrets to be used by connected environments to authorize connections. These tokens should be installed in Cribl HTTP destinations in connected environments."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
@@ -2276,7 +1951,7 @@ class CreateInputSystemByPackInputCriblHTTPTypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -2295,6 +1970,8 @@ class CreateInputSystemByPackInputCriblHTTPTypedDict(TypedDict):
     r"""Fields to add to events from this input"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -2307,7 +1984,7 @@ class CreateInputSystemByPackInputCriblHTTPTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputCriblHTTP(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputCriblHTTPType
     r"""Source type identifier."""
@@ -2342,6 +2019,7 @@ class CreateInputSystemByPackInputCriblHTTP(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     auth_tokens: Annotated[
         Optional[List[AuthTokenConfInputCriblTCP]], pydantic.Field(alias="authTokens")
@@ -2369,7 +2047,7 @@ class CreateInputSystemByPackInputCriblHTTP(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -2412,6 +2090,11 @@ class CreateInputSystemByPackInputCriblHTTP(BaseModel):
     description: Optional[str] = None
     r"""Optional description for this configuration."""
 
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
+
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
     ] = None
@@ -2433,6 +2116,9 @@ class CreateInputSystemByPackInputCriblHTTP(BaseModel):
     r"""Binds 'port' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'port' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -2459,17 +2145,22 @@ class CreateInputSystemByPackInputCriblHTTP(BaseModel):
                 "ipDenylistRegex",
                 "metadata",
                 "description",
+                "captureHeadersField",
                 "__template_environment",
                 "__template_streamtags",
                 "__template_host",
                 "__template_port",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -2481,7 +2172,7 @@ class CreateInputSystemByPackInputCriblHTTP(BaseModel):
 
 class CreateInputSystemByPackInputCriblTCPTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: TypeOptionsCribltcp
     r"""Connector type identifier."""
     host: str
@@ -2503,6 +2194,7 @@ class CreateInputSystemByPackInputCriblTCPTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     max_active_cxn: NotRequired[float]
@@ -2535,7 +2227,7 @@ class CreateInputSystemByPackInputCriblTCPTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputCriblTCP(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: TypeOptionsCribltcp
     r"""Connector type identifier."""
@@ -2570,6 +2262,7 @@ class CreateInputSystemByPackInputCriblTCP(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -2636,6 +2329,9 @@ class CreateInputSystemByPackInputCriblTCP(BaseModel):
     r"""Binds 'port' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'port' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -2663,11 +2359,15 @@ class CreateInputSystemByPackInputCriblTCP(BaseModel):
                 "__template_port",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -2685,7 +2385,7 @@ class CreateInputSystemByPackInputCriblType(str, Enum):
 
 class CreateInputSystemByPackInputCriblTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputCriblType
     r"""Connector type identifier."""
     disabled: NotRequired[bool]
@@ -2703,7 +2403,9 @@ class CreateInputSystemByPackInputCriblTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     filter_: NotRequired[str]
+    r"""Filter expression used to select internal Cribl log events."""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     description: NotRequired[str]
@@ -2716,7 +2418,7 @@ class CreateInputSystemByPackInputCriblTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputCribl(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputCriblType
     r"""Connector type identifier."""
@@ -2745,8 +2447,10 @@ class CreateInputSystemByPackInputCribl(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     filter_: Annotated[Optional[str], pydantic.Field(alias="filter")] = None
+    r"""Filter expression used to select internal Cribl log events."""
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
@@ -2765,6 +2469,9 @@ class CreateInputSystemByPackInputCribl(BaseModel):
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -2783,11 +2490,15 @@ class CreateInputSystemByPackInputCribl(BaseModel):
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -2799,7 +2510,7 @@ class CreateInputSystemByPackInputCribl(BaseModel):
 
 class CreateInputSystemByPackInputGooglePubsubTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: TypeOptionsGooglepubsub
     r"""Connector type identifier."""
     topic_name: str
@@ -2821,6 +2532,7 @@ class CreateInputSystemByPackInputGooglePubsubTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     monitor_subscription: NotRequired[bool]
     r"""Use when the subscription is not created by this Source and topic is not known"""
     create_topic: NotRequired[bool]
@@ -2843,6 +2555,10 @@ class CreateInputSystemByPackInputGooglePubsubTypedDict(TypedDict):
     r"""Pull request timeout, in milliseconds"""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
+    auto_parse: NotRequired[bool]
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+    event_discovery: NotRequired[EventTypeDiscoveryTypeTypedDict]
+    r"""Event type discovery settings for this Source"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
     ordered_delivery: NotRequired[bool]
@@ -2861,7 +2577,7 @@ class CreateInputSystemByPackInputGooglePubsubTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputGooglePubsub(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: TypeOptionsGooglepubsub
     r"""Connector type identifier."""
@@ -2896,6 +2612,7 @@ class CreateInputSystemByPackInputGooglePubsub(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     monitor_subscription: Annotated[
         Optional[bool], pydantic.Field(alias="monitorSubscription")
@@ -2941,6 +2658,14 @@ class CreateInputSystemByPackInputGooglePubsub(BaseModel):
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
 
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+
+    event_discovery: Annotated[
+        Optional[EventTypeDiscoveryType], pydantic.Field(alias="eventDiscovery")
+    ] = None
+    r"""Event type discovery settings for this Source"""
+
     description: Optional[str] = None
     r"""Optional description for this configuration."""
 
@@ -2984,6 +2709,9 @@ class CreateInputSystemByPackInputGooglePubsub(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -3006,6 +2734,8 @@ class CreateInputSystemByPackInputGooglePubsub(BaseModel):
                 "concurrency",
                 "requestTimeout",
                 "metadata",
+                "autoParse",
+                "eventDiscovery",
                 "description",
                 "orderedDelivery",
                 "__template_environment",
@@ -3015,11 +2745,15 @@ class CreateInputSystemByPackInputGooglePubsub(BaseModel):
                 "__template_region",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -3037,7 +2771,7 @@ class CreateInputSystemByPackInputFirehoseType(str, Enum):
 
 class CreateInputSystemByPackInputFirehoseTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputFirehoseType
     r"""Source type identifier."""
     host: str
@@ -3059,8 +2793,9 @@ class CreateInputSystemByPackInputFirehoseTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     auth_tokens: NotRequired[List[str]]
-    r"""Shared secrets to be provided by any client (Authorization: <token>). If empty, unauthorized access is permitted."""
+    r"""Shared secrets to be provided by any client (x-amz-firehose-access-key: <token>). If empty, unauthorized access is permitted."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     max_active_req: NotRequired[float]
@@ -3070,7 +2805,7 @@ class CreateInputSystemByPackInputFirehoseTypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -3089,6 +2824,8 @@ class CreateInputSystemByPackInputFirehoseTypedDict(TypedDict):
     r"""Fields to add to events from this input"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -3103,7 +2840,7 @@ class CreateInputSystemByPackInputFirehoseTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputFirehose(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputFirehoseType
     r"""Source type identifier."""
@@ -3138,11 +2875,12 @@ class CreateInputSystemByPackInputFirehose(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     auth_tokens: Annotated[Optional[List[str]], pydantic.Field(alias="authTokens")] = (
         None
     )
-    r"""Shared secrets to be provided by any client (Authorization: <token>). If empty, unauthorized access is permitted."""
+    r"""Shared secrets to be provided by any client (x-amz-firehose-access-key: <token>). If empty, unauthorized access is permitted."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -3165,7 +2903,7 @@ class CreateInputSystemByPackInputFirehose(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -3208,6 +2946,11 @@ class CreateInputSystemByPackInputFirehose(BaseModel):
     description: Optional[str] = None
     r"""Optional description for this configuration."""
 
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
+
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
     ] = None
@@ -3234,6 +2977,9 @@ class CreateInputSystemByPackInputFirehose(BaseModel):
     r"""Binds 'authTokens' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'authTokens' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -3260,6 +3006,7 @@ class CreateInputSystemByPackInputFirehose(BaseModel):
                 "ipDenylistRegex",
                 "metadata",
                 "description",
+                "captureHeadersField",
                 "__template_environment",
                 "__template_streamtags",
                 "__template_host",
@@ -3267,11 +3014,15 @@ class CreateInputSystemByPackInputFirehose(BaseModel):
                 "__template_authTokens",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -3296,7 +3047,7 @@ class CreateInputSystemByPackScheduleType(str, Enum, metaclass=utils.OpenEnumMet
 
 class CreateInputSystemByPackInputExecTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputExecType
     r"""Connector type identifier."""
     command: str
@@ -3316,6 +3067,7 @@ class CreateInputSystemByPackInputExecTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     script: NotRequired[str]
     r"""Optional script content to pipe into the command's stdin. The stdin stream is closed after the script is written."""
     retries: NotRequired[float]
@@ -3328,6 +3080,10 @@ class CreateInputSystemByPackInputExecTypedDict(TypedDict):
     r"""How long (in milliseconds) the Event Breaker will wait for new data to be sent to a specific channel before flushing the data stream out, as is, to the Pipelines"""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
+    auto_parse: NotRequired[bool]
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+    event_discovery: NotRequired[EventTypeDiscoveryTypeTypedDict]
+    r"""Event type discovery settings for this Source"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
     interval: NotRequired[float]
@@ -3342,7 +3098,7 @@ class CreateInputSystemByPackInputExecTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputExec(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputExecType
     r"""Connector type identifier."""
@@ -3374,6 +3130,7 @@ class CreateInputSystemByPackInputExec(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     script: Optional[str] = None
     r"""Optional script content to pipe into the command's stdin. The stdin stream is closed after the script is written."""
@@ -3399,6 +3156,14 @@ class CreateInputSystemByPackInputExec(BaseModel):
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
+
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+
+    event_discovery: Annotated[
+        Optional[EventTypeDiscoveryType], pydantic.Field(alias="eventDiscovery")
+    ] = None
+    r"""Event type discovery settings for this Source"""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
@@ -3429,6 +3194,9 @@ class CreateInputSystemByPackInputExec(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -3446,6 +3214,8 @@ class CreateInputSystemByPackInputExec(BaseModel):
                 "breakerRulesets",
                 "staleChannelFlushMs",
                 "metadata",
+                "autoParse",
+                "eventDiscovery",
                 "description",
                 "interval",
                 "cronSchedule",
@@ -3453,11 +3223,15 @@ class CreateInputSystemByPackInputExec(BaseModel):
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -3485,6 +3259,8 @@ class CreateInputSystemByPackAuthenticationMechanism(
 
 
 class CreateInputSystemByPackCertificateTypedDict(TypedDict):
+    r"""Certificate credentials for OAuth authentication."""
+
     certificate_name: str
     r"""The certificate you registered as credentials for your app in the Azure portal"""
     cert_path: str
@@ -3496,6 +3272,8 @@ class CreateInputSystemByPackCertificateTypedDict(TypedDict):
 
 
 class CreateInputSystemByPackCertificate(BaseModel):
+    r"""Certificate credentials for OAuth authentication."""
+
     certificate_name: Annotated[str, pydantic.Field(alias="certificateName")]
     r"""The certificate you registered as credentials for your app in the Azure portal"""
 
@@ -3509,13 +3287,20 @@ class CreateInputSystemByPackCertificate(BaseModel):
     r"""Passphrase to use to decrypt private key"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["passphrase"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -3526,6 +3311,8 @@ class CreateInputSystemByPackCertificate(BaseModel):
 
 
 class CreateInputSystemByPackAuthTypedDict(TypedDict):
+    r"""Authentication settings for the Event Hubs AMQP connection."""
+
     mechanism: CreateInputSystemByPackAuthenticationMechanism
     r"""Authentication mechanism"""
     text_secret: NotRequired[str]
@@ -3535,6 +3322,7 @@ class CreateInputSystemByPackAuthTypedDict(TypedDict):
     client_text_secret: NotRequired[str]
     r"""Select or create a stored text secret"""
     certificate: NotRequired[CreateInputSystemByPackCertificateTypedDict]
+    r"""Certificate credentials for OAuth authentication."""
     oauth_endpoint: NotRequired[MicrosoftEntraIDAuthenticationEndpointOptionsSasl]
     r"""Endpoint used to acquire authentication tokens from Azure"""
     client_id: NotRequired[str]
@@ -3554,6 +3342,8 @@ class CreateInputSystemByPackAuthTypedDict(TypedDict):
 
 
 class CreateInputSystemByPackAuth(BaseModel):
+    r"""Authentication settings for the Event Hubs AMQP connection."""
+
     mechanism: CreateInputSystemByPackAuthenticationMechanism
     r"""Authentication mechanism"""
 
@@ -3572,6 +3362,7 @@ class CreateInputSystemByPackAuth(BaseModel):
     r"""Select or create a stored text secret"""
 
     certificate: Optional[CreateInputSystemByPackCertificate] = None
+    r"""Certificate credentials for OAuth authentication."""
 
     oauth_endpoint: Annotated[
         Optional[MicrosoftEntraIDAuthenticationEndpointOptionsSasl],
@@ -3638,6 +3429,9 @@ class CreateInputSystemByPackAuth(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -3655,11 +3449,15 @@ class CreateInputSystemByPackAuth(BaseModel):
                 "__template_fullyQualifiedNamespace",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -3691,6 +3489,7 @@ class CreateInputSystemByPackAzureBlobStorageTypedDict(TypedDict):
     client_text_secret: NotRequired[str]
     r"""Select or create a stored text secret"""
     certificate: NotRequired[CertificateTypeTypedDict]
+    r"""Certificate credentials for the Azure service principal."""
     template_storage_account_name: NotRequired[str]
     r"""Binds 'storageAccountName' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'storageAccountName' at runtime."""
     template_tenant_id: NotRequired[str]
@@ -3741,6 +3540,7 @@ class CreateInputSystemByPackAzureBlobStorage(BaseModel):
     r"""Select or create a stored text secret"""
 
     certificate: Optional[CertificateType] = None
+    r"""Certificate credentials for the Azure service principal."""
 
     template_storage_account_name: Annotated[
         Optional[str], pydantic.Field(alias="__template_storageAccountName")
@@ -3776,6 +3576,9 @@ class CreateInputSystemByPackAzureBlobStorage(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -3794,11 +3597,15 @@ class CreateInputSystemByPackAzureBlobStorage(BaseModel):
                 "__template_azureCloud",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -3808,12 +3615,16 @@ class CreateInputSystemByPackAzureBlobStorage(BaseModel):
         return m
 
 
-class CreateInputSystemByPackCheckpointingTypedDict(TypedDict):
+class CreateInputSystemByPackInputEventhubAmqpCheckpointingTypedDict(TypedDict):
+    r"""Azure Blob Storage settings used to persist Event Hubs checkpoints."""
+
     blob_store: CreateInputSystemByPackAzureBlobStorageTypedDict
     r"""Azure Blob Storage"""
 
 
-class CreateInputSystemByPackCheckpointing(BaseModel):
+class CreateInputSystemByPackInputEventhubAmqpCheckpointing(BaseModel):
+    r"""Azure Blob Storage settings used to persist Event Hubs checkpoints."""
+
     blob_store: Annotated[
         CreateInputSystemByPackAzureBlobStorage, pydantic.Field(alias="blobStore")
     ]
@@ -3822,12 +3633,13 @@ class CreateInputSystemByPackCheckpointing(BaseModel):
 
 class CreateInputSystemByPackInputEventhubAmqpTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputEventhubAmqpType
     r"""Connector type identifier."""
     consumer_group: str
     r"""The consumer group this instance belongs to. Default is '$Default'."""
-    checkpointing: CreateInputSystemByPackCheckpointingTypedDict
+    checkpointing: CreateInputSystemByPackInputEventhubAmqpCheckpointingTypedDict
+    r"""Azure Blob Storage settings used to persist Event Hubs checkpoints."""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -3843,9 +3655,11 @@ class CreateInputSystemByPackInputEventhubAmqpTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     event_hub_name: NotRequired[str]
     r"""The name of the Event Hub to consume from"""
     auth: NotRequired[CreateInputSystemByPackAuthTypedDict]
+    r"""Authentication settings for the Event Hubs AMQP connection."""
     from_beginning: NotRequired[bool]
     r"""Start reading from earliest available data; relevant only during initial subscription"""
     max_batch_size: NotRequired[int]
@@ -3870,6 +3684,10 @@ class CreateInputSystemByPackInputEventhubAmqpTypedDict(TypedDict):
     r"""Maximum time to wait for a connection to complete"""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
+    auto_parse: NotRequired[bool]
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+    event_discovery: NotRequired[EventTypeDiscoveryTypeTypedDict]
+    r"""Event type discovery settings for this Source"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
     template_environment: NotRequired[str]
@@ -3880,7 +3698,7 @@ class CreateInputSystemByPackInputEventhubAmqpTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputEventhubAmqp(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputEventhubAmqpType
     r"""Connector type identifier."""
@@ -3888,7 +3706,8 @@ class CreateInputSystemByPackInputEventhubAmqp(BaseModel):
     consumer_group: Annotated[str, pydantic.Field(alias="consumerGroup")]
     r"""The consumer group this instance belongs to. Default is '$Default'."""
 
-    checkpointing: CreateInputSystemByPackCheckpointing
+    checkpointing: CreateInputSystemByPackInputEventhubAmqpCheckpointing
+    r"""Azure Blob Storage settings used to persist Event Hubs checkpoints."""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -3914,6 +3733,7 @@ class CreateInputSystemByPackInputEventhubAmqp(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     event_hub_name: Annotated[Optional[str], pydantic.Field(alias="eventHubName")] = (
         None
@@ -3921,6 +3741,7 @@ class CreateInputSystemByPackInputEventhubAmqp(BaseModel):
     r"""The name of the Event Hub to consume from"""
 
     auth: Optional[CreateInputSystemByPackAuth] = None
+    r"""Authentication settings for the Event Hubs AMQP connection."""
 
     from_beginning: Annotated[Optional[bool], pydantic.Field(alias="fromBeginning")] = (
         None
@@ -3974,6 +3795,14 @@ class CreateInputSystemByPackInputEventhubAmqp(BaseModel):
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
 
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+
+    event_discovery: Annotated[
+        Optional[EventTypeDiscoveryType], pydantic.Field(alias="eventDiscovery")
+    ] = None
+    r"""Event type discovery settings for this Source"""
+
     description: Optional[str] = None
     r"""Optional description for this configuration."""
 
@@ -3988,6 +3817,9 @@ class CreateInputSystemByPackInputEventhubAmqp(BaseModel):
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -4013,16 +3845,22 @@ class CreateInputSystemByPackInputEventhubAmqp(BaseModel):
                 "connectionMaxBackoff",
                 "connectionTimeoutInMs",
                 "metadata",
+                "autoParse",
+                "eventDiscovery",
                 "description",
                 "__template_environment",
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -4040,13 +3878,13 @@ class CreateInputSystemByPackInputEventhubType(str, Enum):
 
 class CreateInputSystemByPackInputEventhubTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputEventhubType
     r"""Connector type identifier."""
     brokers: List[str]
     r"""List of Event Hubs Kafka brokers to connect to (example: yourdomain.servicebus.windows.net:9093). The hostname can be found in the host portion of the primary or secondary connection string in Shared Access Policies."""
     topics: List[str]
-    r"""The name of the Event Hub (Kafka topic) to subscribe to. Warning: To optimize performance, Cribl suggests subscribing each Event Hubs Source to only a single topic."""
+    r"""The name of the Event Hub (Kafka topic) to subscribe to. Warning: Multiple entries are supported, but will degrade throughput. To optimize performance, Cribl suggests subscribing each Event Hubs Source to only a single topic."""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -4062,6 +3900,7 @@ class CreateInputSystemByPackInputEventhubTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     group_id: NotRequired[str]
     r"""The consumer group this instance belongs to. Default is 'Cribl'."""
     from_beginning: NotRequired[bool]
@@ -4112,6 +3951,10 @@ class CreateInputSystemByPackInputEventhubTypedDict(TypedDict):
     r"""Minimize duplicate events by starting only one consumer for each topic partition"""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
+    auto_parse: NotRequired[bool]
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+    event_discovery: NotRequired[EventTypeDiscoveryTypeTypedDict]
+    r"""Event type discovery settings for this Source"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
     template_environment: NotRequired[str]
@@ -4128,7 +3971,7 @@ class CreateInputSystemByPackInputEventhubTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputEventhub(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputEventhubType
     r"""Connector type identifier."""
@@ -4137,7 +3980,7 @@ class CreateInputSystemByPackInputEventhub(BaseModel):
     r"""List of Event Hubs Kafka brokers to connect to (example: yourdomain.servicebus.windows.net:9093). The hostname can be found in the host portion of the primary or secondary connection string in Shared Access Policies."""
 
     topics: List[str]
-    r"""The name of the Event Hub (Kafka topic) to subscribe to. Warning: To optimize performance, Cribl suggests subscribing each Event Hubs Source to only a single topic."""
+    r"""The name of the Event Hub (Kafka topic) to subscribe to. Warning: Multiple entries are supported, but will degrade throughput. To optimize performance, Cribl suggests subscribing each Event Hubs Source to only a single topic."""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -4163,6 +4006,7 @@ class CreateInputSystemByPackInputEventhub(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     group_id: Annotated[Optional[str], pydantic.Field(alias="groupId")] = None
     r"""The consumer group this instance belongs to. Default is 'Cribl'."""
@@ -4264,6 +4108,14 @@ class CreateInputSystemByPackInputEventhub(BaseModel):
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
 
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+
+    event_discovery: Annotated[
+        Optional[EventTypeDiscoveryType], pydantic.Field(alias="eventDiscovery")
+    ] = None
+    r"""Event type discovery settings for this Source"""
+
     description: Optional[str] = None
     r"""Optional description for this configuration."""
 
@@ -4293,6 +4145,9 @@ class CreateInputSystemByPackInputEventhub(BaseModel):
     r"""Binds 'groupId' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'groupId' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -4326,6 +4181,8 @@ class CreateInputSystemByPackInputEventhub(BaseModel):
                 "maxSocketErrors",
                 "minimizeDuplicates",
                 "metadata",
+                "autoParse",
+                "eventDiscovery",
                 "description",
                 "__template_environment",
                 "__template_streamtags",
@@ -4334,11 +4191,15 @@ class CreateInputSystemByPackInputEventhub(BaseModel):
                 "__template_groupId",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -4364,7 +4225,9 @@ class CreateInputSystemByPackInputMicrosoftGraphAuthenticationMethod(
     OAUTH_CERT = "oauthCert"
 
 
-class CreateInputSystemByPackSubscriptionPlan(str, Enum, metaclass=utils.OpenEnumMeta):
+class CreateInputSystemByPackInputMicrosoftGraphSubscriptionPlan(
+    str, Enum, metaclass=utils.OpenEnumMeta
+):
     r"""Microsoft 365 subscription plan for your organization, typically Microsoft 365 Enterprise"""
 
     # Microsoft 365 Enterprise
@@ -4381,7 +4244,7 @@ class CreateInputSystemByPackSubscriptionPlan(str, Enum, metaclass=utils.OpenEnu
 
 class CreateInputSystemByPackInputMicrosoftGraphTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputMicrosoftGraphType
     r"""Connector type identifier."""
     url: str
@@ -4403,6 +4266,7 @@ class CreateInputSystemByPackInputMicrosoftGraphTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     start_date: NotRequired[str]
     r"""Backward offset for the search range's head. (E.g.: -3h@h) Microsoft Graph data is delayed; this parameter (with Date range end) compensates for delay and gaps."""
     end_date: NotRequired[str]
@@ -4435,7 +4299,8 @@ class CreateInputSystemByPackInputMicrosoftGraphTypedDict(TypedDict):
     r"""Maximum number of times a task can be rescheduled"""
     log_level: NotRequired[LogLevelOptionsDebugError]
     r"""Log Level (verbosity) for collection runtime behavior."""
-    retry_rules: NotRequired[RetryRulesTypeCodesEnableHeaderTypedDict]
+    retry_rules: NotRequired[RetryRulesTypeFailedTypedDict]
+    r"""HTTP retry behavior for failed collection requests."""
     breaker_rulesets: NotRequired[List[str]]
     r"""A list of event-breaking rulesets that will be applied, in order, to the input data stream"""
     stale_channel_flush_ms: NotRequired[float]
@@ -4450,11 +4315,12 @@ class CreateInputSystemByPackInputMicrosoftGraphTypedDict(TypedDict):
     r"""client_id to pass in the OAuth request parameter."""
     resource: NotRequired[str]
     r"""Resource to pass in the OAuth request parameter."""
-    plan_type: NotRequired[CreateInputSystemByPackSubscriptionPlan]
+    plan_type: NotRequired[CreateInputSystemByPackInputMicrosoftGraphSubscriptionPlan]
     r"""Microsoft 365 subscription plan for your organization, typically Microsoft 365 Enterprise"""
     text_secret: NotRequired[str]
     r"""Select or create a secret that references your client_secret to pass in the OAuth request parameter."""
     cert_options: NotRequired[CertOptionsTypeTypedDict]
+    r"""Certificate credentials for Microsoft OAuth authentication."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -4473,7 +4339,7 @@ class CreateInputSystemByPackInputMicrosoftGraphTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputMicrosoftGraph(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputMicrosoftGraphType
     r"""Connector type identifier."""
@@ -4508,6 +4374,7 @@ class CreateInputSystemByPackInputMicrosoftGraph(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     start_date: Annotated[Optional[str], pydantic.Field(alias="startDate")] = None
     r"""Backward offset for the search range's head. (E.g.: -3h@h) Microsoft Graph data is delayed; this parameter (with Date range end) compensates for delay and gaps."""
@@ -4572,8 +4439,9 @@ class CreateInputSystemByPackInputMicrosoftGraph(BaseModel):
     r"""Log Level (verbosity) for collection runtime behavior."""
 
     retry_rules: Annotated[
-        Optional[RetryRulesTypeCodesEnableHeader], pydantic.Field(alias="retryRules")
+        Optional[RetryRulesTypeFailed], pydantic.Field(alias="retryRules")
     ] = None
+    r"""HTTP retry behavior for failed collection requests."""
 
     breaker_rulesets: Annotated[
         Optional[List[str]], pydantic.Field(alias="breakerRulesets")
@@ -4601,7 +4469,7 @@ class CreateInputSystemByPackInputMicrosoftGraph(BaseModel):
     r"""Resource to pass in the OAuth request parameter."""
 
     plan_type: Annotated[
-        Optional[CreateInputSystemByPackSubscriptionPlan],
+        Optional[CreateInputSystemByPackInputMicrosoftGraphSubscriptionPlan],
         pydantic.Field(alias="planType"),
     ] = None
     r"""Microsoft 365 subscription plan for your organization, typically Microsoft 365 Enterprise"""
@@ -4612,6 +4480,7 @@ class CreateInputSystemByPackInputMicrosoftGraph(BaseModel):
     cert_options: Annotated[
         Optional[CertOptionsType], pydantic.Field(alias="certOptions")
     ] = None
+    r"""Certificate credentials for Microsoft OAuth authentication."""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -4672,12 +4541,19 @@ class CreateInputSystemByPackInputMicrosoftGraph(BaseModel):
     def serialize_plan_type(self, value):
         if isinstance(value, str):
             try:
-                return models.CreateInputSystemByPackSubscriptionPlan(value)
+                return (
+                    models.CreateInputSystemByPackInputMicrosoftGraphSubscriptionPlan(
+                        value
+                    )
+                )
             except ValueError:
                 return value
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -4724,11 +4600,15 @@ class CreateInputSystemByPackInputMicrosoftGraph(BaseModel):
                 "__template_planType",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -4758,7 +4638,7 @@ class CreateInputSystemByPackInputOffice365MsgTraceAuthenticationMethod(
 
 class CreateInputSystemByPackInputOffice365MsgTraceTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputOffice365MsgTraceType
     r"""Connector type identifier."""
     url: str
@@ -4780,6 +4660,7 @@ class CreateInputSystemByPackInputOffice365MsgTraceTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     start_date: NotRequired[str]
     r"""Backward offset for the search range's head. (E.g.: -3h@h) Message Trace data is delayed; this parameter (with Date range end) compensates for delay and gaps."""
     end_date: NotRequired[str]
@@ -4810,7 +4691,8 @@ class CreateInputSystemByPackInputOffice365MsgTraceTypedDict(TypedDict):
     r"""Maximum number of times a task can be rescheduled"""
     log_level: NotRequired[LogLevelOptionsDebugError]
     r"""Log Level (verbosity) for collection runtime behavior."""
-    retry_rules: NotRequired[RetryRulesTypeCodesEnableHeaderTypedDict]
+    retry_rules: NotRequired[RetryRulesTypeFailedTypedDict]
+    r"""HTTP retry behavior for failed collection requests."""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
     username: NotRequired[str]
@@ -4832,6 +4714,7 @@ class CreateInputSystemByPackInputOffice365MsgTraceTypedDict(TypedDict):
     text_secret: NotRequired[str]
     r"""Select or create a secret that references your client_secret to pass in the OAuth request parameter."""
     cert_options: NotRequired[CertOptionsTypeTypedDict]
+    r"""Certificate credentials for Microsoft OAuth authentication."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -4850,7 +4733,7 @@ class CreateInputSystemByPackInputOffice365MsgTraceTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputOffice365MsgTrace(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputOffice365MsgTraceType
     r"""Connector type identifier."""
@@ -4885,6 +4768,7 @@ class CreateInputSystemByPackInputOffice365MsgTrace(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     start_date: Annotated[Optional[str], pydantic.Field(alias="startDate")] = None
     r"""Backward offset for the search range's head. (E.g.: -3h@h) Message Trace data is delayed; this parameter (with Date range end) compensates for delay and gaps."""
@@ -4946,8 +4830,9 @@ class CreateInputSystemByPackInputOffice365MsgTrace(BaseModel):
     r"""Log Level (verbosity) for collection runtime behavior."""
 
     retry_rules: Annotated[
-        Optional[RetryRulesTypeCodesEnableHeader], pydantic.Field(alias="retryRules")
+        Optional[RetryRulesTypeFailed], pydantic.Field(alias="retryRules")
     ] = None
+    r"""HTTP retry behavior for failed collection requests."""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
@@ -4986,6 +4871,7 @@ class CreateInputSystemByPackInputOffice365MsgTrace(BaseModel):
     cert_options: Annotated[
         Optional[CertOptionsType], pydantic.Field(alias="certOptions")
     ] = None
+    r"""Certificate credentials for Microsoft OAuth authentication."""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -5052,6 +4938,9 @@ class CreateInputSystemByPackInputOffice365MsgTrace(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -5098,11 +4987,15 @@ class CreateInputSystemByPackInputOffice365MsgTrace(BaseModel):
                 "__template_planType",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -5159,15 +5052,22 @@ class CreateInputSystemByPackInputOffice365ServiceContentConfig(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             ["contentType", "description", "interval", "logLevel", "enabled"]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -5179,7 +5079,7 @@ class CreateInputSystemByPackInputOffice365ServiceContentConfig(BaseModel):
 
 class CreateInputSystemByPackInputOffice365ServiceTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputOffice365ServiceType
     r"""Connector type identifier."""
     tenant_id: str
@@ -5201,10 +5101,13 @@ class CreateInputSystemByPackInputOffice365ServiceTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     plan_type: NotRequired[SubscriptionPlanOptions]
     r"""Microsoft 365 subscription plan for your organization, typically Microsoft 365 Enterprise"""
     timeout: NotRequired[float]
     r"""HTTP request inactivity timeout, use 0 to disable"""
+    reject_unauthorized: NotRequired[bool]
+    r"""Reject certificates that cannot be verified against a valid CA (such as self-signed certificates)"""
     keep_alive_time: NotRequired[float]
     r"""How often workers should check in with the scheduler to keep job subscription alive"""
     job_timeout: NotRequired[str]
@@ -5221,7 +5124,8 @@ class CreateInputSystemByPackInputOffice365ServiceTypedDict(TypedDict):
         List[CreateInputSystemByPackInputOffice365ServiceContentConfigTypedDict]
     ]
     r"""Enable Microsoft 365 Service Communication API content types and polling intervals. Polling intervals are used to set up search date range and cron schedule, e.g.: */${interval} * * * *. Because of this, intervals entered for current and historical status must be evenly divisible by 60 to give a predictable schedule."""
-    retry_rules: NotRequired[RetryRulesTypeCodesEnableHeaderTypedDict]
+    retry_rules: NotRequired[RetryRulesTypeFailedTypedDict]
+    r"""HTTP retry behavior for failed collection requests."""
     auth_type: NotRequired[AuthenticationMethodOptionsManualSecret]
     r"""Enter client secret directly, or select a stored secret"""
     description: NotRequired[str]
@@ -5246,7 +5150,7 @@ class CreateInputSystemByPackInputOffice365ServiceTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputOffice365Service(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputOffice365ServiceType
     r"""Connector type identifier."""
@@ -5281,6 +5185,7 @@ class CreateInputSystemByPackInputOffice365Service(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     plan_type: Annotated[
         Optional[SubscriptionPlanOptions], pydantic.Field(alias="planType")
@@ -5289,6 +5194,11 @@ class CreateInputSystemByPackInputOffice365Service(BaseModel):
 
     timeout: Optional[float] = None
     r"""HTTP request inactivity timeout, use 0 to disable"""
+
+    reject_unauthorized: Annotated[
+        Optional[bool], pydantic.Field(alias="rejectUnauthorized")
+    ] = None
+    r"""Reject certificates that cannot be verified against a valid CA (such as self-signed certificates)"""
 
     keep_alive_time: Annotated[
         Optional[float], pydantic.Field(alias="keepAliveTime")
@@ -5321,8 +5231,9 @@ class CreateInputSystemByPackInputOffice365Service(BaseModel):
     r"""Enable Microsoft 365 Service Communication API content types and polling intervals. Polling intervals are used to set up search date range and cron schedule, e.g.: */${interval} * * * *. Because of this, intervals entered for current and historical status must be evenly divisible by 60 to give a predictable schedule."""
 
     retry_rules: Annotated[
-        Optional[RetryRulesTypeCodesEnableHeader], pydantic.Field(alias="retryRules")
+        Optional[RetryRulesTypeFailed], pydantic.Field(alias="retryRules")
     ] = None
+    r"""HTTP retry behavior for failed collection requests."""
 
     auth_type: Annotated[
         Optional[AuthenticationMethodOptionsManualSecret],
@@ -5388,6 +5299,9 @@ class CreateInputSystemByPackInputOffice365Service(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -5401,6 +5315,7 @@ class CreateInputSystemByPackInputOffice365Service(BaseModel):
                 "pq",
                 "planType",
                 "timeout",
+                "rejectUnauthorized",
                 "keepAliveTime",
                 "jobTimeout",
                 "maxMissedKeepAlives",
@@ -5421,11 +5336,15 @@ class CreateInputSystemByPackInputOffice365Service(BaseModel):
                 "__template_clientSecret",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -5482,15 +5401,22 @@ class CreateInputSystemByPackInputOffice365MgmtContentConfig(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             ["contentType", "description", "interval", "logLevel", "enabled"]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -5502,7 +5428,7 @@ class CreateInputSystemByPackInputOffice365MgmtContentConfig(BaseModel):
 
 class CreateInputSystemByPackInputOffice365MgmtTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputOffice365MgmtType
     r"""Connector type identifier."""
     plan_type: SubscriptionPlanOptions
@@ -5526,8 +5452,11 @@ class CreateInputSystemByPackInputOffice365MgmtTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     timeout: NotRequired[float]
     r"""HTTP request inactivity timeout, use 0 to disable"""
+    reject_unauthorized: NotRequired[bool]
+    r"""Reject certificates that cannot be verified against a valid CA (such as self-signed certificates)"""
     keep_alive_time: NotRequired[float]
     r"""How often workers should check in with the scheduler to keep job subscription alive"""
     job_timeout: NotRequired[str]
@@ -5548,7 +5477,8 @@ class CreateInputSystemByPackInputOffice365MgmtTypedDict(TypedDict):
     r"""Enable Microsoft 365 Management Activity API content types and polling intervals. Polling intervals are used to set up search date range and cron schedule, e.g.: */${interval} * * * *. Because of this, intervals entered must be evenly divisible by 60 to give a predictable schedule."""
     ingestion_lag: NotRequired[float]
     r"""Use this setting to account for ingestion lag. This is necessary because there can be a lag of 60 - 90 minutes (or longer) before Microsoft 365 events are available for retrieval."""
-    retry_rules: NotRequired[RetryRulesTypeCodesEnableHeaderTypedDict]
+    retry_rules: NotRequired[RetryRulesTypeFailedTypedDict]
+    r"""HTTP retry behavior for failed collection requests."""
     auth_type: NotRequired[AuthenticationMethodOptionsManualSecret]
     r"""Enter client secret directly, or select a stored secret"""
     description: NotRequired[str]
@@ -5575,7 +5505,7 @@ class CreateInputSystemByPackInputOffice365MgmtTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputOffice365Mgmt(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputOffice365MgmtType
     r"""Connector type identifier."""
@@ -5613,9 +5543,15 @@ class CreateInputSystemByPackInputOffice365Mgmt(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     timeout: Optional[float] = None
     r"""HTTP request inactivity timeout, use 0 to disable"""
+
+    reject_unauthorized: Annotated[
+        Optional[bool], pydantic.Field(alias="rejectUnauthorized")
+    ] = None
+    r"""Reject certificates that cannot be verified against a valid CA (such as self-signed certificates)"""
 
     keep_alive_time: Annotated[
         Optional[float], pydantic.Field(alias="keepAliveTime")
@@ -5658,8 +5594,9 @@ class CreateInputSystemByPackInputOffice365Mgmt(BaseModel):
     r"""Use this setting to account for ingestion lag. This is necessary because there can be a lag of 60 - 90 minutes (or longer) before Microsoft 365 events are available for retrieval."""
 
     retry_rules: Annotated[
-        Optional[RetryRulesTypeCodesEnableHeader], pydantic.Field(alias="retryRules")
+        Optional[RetryRulesTypeFailed], pydantic.Field(alias="retryRules")
     ] = None
+    r"""HTTP retry behavior for failed collection requests."""
 
     auth_type: Annotated[
         Optional[AuthenticationMethodOptionsManualSecret],
@@ -5730,6 +5667,9 @@ class CreateInputSystemByPackInputOffice365Mgmt(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -5742,6 +5682,7 @@ class CreateInputSystemByPackInputOffice365Mgmt(BaseModel):
                 "connections",
                 "pq",
                 "timeout",
+                "rejectUnauthorized",
                 "keepAliveTime",
                 "jobTimeout",
                 "maxMissedKeepAlives",
@@ -5765,11 +5706,15 @@ class CreateInputSystemByPackInputOffice365Mgmt(BaseModel):
                 "__template_clientSecret",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -5850,13 +5795,20 @@ class CreateInputSystemByPackTarget(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["protocol", "port", "path"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -5881,13 +5833,20 @@ class CreateInputSystemByPackPodFilter(BaseModel):
     r"""Optional description of this rule's purpose"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["description"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -5899,7 +5858,7 @@ class CreateInputSystemByPackPodFilter(BaseModel):
 
 class CreateInputSystemByPackInputEdgePrometheusTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputEdgePrometheusType
     r"""Connector type identifier."""
     discovery_type: CreateInputSystemByPackInputEdgePrometheusDiscoveryType
@@ -5921,6 +5880,7 @@ class CreateInputSystemByPackInputEdgePrometheusTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     dimension_list: NotRequired[List[str]]
     r"""Other dimensions to include in events"""
     field_per_metric: NotRequired[bool]
@@ -6032,7 +5992,7 @@ class CreateInputSystemByPackInputEdgePrometheusTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputEdgePrometheus(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputEdgePrometheusType
     r"""Connector type identifier."""
@@ -6070,6 +6030,7 @@ class CreateInputSystemByPackInputEdgePrometheus(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     dimension_list: Annotated[
         Optional[List[str]], pydantic.Field(alias="dimensionList")
@@ -6346,6 +6307,9 @@ class CreateInputSystemByPackInputEdgePrometheus(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -6408,11 +6372,15 @@ class CreateInputSystemByPackInputEdgePrometheus(BaseModel):
                 "__template_assumeRoleExternalId",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -6446,11 +6414,11 @@ class CreateInputSystemByPackMetricsProtocol(str, Enum, metaclass=utils.OpenEnum
 
 class CreateInputSystemByPackInputPrometheusTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: TypeOptionsPrometheus
     r"""Connector type identifier."""
     interval: float
-    r"""How often, in minutes, to scrape targets for metrics. Maximum of 60 minutes. 60 must be evenly divisible by the value you enter."""
+    r"""How often to scrape targets for metrics, in the unit set by Interval unit. Maximum of 60. 60 must be evenly divisible by the value you enter."""
     log_level: LogLevelOptions
     r"""Collector runtime log level"""
     disabled: NotRequired[bool]
@@ -6468,12 +6436,17 @@ class CreateInputSystemByPackInputPrometheusTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     dimension_list: NotRequired[List[str]]
     r"""Other dimensions to include in events"""
     field_per_metric: NotRequired[bool]
     r"""When enabled, each metric name is used as the event field key (example: go_threads: 9) instead of the default _metric/_value format."""
     discovery_type: NotRequired[CreateInputSystemByPackInputPrometheusDiscoveryType]
     r"""Target discovery mechanism. Use static to manually enter a list of targets."""
+    interval_unit: NotRequired[str]
+    r"""Unit for the poll interval. Choose Seconds for sub-minute scraping. Each Worker Process generates and registers the scrape job, and the Leader keeps one schedule for the @{group}. Before enabling Seconds, upgrade every @{node} in the @{group}: a Worker Process on @{product} version 4.20.2 or older registers a minute-based cron and replaces that @{group} schedule."""
+    max_concurrent_runs: NotRequired[float]
+    r"""Maximum number of scrape runs that can overlap. Set this (for example, to 1) for sub-minute intervals, so a slow scrape cycle can't pile up overlapping runs."""
     reject_unauthorized: NotRequired[bool]
     r"""Reject certificates that cannot be verified against a valid CA, such as self-signed certificates"""
     timeout: NotRequired[float]
@@ -6582,13 +6555,13 @@ class CreateInputSystemByPackInputPrometheusTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputPrometheus(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: TypeOptionsPrometheus
     r"""Connector type identifier."""
 
     interval: float
-    r"""How often, in minutes, to scrape targets for metrics. Maximum of 60 minutes. 60 must be evenly divisible by the value you enter."""
+    r"""How often to scrape targets for metrics, in the unit set by Interval unit. Maximum of 60. 60 must be evenly divisible by the value you enter."""
 
     log_level: Annotated[LogLevelOptions, pydantic.Field(alias="logLevel")]
     r"""Collector runtime log level"""
@@ -6617,6 +6590,7 @@ class CreateInputSystemByPackInputPrometheus(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     dimension_list: Annotated[
         Optional[List[str]], pydantic.Field(alias="dimensionList")
@@ -6633,6 +6607,14 @@ class CreateInputSystemByPackInputPrometheus(BaseModel):
         pydantic.Field(alias="discoveryType"),
     ] = None
     r"""Target discovery mechanism. Use static to manually enter a list of targets."""
+
+    interval_unit: Annotated[Optional[str], pydantic.Field(alias="intervalUnit")] = None
+    r"""Unit for the poll interval. Choose Seconds for sub-minute scraping. Each Worker Process generates and registers the scrape job, and the Leader keeps one schedule for the @{group}. Before enabling Seconds, upgrade every @{node} in the @{group}: a Worker Process on @{product} version 4.20.2 or older registers a minute-based cron and replaces that @{group} schedule."""
+
+    max_concurrent_runs: Annotated[
+        Optional[float], pydantic.Field(alias="maxConcurrentRuns")
+    ] = None
+    r"""Maximum number of scrape runs that can overlap. Set this (for example, to 1) for sub-minute intervals, so a slow scrape cycle can't pile up overlapping runs."""
 
     reject_unauthorized: Annotated[
         Optional[bool], pydantic.Field(alias="rejectUnauthorized")
@@ -6918,6 +6900,9 @@ class CreateInputSystemByPackInputPrometheus(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -6932,6 +6917,8 @@ class CreateInputSystemByPackInputPrometheus(BaseModel):
                 "dimensionList",
                 "fieldPerMetric",
                 "discoveryType",
+                "intervalUnit",
+                "maxConcurrentRuns",
                 "rejectUnauthorized",
                 "timeout",
                 "keepAliveTime",
@@ -6985,11 +6972,15 @@ class CreateInputSystemByPackInputPrometheus(BaseModel):
                 "__template_password",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -7007,7 +6998,7 @@ class CreateInputSystemByPackInputPrometheusRwType(str, Enum):
 
 class CreateInputSystemByPackInputPrometheusRwTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputPrometheusRwType
     r"""Source type identifier."""
     host: str
@@ -7031,6 +7022,7 @@ class CreateInputSystemByPackInputPrometheusRwTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     max_active_req: NotRequired[float]
@@ -7040,7 +7032,7 @@ class CreateInputSystemByPackInputPrometheusRwTypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -7061,6 +7053,8 @@ class CreateInputSystemByPackInputPrometheusRwTypedDict(TypedDict):
     r"""Fields to add to events from this input"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     username: NotRequired[str]
     r"""Username"""
     password: NotRequired[str]
@@ -7087,7 +7081,7 @@ class CreateInputSystemByPackInputPrometheusRwTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputPrometheusRw(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputPrometheusRwType
     r"""Source type identifier."""
@@ -7125,6 +7119,7 @@ class CreateInputSystemByPackInputPrometheusRw(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -7147,7 +7142,7 @@ class CreateInputSystemByPackInputPrometheusRw(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -7195,6 +7190,11 @@ class CreateInputSystemByPackInputPrometheusRw(BaseModel):
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
+
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
 
     username: Optional[str] = None
     r"""Username"""
@@ -7253,6 +7253,9 @@ class CreateInputSystemByPackInputPrometheusRw(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -7279,6 +7282,7 @@ class CreateInputSystemByPackInputPrometheusRw(BaseModel):
                 "authType",
                 "metadata",
                 "description",
+                "captureHeadersField",
                 "username",
                 "password",
                 "token",
@@ -7292,11 +7296,15 @@ class CreateInputSystemByPackInputPrometheusRw(BaseModel):
                 "__template_username",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -7314,7 +7322,7 @@ class CreateInputSystemByPackInputLokiType(str, Enum):
 
 class CreateInputSystemByPackInputLokiTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputLokiType
     r"""Source type identifier."""
     host: str
@@ -7338,6 +7346,7 @@ class CreateInputSystemByPackInputLokiTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     max_active_req: NotRequired[float]
@@ -7347,7 +7356,7 @@ class CreateInputSystemByPackInputLokiTypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -7368,6 +7377,8 @@ class CreateInputSystemByPackInputLokiTypedDict(TypedDict):
     r"""Fields to add to events from this input"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     username: NotRequired[str]
     r"""Username"""
     password: NotRequired[str]
@@ -7392,7 +7403,7 @@ class CreateInputSystemByPackInputLokiTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputLoki(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputLokiType
     r"""Source type identifier."""
@@ -7430,6 +7441,7 @@ class CreateInputSystemByPackInputLoki(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -7452,7 +7464,7 @@ class CreateInputSystemByPackInputLoki(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -7499,6 +7511,11 @@ class CreateInputSystemByPackInputLoki(BaseModel):
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
+
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
 
     username: Optional[str] = None
     r"""Username"""
@@ -7552,6 +7569,9 @@ class CreateInputSystemByPackInputLoki(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -7578,6 +7598,7 @@ class CreateInputSystemByPackInputLoki(BaseModel):
                 "authType",
                 "metadata",
                 "description",
+                "captureHeadersField",
                 "username",
                 "password",
                 "token",
@@ -7590,11 +7611,15 @@ class CreateInputSystemByPackInputLoki(BaseModel):
                 "__template_lokiAPI",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -7611,6 +7636,8 @@ class CreateInputSystemByPackInputGrafanaType2(str, Enum):
 
 
 class CreateInputSystemByPackPrometheusAuth2TypedDict(TypedDict):
+    r"""Authentication settings for Prometheus Remote Write requests."""
+
     auth_type: NotRequired[AuthenticationTypeOptionsPrometheusAuth]
     r"""Remote Write authentication type"""
     username: NotRequired[str]
@@ -7626,6 +7653,8 @@ class CreateInputSystemByPackPrometheusAuth2TypedDict(TypedDict):
 
 
 class CreateInputSystemByPackPrometheusAuth2(BaseModel):
+    r"""Authentication settings for Prometheus Remote Write requests."""
+
     auth_type: Annotated[
         Optional[AuthenticationTypeOptionsPrometheusAuth],
         pydantic.Field(alias="authType"),
@@ -7659,6 +7688,9 @@ class CreateInputSystemByPackPrometheusAuth2(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -7670,11 +7702,15 @@ class CreateInputSystemByPackPrometheusAuth2(BaseModel):
                 "textSecret",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -7685,6 +7721,8 @@ class CreateInputSystemByPackPrometheusAuth2(BaseModel):
 
 
 class CreateInputSystemByPackLokiAuth2TypedDict(TypedDict):
+    r"""Authentication settings for Loki requests."""
+
     auth_type: NotRequired[AuthenticationTypeOptionsLokiAuth]
     r"""Loki logs authentication type"""
     username: NotRequired[str]
@@ -7700,6 +7738,8 @@ class CreateInputSystemByPackLokiAuth2TypedDict(TypedDict):
 
 
 class CreateInputSystemByPackLokiAuth2(BaseModel):
+    r"""Authentication settings for Loki requests."""
+
     auth_type: Annotated[
         Optional[AuthenticationTypeOptionsLokiAuth], pydantic.Field(alias="authType")
     ] = None
@@ -7732,6 +7772,9 @@ class CreateInputSystemByPackLokiAuth2(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -7743,11 +7786,15 @@ class CreateInputSystemByPackLokiAuth2(BaseModel):
                 "textSecret",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -7759,7 +7806,7 @@ class CreateInputSystemByPackLokiAuth2(BaseModel):
 
 class CreateInputSystemByPackInputGrafanaGrafana2TypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputGrafanaType2
     r"""Source type identifier."""
     host: str
@@ -7783,6 +7830,7 @@ class CreateInputSystemByPackInputGrafanaGrafana2TypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     max_active_req: NotRequired[float]
@@ -7792,7 +7840,7 @@ class CreateInputSystemByPackInputGrafanaGrafana2TypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -7810,11 +7858,15 @@ class CreateInputSystemByPackInputGrafanaGrafana2TypedDict(TypedDict):
     prometheus_api: NotRequired[str]
     r"""Absolute path on which to listen for Grafana Agent's Remote Write requests. Defaults to /api/prom/push, which will expand as: 'http://<your‑upstream‑URL>:<your‑port>/api/prom/push'. Either this field or 'Logs API endpoint' must be configured."""
     prometheus_auth: NotRequired[CreateInputSystemByPackPrometheusAuth2TypedDict]
+    r"""Authentication settings for Prometheus Remote Write requests."""
     loki_auth: NotRequired[CreateInputSystemByPackLokiAuth2TypedDict]
+    r"""Authentication settings for Loki requests."""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -7831,7 +7883,7 @@ class CreateInputSystemByPackInputGrafanaGrafana2TypedDict(TypedDict):
 
 class CreateInputSystemByPackInputGrafanaGrafana2(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputGrafanaType2
     r"""Source type identifier."""
@@ -7869,6 +7921,7 @@ class CreateInputSystemByPackInputGrafanaGrafana2(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -7891,7 +7944,7 @@ class CreateInputSystemByPackInputGrafanaGrafana2(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -7937,16 +7990,23 @@ class CreateInputSystemByPackInputGrafanaGrafana2(BaseModel):
         Optional[CreateInputSystemByPackPrometheusAuth2],
         pydantic.Field(alias="prometheusAuth"),
     ] = None
+    r"""Authentication settings for Prometheus Remote Write requests."""
 
     loki_auth: Annotated[
         Optional[CreateInputSystemByPackLokiAuth2], pydantic.Field(alias="lokiAuth")
     ] = None
+    r"""Authentication settings for Loki requests."""
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
+
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -7979,6 +8039,9 @@ class CreateInputSystemByPackInputGrafanaGrafana2(BaseModel):
     r"""Binds 'lokiAPI' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'lokiAPI' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -8007,6 +8070,7 @@ class CreateInputSystemByPackInputGrafanaGrafana2(BaseModel):
                 "lokiAuth",
                 "metadata",
                 "description",
+                "captureHeadersField",
                 "__template_environment",
                 "__template_streamtags",
                 "__template_host",
@@ -8015,11 +8079,15 @@ class CreateInputSystemByPackInputGrafanaGrafana2(BaseModel):
                 "__template_lokiAPI",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -8036,6 +8104,8 @@ class CreateInputSystemByPackInputGrafanaType1(str, Enum):
 
 
 class CreateInputSystemByPackPrometheusAuth1TypedDict(TypedDict):
+    r"""Authentication settings for Prometheus Remote Write requests."""
+
     auth_type: NotRequired[AuthenticationTypeOptionsPrometheusAuth]
     r"""Remote Write authentication type"""
     username: NotRequired[str]
@@ -8051,6 +8121,8 @@ class CreateInputSystemByPackPrometheusAuth1TypedDict(TypedDict):
 
 
 class CreateInputSystemByPackPrometheusAuth1(BaseModel):
+    r"""Authentication settings for Prometheus Remote Write requests."""
+
     auth_type: Annotated[
         Optional[AuthenticationTypeOptionsPrometheusAuth],
         pydantic.Field(alias="authType"),
@@ -8084,6 +8156,9 @@ class CreateInputSystemByPackPrometheusAuth1(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -8095,11 +8170,15 @@ class CreateInputSystemByPackPrometheusAuth1(BaseModel):
                 "textSecret",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -8110,6 +8189,8 @@ class CreateInputSystemByPackPrometheusAuth1(BaseModel):
 
 
 class CreateInputSystemByPackLokiAuth1TypedDict(TypedDict):
+    r"""Authentication settings for Loki requests."""
+
     auth_type: NotRequired[AuthenticationTypeOptionsLokiAuth]
     r"""Loki logs authentication type"""
     username: NotRequired[str]
@@ -8125,6 +8206,8 @@ class CreateInputSystemByPackLokiAuth1TypedDict(TypedDict):
 
 
 class CreateInputSystemByPackLokiAuth1(BaseModel):
+    r"""Authentication settings for Loki requests."""
+
     auth_type: Annotated[
         Optional[AuthenticationTypeOptionsLokiAuth], pydantic.Field(alias="authType")
     ] = None
@@ -8157,6 +8240,9 @@ class CreateInputSystemByPackLokiAuth1(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -8168,11 +8254,15 @@ class CreateInputSystemByPackLokiAuth1(BaseModel):
                 "textSecret",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -8184,7 +8274,7 @@ class CreateInputSystemByPackLokiAuth1(BaseModel):
 
 class CreateInputSystemByPackInputGrafanaGrafana1TypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputGrafanaType1
     r"""Source type identifier."""
     host: str
@@ -8208,6 +8298,7 @@ class CreateInputSystemByPackInputGrafanaGrafana1TypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     max_active_req: NotRequired[float]
@@ -8217,7 +8308,7 @@ class CreateInputSystemByPackInputGrafanaGrafana1TypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -8235,11 +8326,15 @@ class CreateInputSystemByPackInputGrafanaGrafana1TypedDict(TypedDict):
     loki_api: NotRequired[str]
     r"""Absolute path on which to listen for Loki logs requests. Defaults to /loki/api/v1/push, which will (in this example) expand as: 'http://<your‑upstream‑URL>:<your‑port>/loki/api/v1/push'. Either this field or 'Remote Write API endpoint' must be configured."""
     prometheus_auth: NotRequired[CreateInputSystemByPackPrometheusAuth1TypedDict]
+    r"""Authentication settings for Prometheus Remote Write requests."""
     loki_auth: NotRequired[CreateInputSystemByPackLokiAuth1TypedDict]
+    r"""Authentication settings for Loki requests."""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -8256,7 +8351,7 @@ class CreateInputSystemByPackInputGrafanaGrafana1TypedDict(TypedDict):
 
 class CreateInputSystemByPackInputGrafanaGrafana1(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputGrafanaType1
     r"""Source type identifier."""
@@ -8294,6 +8389,7 @@ class CreateInputSystemByPackInputGrafanaGrafana1(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -8316,7 +8412,7 @@ class CreateInputSystemByPackInputGrafanaGrafana1(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -8360,16 +8456,23 @@ class CreateInputSystemByPackInputGrafanaGrafana1(BaseModel):
         Optional[CreateInputSystemByPackPrometheusAuth1],
         pydantic.Field(alias="prometheusAuth"),
     ] = None
+    r"""Authentication settings for Prometheus Remote Write requests."""
 
     loki_auth: Annotated[
         Optional[CreateInputSystemByPackLokiAuth1], pydantic.Field(alias="lokiAuth")
     ] = None
+    r"""Authentication settings for Loki requests."""
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
+
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -8402,6 +8505,9 @@ class CreateInputSystemByPackInputGrafanaGrafana1(BaseModel):
     r"""Binds 'lokiAPI' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'lokiAPI' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -8430,6 +8536,7 @@ class CreateInputSystemByPackInputGrafanaGrafana1(BaseModel):
                 "lokiAuth",
                 "metadata",
                 "description",
+                "captureHeadersField",
                 "__template_environment",
                 "__template_streamtags",
                 "__template_host",
@@ -8438,11 +8545,15 @@ class CreateInputSystemByPackInputGrafanaGrafana1(BaseModel):
                 "__template_lokiAPI",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -8472,13 +8583,13 @@ CreateInputSystemByPackInputGrafanaUnion = TypeAliasType(
 
 class CreateInputSystemByPackInputConfluentCloudTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: TypeOptionsConfluentcloud
     r"""Connector type identifier."""
     brokers: List[str]
     r"""List of Confluent Cloud bootstrap servers to use, such as yourAccount.confluent.cloud:9092"""
     topics: List[str]
-    r"""Topic to subscribe to. Warning: To optimize performance, Cribl suggests subscribing each Kafka Source to a single topic only."""
+    r"""Topic to subscribe to. Warning: Multiple entries are supported, but will degrade throughput. To optimize performance, Cribl suggests subscribing each Kafka Source to a single topic only."""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -8494,6 +8605,7 @@ class CreateInputSystemByPackInputConfluentCloudTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsClientSideTypeCaPathCertPathTypedDict]
     r"""TLS settings (client side)"""
     group_id: NotRequired[str]
@@ -8520,6 +8632,8 @@ class CreateInputSystemByPackInputConfluentCloudTypedDict(TypedDict):
     r"""Specifies a time window during which @{product} can reauthenticate if needed. Creates the window measuring backward from the moment when credentials are set to expire."""
     sasl: NotRequired[AuthenticationTypeTypedDict]
     r"""Authentication parameters to use when connecting to brokers. Using TLS is highly recommended."""
+    dynamic_headers_field: NotRequired[str]
+    r"""When presented, this field which contains metadata, will be injected into the Destination metadata and used to batch events."""
     session_timeout: NotRequired[float]
     r"""
     Timeout used to detect client failures when using Kafka's group-management facilities.
@@ -8548,6 +8662,10 @@ class CreateInputSystemByPackInputConfluentCloudTypedDict(TypedDict):
     r"""Maximum number of network errors before the consumer re-creates a socket"""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
+    auto_parse: NotRequired[bool]
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+    event_discovery: NotRequired[EventTypeDiscoveryTypeTypedDict]
+    r"""Event type discovery settings for this Source"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
     template_environment: NotRequired[str]
@@ -8564,7 +8682,7 @@ class CreateInputSystemByPackInputConfluentCloudTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputConfluentCloud(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: TypeOptionsConfluentcloud
     r"""Connector type identifier."""
@@ -8573,7 +8691,7 @@ class CreateInputSystemByPackInputConfluentCloud(BaseModel):
     r"""List of Confluent Cloud bootstrap servers to use, such as yourAccount.confluent.cloud:9092"""
 
     topics: List[str]
-    r"""Topic to subscribe to. Warning: To optimize performance, Cribl suggests subscribing each Kafka Source to a single topic only."""
+    r"""Topic to subscribe to. Warning: Multiple entries are supported, but will degrade throughput. To optimize performance, Cribl suggests subscribing each Kafka Source to a single topic only."""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -8599,6 +8717,7 @@ class CreateInputSystemByPackInputConfluentCloud(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsClientSideTypeCaPathCertPath] = None
     r"""TLS settings (client side)"""
@@ -8654,6 +8773,11 @@ class CreateInputSystemByPackInputConfluentCloud(BaseModel):
     sasl: Optional[AuthenticationType] = None
     r"""Authentication parameters to use when connecting to brokers. Using TLS is highly recommended."""
 
+    dynamic_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="dynamicHeadersField")
+    ] = None
+    r"""When presented, this field which contains metadata, will be injected into the Destination metadata and used to batch events."""
+
     session_timeout: Annotated[
         Optional[float], pydantic.Field(alias="sessionTimeout")
     ] = None
@@ -8705,6 +8829,14 @@ class CreateInputSystemByPackInputConfluentCloud(BaseModel):
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
 
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+
+    event_discovery: Annotated[
+        Optional[EventTypeDiscoveryType], pydantic.Field(alias="eventDiscovery")
+    ] = None
+    r"""Event type discovery settings for this Source"""
+
     description: Optional[str] = None
     r"""Optional description for this configuration."""
 
@@ -8734,6 +8866,9 @@ class CreateInputSystemByPackInputConfluentCloud(BaseModel):
     r"""Binds 'groupId' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'groupId' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -8758,6 +8893,7 @@ class CreateInputSystemByPackInputConfluentCloud(BaseModel):
                 "authenticationTimeout",
                 "reauthenticationThreshold",
                 "sasl",
+                "dynamicHeadersField",
                 "sessionTimeout",
                 "rebalanceTimeout",
                 "heartbeatInterval",
@@ -8767,6 +8903,8 @@ class CreateInputSystemByPackInputConfluentCloud(BaseModel):
                 "maxBytes",
                 "maxSocketErrors",
                 "metadata",
+                "autoParse",
+                "eventDiscovery",
                 "description",
                 "__template_environment",
                 "__template_streamtags",
@@ -8775,11 +8913,15 @@ class CreateInputSystemByPackInputConfluentCloud(BaseModel):
                 "__template_groupId",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -8832,6 +8974,8 @@ class CreateInputSystemByPackInputElasticAuthenticationMethod(
 
 
 class CreateInputSystemByPackInputElasticProxyModeTypedDict(TypedDict):
+    r"""Proxy mode settings for Elasticsearch requests"""
+
     enabled: bool
     r"""Enable proxying of non-bulk API requests to an external Elastic server. Enable this only if you understand the implications. See [Cribl Docs](https://docs.cribl.io/stream/sources-elastic/#proxy-mode) for more details."""
     auth_type: NotRequired[CreateInputSystemByPackInputElasticAuthenticationMethod]
@@ -8855,6 +8999,8 @@ class CreateInputSystemByPackInputElasticProxyModeTypedDict(TypedDict):
 
 
 class CreateInputSystemByPackInputElasticProxyMode(BaseModel):
+    r"""Proxy mode settings for Elasticsearch requests"""
+
     enabled: bool
     r"""Enable proxying of non-bulk API requests to an external Elastic server. Enable this only if you understand the implications. See [Cribl Docs](https://docs.cribl.io/stream/sources-elastic/#proxy-mode) for more details."""
 
@@ -8908,6 +9054,9 @@ class CreateInputSystemByPackInputElasticProxyMode(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -8922,11 +9071,15 @@ class CreateInputSystemByPackInputElasticProxyMode(BaseModel):
                 "__template_url",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -8938,7 +9091,7 @@ class CreateInputSystemByPackInputElasticProxyMode(BaseModel):
 
 class CreateInputSystemByPackInputElasticTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputElasticType
     r"""Source type identifier."""
     host: str
@@ -8962,6 +9115,7 @@ class CreateInputSystemByPackInputElasticTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     max_active_req: NotRequired[float]
@@ -8971,7 +9125,7 @@ class CreateInputSystemByPackInputElasticTypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -8995,8 +9149,11 @@ class CreateInputSystemByPackInputElasticTypedDict(TypedDict):
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     proxy_mode: NotRequired[CreateInputSystemByPackInputElasticProxyModeTypedDict]
+    r"""Proxy mode settings for Elasticsearch requests"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     username: NotRequired[str]
     r"""Username"""
     password: NotRequired[str]
@@ -9023,7 +9180,7 @@ class CreateInputSystemByPackInputElasticTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputElastic(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputElasticType
     r"""Source type identifier."""
@@ -9061,6 +9218,7 @@ class CreateInputSystemByPackInputElastic(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -9083,7 +9241,7 @@ class CreateInputSystemByPackInputElastic(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -9144,9 +9302,15 @@ class CreateInputSystemByPackInputElastic(BaseModel):
         Optional[CreateInputSystemByPackInputElasticProxyMode],
         pydantic.Field(alias="proxyMode"),
     ] = None
+    r"""Proxy mode settings for Elasticsearch requests"""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
+
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
 
     username: Optional[str] = None
     r"""Username"""
@@ -9220,6 +9384,9 @@ class CreateInputSystemByPackInputElastic(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -9249,6 +9416,7 @@ class CreateInputSystemByPackInputElastic(BaseModel):
                 "metadata",
                 "proxyMode",
                 "description",
+                "captureHeadersField",
                 "username",
                 "password",
                 "credentialsSecret",
@@ -9262,11 +9430,15 @@ class CreateInputSystemByPackInputElastic(BaseModel):
                 "__template_authTokens",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -9284,7 +9456,7 @@ class CreateInputSystemByPackInputAzureVnetFlowLogType(str, Enum):
 
 class CreateInputSystemByPackInputAzureVnetFlowLogTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputAzureVnetFlowLogType
     r"""Connector type identifier."""
     queue_name: str
@@ -9304,6 +9476,7 @@ class CreateInputSystemByPackInputAzureVnetFlowLogTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     file_filter: NotRequired[str]
     r"""Regex matching file names to download and process. Defaults to: .*"""
     visibility_timeout: NotRequired[float]
@@ -9312,6 +9485,8 @@ class CreateInputSystemByPackInputAzureVnetFlowLogTypedDict(TypedDict):
     r"""How many receiver processes to run. The higher the number, the better the throughput - at the expense of CPU overhead."""
     max_messages: NotRequired[float]
     r"""The maximum number of messages to return in a poll request. Azure storage queues never returns more messages than this value (however, fewer messages might be returned). Valid values: 1 to 32."""
+    max_dequeue_count: NotRequired[float]
+    r"""Number of times a non-matching message can be dequeued before it is permanently deleted. At the default of 1, non-matching messages are deleted immediately (same as standard Azure Blob source behavior). Set higher to leave messages in the queue for other consumers."""
     service_period_secs: NotRequired[float]
     r"""The duration (in seconds) which pollers should be validated and restarted if exited"""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
@@ -9339,6 +9514,7 @@ class CreateInputSystemByPackInputAzureVnetFlowLogTypedDict(TypedDict):
     client_text_secret: NotRequired[str]
     r"""Select or create a stored text secret"""
     certificate: NotRequired[CertificateTypeTypedDict]
+    r"""Certificate credentials for the Azure service principal."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -9357,7 +9533,7 @@ class CreateInputSystemByPackInputAzureVnetFlowLogTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputAzureVnetFlowLog(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputAzureVnetFlowLogType
     r"""Connector type identifier."""
@@ -9389,6 +9565,7 @@ class CreateInputSystemByPackInputAzureVnetFlowLog(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     file_filter: Annotated[Optional[str], pydantic.Field(alias="fileFilter")] = None
     r"""Regex matching file names to download and process. Defaults to: .*"""
@@ -9405,6 +9582,11 @@ class CreateInputSystemByPackInputAzureVnetFlowLog(BaseModel):
 
     max_messages: Annotated[Optional[float], pydantic.Field(alias="maxMessages")] = None
     r"""The maximum number of messages to return in a poll request. Azure storage queues never returns more messages than this value (however, fewer messages might be returned). Valid values: 1 to 32."""
+
+    max_dequeue_count: Annotated[
+        Optional[float], pydantic.Field(alias="maxDequeueCount")
+    ] = None
+    r"""Number of times a non-matching message can be dequeued before it is permanently deleted. At the default of 1, non-matching messages are deleted immediately (same as standard Azure Blob source behavior). Set higher to leave messages in the queue for other consumers."""
 
     service_period_secs: Annotated[
         Optional[float], pydantic.Field(alias="servicePeriodSecs")
@@ -9461,6 +9643,7 @@ class CreateInputSystemByPackInputAzureVnetFlowLog(BaseModel):
     r"""Select or create a stored text secret"""
 
     certificate: Optional[CertificateType] = None
+    r"""Certificate credentials for the Azure service principal."""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -9511,6 +9694,9 @@ class CreateInputSystemByPackInputAzureVnetFlowLog(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -9526,6 +9712,7 @@ class CreateInputSystemByPackInputAzureVnetFlowLog(BaseModel):
                 "visibilityTimeout",
                 "numReceivers",
                 "maxMessages",
+                "maxDequeueCount",
                 "servicePeriodSecs",
                 "metadata",
                 "breakerRulesets",
@@ -9549,11 +9736,15 @@ class CreateInputSystemByPackInputAzureVnetFlowLog(BaseModel):
                 "__template_azureCloud",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -9565,7 +9756,7 @@ class CreateInputSystemByPackInputAzureVnetFlowLog(BaseModel):
 
 class CreateInputSystemByPackInputAzureBlobTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: TypeOptionsAzureblob
     r"""Connector type identifier."""
     queue_name: str
@@ -9585,6 +9776,7 @@ class CreateInputSystemByPackInputAzureBlobTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     file_filter: NotRequired[str]
     r"""Regex matching file names to download and process. Defaults to: .*"""
     visibility_timeout: NotRequired[float]
@@ -9597,6 +9789,8 @@ class CreateInputSystemByPackInputAzureBlobTypedDict(TypedDict):
     r"""The duration (in seconds) which pollers should be validated and restarted if exited"""
     skip_on_error: NotRequired[bool]
     r"""Skip files that trigger a processing error. Disabled by default, which allows retries after processing errors."""
+    encoding: NotRequired[str]
+    r"""Character encoding to use when parsing ingested data. When not set, @{product} will default to UTF-8 but may incorrectly interpret multi-byte characters."""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     breaker_rulesets: NotRequired[List[str]]
@@ -9609,6 +9803,10 @@ class CreateInputSystemByPackInputAzureBlobTypedDict(TypedDict):
     r"""The maximum time allowed for downloading a Parquet chunk. Processing will stop if a chunk cannot be downloaded within the time specified."""
     auth_type: NotRequired[AuthenticationMethodOptions]
     r"""Authentication method"""
+    auto_parse: NotRequired[bool]
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+    event_discovery: NotRequired[EventTypeDiscoveryTypeTypedDict]
+    r"""Event type discovery settings for this Source"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
     connection_string: NotRequired[str]
@@ -9628,6 +9826,7 @@ class CreateInputSystemByPackInputAzureBlobTypedDict(TypedDict):
     client_text_secret: NotRequired[str]
     r"""Select or create a stored text secret"""
     certificate: NotRequired[CertificateTypeTypedDict]
+    r"""Certificate credentials for the Azure service principal."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -9648,7 +9847,7 @@ class CreateInputSystemByPackInputAzureBlobTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputAzureBlob(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: TypeOptionsAzureblob
     r"""Connector type identifier."""
@@ -9680,6 +9879,7 @@ class CreateInputSystemByPackInputAzureBlob(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     file_filter: Annotated[Optional[str], pydantic.Field(alias="fileFilter")] = None
     r"""Regex matching file names to download and process. Defaults to: .*"""
@@ -9704,6 +9904,9 @@ class CreateInputSystemByPackInputAzureBlob(BaseModel):
 
     skip_on_error: Annotated[Optional[bool], pydantic.Field(alias="skipOnError")] = None
     r"""Skip files that trigger a processing error. Disabled by default, which allows retries after processing errors."""
+
+    encoding: Optional[str] = None
+    r"""Character encoding to use when parsing ingested data. When not set, @{product} will default to UTF-8 but may incorrectly interpret multi-byte characters."""
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
@@ -9732,6 +9935,14 @@ class CreateInputSystemByPackInputAzureBlob(BaseModel):
         Optional[AuthenticationMethodOptions], pydantic.Field(alias="authType")
     ] = None
     r"""Authentication method"""
+
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+
+    event_discovery: Annotated[
+        Optional[EventTypeDiscoveryType], pydantic.Field(alias="eventDiscovery")
+    ] = None
+    r"""Event type discovery settings for this Source"""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
@@ -9769,6 +9980,7 @@ class CreateInputSystemByPackInputAzureBlob(BaseModel):
     r"""Select or create a stored text secret"""
 
     certificate: Optional[CertificateType] = None
+    r"""Certificate credentials for the Azure service principal."""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -9820,6 +10032,9 @@ class CreateInputSystemByPackInputAzureBlob(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -9837,12 +10052,15 @@ class CreateInputSystemByPackInputAzureBlob(BaseModel):
                 "maxMessages",
                 "servicePeriodSecs",
                 "skipOnError",
+                "encoding",
                 "metadata",
                 "breakerRulesets",
                 "staleChannelFlushMs",
                 "parquetChunkSizeMB",
                 "parquetChunkDownloadTimeout",
                 "authType",
+                "autoParse",
+                "eventDiscovery",
                 "description",
                 "connectionString",
                 "textSecret",
@@ -9863,11 +10081,15 @@ class CreateInputSystemByPackInputAzureBlob(BaseModel):
                 "__template_azureCloud",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -9886,7 +10108,7 @@ class CreateInputSystemByPackInputSplunkHecType(str, Enum):
 class CreateInputSystemByPackInputSplunkHecAuthTokenTypedDict(TypedDict):
     token: str
     r"""Shared secret to be provided by any client (Authorization: <token>)"""
-    auth_type: NotRequired[AuthenticationMethodOptionsAuthTokensItems]
+    auth_type: NotRequired[AuthenticationMethodOptionsAuthTokensExtItems]
     r"""Select Manual to enter an auth token directly, or select Secret to use a text secret to authenticate"""
     token_secret: NotRequired[str]
     r"""Select or create a stored text secret"""
@@ -9905,7 +10127,7 @@ class CreateInputSystemByPackInputSplunkHecAuthToken(BaseModel):
     r"""Shared secret to be provided by any client (Authorization: <token>)"""
 
     auth_type: Annotated[
-        Optional[AuthenticationMethodOptionsAuthTokensItems],
+        Optional[AuthenticationMethodOptionsAuthTokensExtItems],
         pydantic.Field(alias="authType"),
     ] = None
     r"""Select Manual to enter an auth token directly, or select Secret to use a text secret to authenticate"""
@@ -9931,12 +10153,15 @@ class CreateInputSystemByPackInputSplunkHecAuthToken(BaseModel):
     def serialize_auth_type(self, value):
         if isinstance(value, str):
             try:
-                return models.AuthenticationMethodOptionsAuthTokensItems(value)
+                return models.AuthenticationMethodOptionsAuthTokensExtItems(value)
             except ValueError:
                 return value
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -9948,11 +10173,15 @@ class CreateInputSystemByPackInputSplunkHecAuthToken(BaseModel):
                 "metadata",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -9964,7 +10193,7 @@ class CreateInputSystemByPackInputSplunkHecAuthToken(BaseModel):
 
 class CreateInputSystemByPackInputSplunkHecTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputSplunkHecType
     r"""Source type identifier."""
     host: str
@@ -9988,6 +10217,7 @@ class CreateInputSystemByPackInputSplunkHecTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     auth_tokens: NotRequired[
         List[CreateInputSystemByPackInputSplunkHecAuthTokenTypedDict]
     ]
@@ -10001,7 +10231,7 @@ class CreateInputSystemByPackInputSplunkHecTypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -10024,6 +10254,10 @@ class CreateInputSystemByPackInputSplunkHecTypedDict(TypedDict):
     r"""A list of event-breaking rulesets that will be applied, in order, to the input data stream"""
     stale_channel_flush_ms: NotRequired[float]
     r"""How long (in milliseconds) the Event Breaker will wait for new data to be sent to a specific channel before flushing the data stream out, as is, to the Pipelines"""
+    auto_parse: NotRequired[bool]
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+    event_discovery: NotRequired[EventTypeDiscoveryTypeTypedDict]
+    r"""Event type discovery settings for this Source"""
     use_fwd_timezone: NotRequired[bool]
     r"""Event Breakers will determine events' time zone from UF-provided metadata, when TZ can't be inferred from the raw event"""
     drop_control_fields: NotRequired[bool]
@@ -10038,6 +10272,8 @@ class CreateInputSystemByPackInputSplunkHecTypedDict(TypedDict):
     r"""Emit per-token (<prefix>.http.perToken) and summary (<prefix>.http.summary) request metrics"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -10052,7 +10288,7 @@ class CreateInputSystemByPackInputSplunkHecTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputSplunkHec(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputSplunkHecType
     r"""Source type identifier."""
@@ -10090,6 +10326,7 @@ class CreateInputSystemByPackInputSplunkHec(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     auth_tokens: Annotated[
         Optional[List[CreateInputSystemByPackInputSplunkHecAuthToken]],
@@ -10118,7 +10355,7 @@ class CreateInputSystemByPackInputSplunkHec(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -10173,6 +10410,14 @@ class CreateInputSystemByPackInputSplunkHec(BaseModel):
     ] = None
     r"""How long (in milliseconds) the Event Breaker will wait for new data to be sent to a specific channel before flushing the data stream out, as is, to the Pipelines"""
 
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+
+    event_discovery: Annotated[
+        Optional[EventTypeDiscoveryType], pydantic.Field(alias="eventDiscovery")
+    ] = None
+    r"""Event type discovery settings for this Source"""
+
     use_fwd_timezone: Annotated[
         Optional[bool], pydantic.Field(alias="useFwdTimezone")
     ] = None
@@ -10206,6 +10451,11 @@ class CreateInputSystemByPackInputSplunkHec(BaseModel):
     description: Optional[str] = None
     r"""Optional description for this configuration."""
 
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
+
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
     ] = None
@@ -10232,6 +10482,9 @@ class CreateInputSystemByPackInputSplunkHec(BaseModel):
     r"""Binds 'splunkHecAPI' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'splunkHecAPI' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -10260,6 +10513,8 @@ class CreateInputSystemByPackInputSplunkHec(BaseModel):
                 "splunkHecAcks",
                 "breakerRulesets",
                 "staleChannelFlushMs",
+                "autoParse",
+                "eventDiscovery",
                 "useFwdTimezone",
                 "dropControlFields",
                 "extractMetrics",
@@ -10267,6 +10522,7 @@ class CreateInputSystemByPackInputSplunkHec(BaseModel):
                 "accessControlAllowHeaders",
                 "emitTokenMetrics",
                 "description",
+                "captureHeadersField",
                 "__template_environment",
                 "__template_streamtags",
                 "__template_host",
@@ -10274,11 +10530,15 @@ class CreateInputSystemByPackInputSplunkHec(BaseModel):
                 "__template_splunkHecAPI",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -10354,7 +10614,7 @@ class CreateInputSystemByPackInputSplunkSearchAuthenticationType(
 
 class CreateInputSystemByPackInputSplunkSearchTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputSplunkSearchType
     r"""Connector type identifier."""
     search_head: str
@@ -10384,6 +10644,7 @@ class CreateInputSystemByPackInputSplunkSearchTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     earliest: NotRequired[str]
     r"""The earliest time boundary for the search. Can be an exact or relative time. Examples: '2022-01-14T12:00:00Z' or '-16m@m'"""
     latest: NotRequired[str]
@@ -10415,6 +10676,7 @@ class CreateInputSystemByPackInputSplunkSearchTypedDict(TypedDict):
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     retry_rules: NotRequired[RetryRulesTypeTypedDict]
+    r"""HTTP retry behavior for failed collection requests."""
     breaker_rulesets: NotRequired[List[str]]
     r"""A list of event-breaking rulesets that will be applied, in order, to the input data stream"""
     stale_channel_flush_ms: NotRequired[float]
@@ -10451,7 +10713,7 @@ class CreateInputSystemByPackInputSplunkSearchTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputSplunkSearch(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputSplunkSearchType
     r"""Connector type identifier."""
@@ -10503,6 +10765,7 @@ class CreateInputSystemByPackInputSplunkSearch(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     earliest: Optional[str] = None
     r"""The earliest time boundary for the search. Can be an exact or relative time. Examples: '2022-01-14T12:00:00Z' or '-16m@m'"""
@@ -10573,6 +10836,7 @@ class CreateInputSystemByPackInputSplunkSearch(BaseModel):
     retry_rules: Annotated[
         Optional[RetryRulesType], pydantic.Field(alias="retryRules")
     ] = None
+    r"""HTTP retry behavior for failed collection requests."""
 
     breaker_rulesets: Annotated[
         Optional[List[str]], pydantic.Field(alias="breakerRulesets")
@@ -10676,6 +10940,9 @@ class CreateInputSystemByPackInputSplunkSearch(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -10721,11 +10988,15 @@ class CreateInputSystemByPackInputSplunkSearch(BaseModel):
                 "__template_logLevel",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -10736,27 +11007,56 @@ class CreateInputSystemByPackInputSplunkSearch(BaseModel):
 
 
 class CreateInputSystemByPackInputSplunkAuthTokenTypedDict(TypedDict):
-    token: str
+    auth_type: NotRequired[AuthenticationMethodOptionsAuthTokensExtItems]
+    r"""Select Manual to enter an auth token directly, or select Secret to use a text secret to authenticate"""
+    token_secret: NotRequired[str]
+    r"""Select or create a stored text secret"""
+    token: NotRequired[str]
     r"""Shared secrets to be provided by any Splunk forwarder. If empty, unauthorized access is permitted."""
     description: NotRequired[str]
     r"""Description"""
 
 
 class CreateInputSystemByPackInputSplunkAuthToken(BaseModel):
-    token: str
+    auth_type: Annotated[
+        Optional[AuthenticationMethodOptionsAuthTokensExtItems],
+        pydantic.Field(alias="authType"),
+    ] = None
+    r"""Select Manual to enter an auth token directly, or select Secret to use a text secret to authenticate"""
+
+    token_secret: Annotated[Optional[str], pydantic.Field(alias="tokenSecret")] = None
+    r"""Select or create a stored text secret"""
+
+    token: Optional[str] = None
     r"""Shared secrets to be provided by any Splunk forwarder. If empty, unauthorized access is permitted."""
 
     description: Optional[str] = None
     r"""Description"""
 
+    @field_serializer("auth_type")
+    def serialize_auth_type(self, value):
+        if isinstance(value, str):
+            try:
+                return models.AuthenticationMethodOptionsAuthTokensExtItems(value)
+            except ValueError:
+                return value
+        return value
+
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
-        optional_fields = set(["description"])
+        optional_fields = set(["authType", "tokenSecret", "token", "description"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -10788,7 +11088,7 @@ class CreateInputSystemByPackCompression(str, Enum, metaclass=utils.OpenEnumMeta
 
 class CreateInputSystemByPackInputSplunkTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: TypeOptionsSplunk
     r"""Connector type identifier."""
     host: str
@@ -10810,6 +11110,7 @@ class CreateInputSystemByPackInputSplunkTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
     r"""TLS settings (server side)"""
     ip_whitelist_regex: NotRequired[str]
@@ -10830,6 +11131,10 @@ class CreateInputSystemByPackInputSplunkTypedDict(TypedDict):
     r"""A list of event-breaking rulesets that will be applied, in order, to the input data stream"""
     stale_channel_flush_ms: NotRequired[float]
     r"""How long (in milliseconds) the Event Breaker will wait for new data to be sent to a specific channel before flushing the data stream out, as is, to the Pipelines"""
+    auto_parse: NotRequired[bool]
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+    event_discovery: NotRequired[EventTypeDiscoveryTypeTypedDict]
+    r"""Event type discovery settings for this Source"""
     auth_tokens: NotRequired[List[CreateInputSystemByPackInputSplunkAuthTokenTypedDict]]
     r"""Shared secrets to be provided by any Splunk forwarder. If empty, unauthorized access is permitted."""
     max_s2_sversion: NotRequired[CreateInputSystemByPackMaxS2SVersion]
@@ -10860,7 +11165,7 @@ class CreateInputSystemByPackInputSplunkTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputSplunk(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: TypeOptionsSplunk
     r"""Connector type identifier."""
@@ -10895,6 +11200,7 @@ class CreateInputSystemByPackInputSplunk(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     tls: Optional[TLSSettingsServerSideType] = None
     r"""TLS settings (server side)"""
@@ -10941,6 +11247,14 @@ class CreateInputSystemByPackInputSplunk(BaseModel):
         Optional[float], pydantic.Field(alias="staleChannelFlushMs")
     ] = None
     r"""How long (in milliseconds) the Event Breaker will wait for new data to be sent to a specific channel before flushing the data stream out, as is, to the Pipelines"""
+
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+
+    event_discovery: Annotated[
+        Optional[EventTypeDiscoveryType], pydantic.Field(alias="eventDiscovery")
+    ] = None
+    r"""Event type discovery settings for this Source"""
 
     auth_tokens: Annotated[
         Optional[List[CreateInputSystemByPackInputSplunkAuthToken]],
@@ -11024,6 +11338,9 @@ class CreateInputSystemByPackInputSplunk(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -11045,6 +11362,8 @@ class CreateInputSystemByPackInputSplunk(BaseModel):
                 "metadata",
                 "breakerRulesets",
                 "staleChannelFlushMs",
+                "autoParse",
+                "eventDiscovery",
                 "authTokens",
                 "maxS2Sversion",
                 "description",
@@ -11060,11 +11379,15 @@ class CreateInputSystemByPackInputSplunk(BaseModel):
                 "__template_compress",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -11082,7 +11405,7 @@ class CreateInputSystemByPackInputHTTPType(str, Enum):
 
 class CreateInputSystemByPackInputHTTPTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputHTTPType
     r"""Source type identifier."""
     host: str
@@ -11104,6 +11427,7 @@ class CreateInputSystemByPackInputHTTPTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     auth_tokens: NotRequired[List[str]]
     r"""Shared secrets to be provided by any client (Authorization: <token>). If empty, unauthorized access is permitted."""
     tls: NotRequired[TLSSettingsServerSideTypeTypedDict]
@@ -11115,7 +11439,7 @@ class CreateInputSystemByPackInputHTTPTypedDict(TypedDict):
     enable_proxy_header: NotRequired[bool]
     r"""Extract the client IP and port from PROXY protocol v1/v2. When enabled, the X-Forwarded-For header is ignored. Disable to use the X-Forwarded-For header for client IP extraction."""
     capture_headers: NotRequired[bool]
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
     activity_log_sample_rate: NotRequired[float]
     r"""How often request activity is logged at the `info` level. A value of 1 would log every request, 10 every 10th request, etc."""
     request_timeout: NotRequired[float]
@@ -11144,6 +11468,8 @@ class CreateInputSystemByPackInputHTTPTypedDict(TypedDict):
     r"""Shared secrets to be provided by any client (Authorization: <token>). If empty, unauthorized access is permitted."""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
+    capture_headers_field: NotRequired[str]
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -11164,7 +11490,7 @@ class CreateInputSystemByPackInputHTTPTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputHTTP(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputHTTPType
     r"""Source type identifier."""
@@ -11199,6 +11525,7 @@ class CreateInputSystemByPackInputHTTP(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     auth_tokens: Annotated[Optional[List[str]], pydantic.Field(alias="authTokens")] = (
         None
@@ -11226,7 +11553,7 @@ class CreateInputSystemByPackInputHTTP(BaseModel):
     capture_headers: Annotated[
         Optional[bool], pydantic.Field(alias="captureHeaders")
     ] = None
-    r"""Add request headers to events, in the __headers field"""
+    r"""Add request headers to events in the field specified by Capture headers field (defaults to __headers)"""
 
     activity_log_sample_rate: Annotated[
         Optional[float], pydantic.Field(alias="activityLogSampleRate")
@@ -11291,6 +11618,11 @@ class CreateInputSystemByPackInputHTTP(BaseModel):
     description: Optional[str] = None
     r"""Optional description for this configuration."""
 
+    capture_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="captureHeadersField")
+    ] = None
+    r"""Event field that receives the captured request headers. Defaults to __headers. Reserved fields such as _raw, _time and __srcIpPort are not allowed. This field is assigned directly on the event and will override any existing field with the same name. Fields not prefixed with __ are included in default serialization (e.g., JSON output) and may contain sensitive header data."""
+
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
     ] = None
@@ -11332,6 +11664,9 @@ class CreateInputSystemByPackInputHTTP(BaseModel):
     r"""Binds 'splunkHecAPI' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'splunkHecAPI' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -11363,6 +11698,7 @@ class CreateInputSystemByPackInputHTTP(BaseModel):
                 "metadata",
                 "authTokensExt",
                 "description",
+                "captureHeadersField",
                 "__template_environment",
                 "__template_streamtags",
                 "__template_host",
@@ -11373,11 +11709,15 @@ class CreateInputSystemByPackInputHTTP(BaseModel):
                 "__template_splunkHecAPI",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -11389,13 +11729,13 @@ class CreateInputSystemByPackInputHTTP(BaseModel):
 
 class CreateInputSystemByPackInputMskTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: TypeOptionsMsk
     r"""Connector type identifier."""
     brokers: List[str]
     r"""Enter each Kafka bootstrap server you want to use. Specify the hostname and port (such as mykafkabroker:9092) or just the hostname (in which case @{product} will assign port 9092)."""
     topics: List[str]
-    r"""Topic to subscribe to. Warning: To optimize performance, Cribl suggests subscribing each Kafka Source to a single topic only."""
+    r"""Topic to subscribe to. Warning: Multiple entries are supported, but will degrade throughput. To optimize performance, Cribl suggests subscribing each Kafka Source to a single topic only."""
     aws_authentication_method: AuthenticationMethodOptionsS3CollectorConf
     r"""AWS authentication method. Choose Auto to use IAM roles."""
     region: str
@@ -11415,6 +11755,7 @@ class CreateInputSystemByPackInputMskTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     group_id: NotRequired[str]
     r"""The consumer group to which this instance belongs. Defaults to 'Cribl'."""
     from_beginning: NotRequired[bool]
@@ -11455,6 +11796,8 @@ class CreateInputSystemByPackInputMskTypedDict(TypedDict):
     r"""Maximum time to wait for Kafka to respond to an authentication request"""
     reauthentication_threshold: NotRequired[float]
     r"""Specifies a time window during which @{product} can reauthenticate if needed. Creates the window measuring backward from the moment when credentials are set to expire."""
+    dynamic_headers_field: NotRequired[str]
+    r"""When presented, this field which contains metadata, will be injected into the Destination metadata and used to batch events."""
     aws_secret_key: NotRequired[str]
     r"""Secret key"""
     endpoint: NotRequired[str]
@@ -11483,6 +11826,10 @@ class CreateInputSystemByPackInputMskTypedDict(TypedDict):
     r"""Maximum number of bytes that Kafka will return per fetch request. Defaults to 10485760 (10 MB)."""
     max_socket_errors: NotRequired[float]
     r"""Maximum number of network errors before the consumer re-creates a socket"""
+    auto_parse: NotRequired[bool]
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+    event_discovery: NotRequired[EventTypeDiscoveryTypeTypedDict]
+    r"""Event type discovery settings for this Source"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
     aws_api_key: NotRequired[str]
@@ -11515,7 +11862,7 @@ class CreateInputSystemByPackInputMskTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputMsk(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: TypeOptionsMsk
     r"""Connector type identifier."""
@@ -11524,7 +11871,7 @@ class CreateInputSystemByPackInputMsk(BaseModel):
     r"""Enter each Kafka bootstrap server you want to use. Specify the hostname and port (such as mykafkabroker:9092) or just the hostname (in which case @{product} will assign port 9092)."""
 
     topics: List[str]
-    r"""Topic to subscribe to. Warning: To optimize performance, Cribl suggests subscribing each Kafka Source to a single topic only."""
+    r"""Topic to subscribe to. Warning: Multiple entries are supported, but will degrade throughput. To optimize performance, Cribl suggests subscribing each Kafka Source to a single topic only."""
 
     aws_authentication_method: Annotated[
         AuthenticationMethodOptionsS3CollectorConf,
@@ -11559,6 +11906,7 @@ class CreateInputSystemByPackInputMsk(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     group_id: Annotated[Optional[str], pydantic.Field(alias="groupId")] = None
     r"""The consumer group to which this instance belongs. Defaults to 'Cribl'."""
@@ -11636,6 +11984,11 @@ class CreateInputSystemByPackInputMsk(BaseModel):
     ] = None
     r"""Specifies a time window during which @{product} can reauthenticate if needed. Creates the window measuring backward from the moment when credentials are set to expire."""
 
+    dynamic_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="dynamicHeadersField")
+    ] = None
+    r"""When presented, this field which contains metadata, will be injected into the Destination metadata and used to batch events."""
+
     aws_secret_key: Annotated[Optional[str], pydantic.Field(alias="awsSecretKey")] = (
         None
     )
@@ -11699,6 +12052,14 @@ class CreateInputSystemByPackInputMsk(BaseModel):
         Optional[float], pydantic.Field(alias="maxSocketErrors")
     ] = None
     r"""Maximum number of network errors before the consumer re-creates a socket"""
+
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+
+    event_discovery: Annotated[
+        Optional[EventTypeDiscoveryType], pydantic.Field(alias="eventDiscovery")
+    ] = None
+    r"""Event type discovery settings for this Source"""
 
     description: Optional[str] = None
     r"""Optional description for this configuration."""
@@ -11774,6 +12135,9 @@ class CreateInputSystemByPackInputMsk(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -11800,6 +12164,7 @@ class CreateInputSystemByPackInputMsk(BaseModel):
                 "backoffRate",
                 "authenticationTimeout",
                 "reauthenticationThreshold",
+                "dynamicHeadersField",
                 "awsSecretKey",
                 "endpoint",
                 "reuseConnections",
@@ -11814,6 +12179,8 @@ class CreateInputSystemByPackInputMsk(BaseModel):
                 "maxBytesPerPartition",
                 "maxBytes",
                 "maxSocketErrors",
+                "autoParse",
+                "eventDiscovery",
                 "description",
                 "awsApiKey",
                 "awsSecret",
@@ -11830,11 +12197,15 @@ class CreateInputSystemByPackInputMsk(BaseModel):
                 "__template_awsApiKey",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -11846,13 +12217,13 @@ class CreateInputSystemByPackInputMsk(BaseModel):
 
 class CreateInputSystemByPackInputKafkaTypedDict(TypedDict):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: TypeOptions
     r"""Connector type identifier."""
     brokers: List[str]
     r"""Enter each Kafka bootstrap server you want to use. Specify the hostname and port (such as mykafkabroker:9092) or just the hostname (in which case @{product} will assign port 9092)."""
     topics: List[str]
-    r"""Topic to subscribe to. Warning: To optimize performance, Cribl suggests subscribing each Kafka Source to a single topic only."""
+    r"""Topic to subscribe to. Warning: Multiple entries are supported, but will degrade throughput. To optimize performance, Cribl suggests subscribing each Kafka Source to a single topic only."""
     disabled: NotRequired[bool]
     r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
@@ -11868,6 +12239,7 @@ class CreateInputSystemByPackInputKafkaTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     group_id: NotRequired[str]
     r"""The consumer group to which this instance belongs. Defaults to 'Cribl'."""
     from_beginning: NotRequired[bool]
@@ -11894,6 +12266,8 @@ class CreateInputSystemByPackInputKafkaTypedDict(TypedDict):
     r"""Authentication parameters to use when connecting to brokers. Using TLS is highly recommended."""
     tls: NotRequired[TLSSettingsClientSideTypeCaPathCertPathTypedDict]
     r"""TLS settings (client side)"""
+    dynamic_headers_field: NotRequired[str]
+    r"""When presented, this field which contains metadata, will be injected into the Destination metadata and used to batch events."""
     session_timeout: NotRequired[float]
     r"""
     Timeout used to detect client failures when using Kafka's group-management facilities.
@@ -11922,6 +12296,10 @@ class CreateInputSystemByPackInputKafkaTypedDict(TypedDict):
     r"""Maximum number of network errors before the consumer re-creates a socket"""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
+    auto_parse: NotRequired[bool]
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+    event_discovery: NotRequired[EventTypeDiscoveryTypeTypedDict]
+    r"""Event type discovery settings for this Source"""
     description: NotRequired[str]
     r"""Optional description for this configuration."""
     template_environment: NotRequired[str]
@@ -11938,7 +12316,7 @@ class CreateInputSystemByPackInputKafkaTypedDict(TypedDict):
 
 class CreateInputSystemByPackInputKafka(BaseModel):
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: TypeOptions
     r"""Connector type identifier."""
@@ -11947,7 +12325,7 @@ class CreateInputSystemByPackInputKafka(BaseModel):
     r"""Enter each Kafka bootstrap server you want to use. Specify the hostname and port (such as mykafkabroker:9092) or just the hostname (in which case @{product} will assign port 9092)."""
 
     topics: List[str]
-    r"""Topic to subscribe to. Warning: To optimize performance, Cribl suggests subscribing each Kafka Source to a single topic only."""
+    r"""Topic to subscribe to. Warning: Multiple entries are supported, but will degrade throughput. To optimize performance, Cribl suggests subscribing each Kafka Source to a single topic only."""
 
     disabled: Optional[bool] = None
     r"""If true, the Source is disabled and will not collect data."""
@@ -11973,6 +12351,7 @@ class CreateInputSystemByPackInputKafka(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     group_id: Annotated[Optional[str], pydantic.Field(alias="groupId")] = None
     r"""The consumer group to which this instance belongs. Defaults to 'Cribl'."""
@@ -12028,6 +12407,11 @@ class CreateInputSystemByPackInputKafka(BaseModel):
     tls: Optional[TLSSettingsClientSideTypeCaPathCertPath] = None
     r"""TLS settings (client side)"""
 
+    dynamic_headers_field: Annotated[
+        Optional[str], pydantic.Field(alias="dynamicHeadersField")
+    ] = None
+    r"""When presented, this field which contains metadata, will be injected into the Destination metadata and used to batch events."""
+
     session_timeout: Annotated[
         Optional[float], pydantic.Field(alias="sessionTimeout")
     ] = None
@@ -12079,6 +12463,14 @@ class CreateInputSystemByPackInputKafka(BaseModel):
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
 
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""Detect the Datatype of each event and extract its top-level fields before the data reaches any of the processing pipelines (pre-processing, main processing, post-processing)"""
+
+    event_discovery: Annotated[
+        Optional[EventTypeDiscoveryType], pydantic.Field(alias="eventDiscovery")
+    ] = None
+    r"""Event type discovery settings for this Source"""
+
     description: Optional[str] = None
     r"""Optional description for this configuration."""
 
@@ -12108,6 +12500,9 @@ class CreateInputSystemByPackInputKafka(BaseModel):
     r"""Binds 'groupId' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'groupId' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -12132,6 +12527,7 @@ class CreateInputSystemByPackInputKafka(BaseModel):
                 "reauthenticationThreshold",
                 "sasl",
                 "tls",
+                "dynamicHeadersField",
                 "sessionTimeout",
                 "rebalanceTimeout",
                 "heartbeatInterval",
@@ -12141,6 +12537,8 @@ class CreateInputSystemByPackInputKafka(BaseModel):
                 "maxBytes",
                 "maxSocketErrors",
                 "metadata",
+                "autoParse",
+                "eventDiscovery",
                 "description",
                 "__template_environment",
                 "__template_streamtags",
@@ -12149,11 +12547,15 @@ class CreateInputSystemByPackInputKafka(BaseModel):
                 "__template_groupId",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -12173,7 +12575,7 @@ class CreateInputSystemByPackInputCollectionTypedDict(TypedDict):
     r"""Input settings for a collection job, including event breaking, routing, and preprocessing options."""
 
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     type: CreateInputSystemByPackInputCollectionType
     r"""Resource type identifier."""
     disabled: NotRequired[bool]
@@ -12191,6 +12593,7 @@ class CreateInputSystemByPackInputCollectionTypedDict(TypedDict):
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     breaker_rulesets: NotRequired[List[str]]
     r"""A list of event-breaking rulesets that will be applied, in order, to the input data stream"""
     stale_channel_flush_ms: NotRequired[float]
@@ -12199,6 +12602,8 @@ class CreateInputSystemByPackInputCollectionTypedDict(TypedDict):
     r"""Optional preprocessing step that pipes collected data through an external command before ingestion."""
     throttle_rate_per_sec: NotRequired[str]
     r"""Rate (in bytes per second) to throttle while writing to an output. Accepts values with multiple-byte units, such as KB, MB, and GB. (Example: 42 MB) Default value of 0 specifies no throttling."""
+    throttle_burst_disabled: NotRequired[bool]
+    r"""When bursts are disabled, the throttle rate is a hard limit and applies immediately. Otherwise, the throttle rate is an average over 1 hour and traffic may temporarily exceed the limit (bursts). Bursts are allowed by default. Applies only when Throttling is set."""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     output: NotRequired[str]
@@ -12213,7 +12618,7 @@ class CreateInputSystemByPackInputCollection(BaseModel):
     r"""Input settings for a collection job, including event breaking, routing, and preprocessing options."""
 
     id: str
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     type: CreateInputSystemByPackInputCollectionType
     r"""Resource type identifier."""
@@ -12242,6 +12647,7 @@ class CreateInputSystemByPackInputCollection(BaseModel):
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     breaker_rulesets: Annotated[
         Optional[List[str]], pydantic.Field(alias="breakerRulesets")
@@ -12261,6 +12667,11 @@ class CreateInputSystemByPackInputCollection(BaseModel):
     ] = None
     r"""Rate (in bytes per second) to throttle while writing to an output. Accepts values with multiple-byte units, such as KB, MB, and GB. (Example: 42 MB) Default value of 0 specifies no throttling."""
 
+    throttle_burst_disabled: Annotated[
+        Optional[bool], pydantic.Field(alias="throttleBurstDisabled")
+    ] = None
+    r"""When bursts are disabled, the throttle rate is a hard limit and applies immediately. Otherwise, the throttle rate is an average over 1 hour and traffic may temporarily exceed the limit (bursts). Bursts are allowed by default. Applies only when Throttling is set."""
+
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
 
@@ -12278,6 +12689,9 @@ class CreateInputSystemByPackInputCollection(BaseModel):
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -12293,17 +12707,22 @@ class CreateInputSystemByPackInputCollection(BaseModel):
                 "staleChannelFlushMs",
                 "preprocess",
                 "throttleRatePerSec",
+                "throttleBurstDisabled",
                 "metadata",
                 "output",
                 "__template_environment",
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -12316,78 +12735,111 @@ class CreateInputSystemByPackInputCollection(BaseModel):
 CreateInputSystemByPackInputTypedDict = TypeAliasType(
     "CreateInputSystemByPackInputTypedDict",
     Union[
-        CreateInputSystemByPackInputDatagenTypedDict,
         CreateInputSystemByPackInputCriblTypedDict,
+        CreateInputSystemByPackInputDatagenTypedDict,
         CreateInputSystemByPackInputKubeEventsTypedDict,
-        CreateInputSystemByPackInputAppleUnifiedLogsTypedDict,
         CreateInputSystemByPackInputCriblmetricsTypedDict,
-        CreateInputSystemByPackInputCollectionTypedDict,
-        CreateInputSystemByPackInputKubeMetricsTypedDict,
+        CreateInputSystemByPackInputAppleUnifiedLogsTypedDict,
         CreateInputSystemByPackInputSystemStateTypedDict,
+        CreateInputSystemByPackInputKubeMetricsTypedDict,
+        CreateInputSystemByPackInputCollectionTypedDict,
         CreateInputSystemByPackInputWindowsMetricsTypedDict,
         CreateInputSystemByPackInputSystemMetricsTypedDict,
-        CreateInputSystemByPackInputJournalFilesTypedDict,
-        CreateInputSystemByPackInputModelDrivenTelemetryTypedDict,
-        CreateInputSystemByPackInputExecTypedDict,
-        CreateInputSystemByPackInputRawUDPTypedDict,
         CreateInputSystemByPackInputKubeLogsTypedDict,
+        CreateInputSystemByPackInputModelDrivenTelemetryTypedDict,
+        CreateInputSystemByPackInputJournalFilesTypedDict,
+        CreateInputSystemByPackInputProofpointPodTypedDict,
+        CreateInputSystemByPackInputExecTypedDict,
         CreateInputSystemByPackInputSnmpTypedDict,
-        CreateInputSystemByPackInputWinEventLogsTypedDict,
         CreateInputSystemByPackInputMetricsTypedDict,
-        CreateInputSystemByPackInputCriblTCPTypedDict,
+        CreateInputSystemByPackInputAnthropicEnterpriseAnalyticsTypedDict,
+        CreateInputSystemByPackInputNetskopeTypedDict,
+        CreateInputSystemByPackInputRawUDPTypedDict,
+        CreateInputSystemByPackInputSentineloneTypedDict,
         CreateInputSystemByPackInputNetflowTypedDict,
+        CreateInputSystemByPackInputWinEventLogsTypedDict,
+        CreateInputSystemByPackInputCriblTCPTypedDict,
         CreateInputSystemByPackInputOpenaiTypedDict,
-        CreateInputSystemByPackInputEventhubAmqpTypedDict,
         CreateInputSystemByPackInputTcpjsonTypedDict,
         CreateInputSystemByPackInputOktaTypedDict,
-        CreateInputSystemByPackInputGooglePubsubTypedDict,
+        CreateInputSystemByPackInputCheckPointSaseSyslogTypedDict,
+        CreateInputSystemByPackInputEventhubAmqpTypedDict,
         CreateInputSystemByPackInputCriblHTTPTypedDict,
-        CreateInputSystemByPackInputOffice365ServiceTypedDict,
-        CreateInputSystemByPackInputFirehoseTypedDict,
-        CreateInputSystemByPackInputTCPTypedDict,
+        CreateInputSystemByPackInputGooglePubsubTypedDict,
         CreateInputSystemByPackInputWizTypedDict,
         CreateInputSystemByPackInputAnthropicComplianceTypedDict,
+        CreateInputSystemByPackInputFirehoseTypedDict,
+        CreateInputSystemByPackInputOffice365ServiceTypedDict,
+        CreateInputSystemByPackInputSailpointHecTypedDict,
+        CreateInputSystemByPackInputSalesforceTypedDict,
+        CreateInputSystemByPackInputAkamaiHecTypedDict,
+        CreateInputSystemByPackInputTCPTypedDict,
         CreateInputSystemByPackInputDatadogAgentTypedDict,
-        CreateInputSystemByPackInputSplunkTypedDict,
+        CreateInputSystemByPackInputLitellmTypedDict,
         CreateInputSystemByPackInputOffice365MgmtTypedDict,
-        CreateInputSystemByPackInputAppscopeTypedDict,
-        CreateInputSystemByPackInputFileTypedDict,
         CreateInputSystemByPackInputAzureVnetFlowLogTypedDict,
+        CreateInputSystemByPackInputSplunkTypedDict,
+        CreateInputSystemByPackInputBeyondtrustHecTypedDict,
         CreateInputSystemByPackInputWefTypedDict,
         CreateInputSystemByPackInputLokiTypedDict,
         CreateInputSystemByPackInputWizWebhookTypedDict,
-        CreateInputSystemByPackInputPrometheusRwTypedDict,
+        CreateInputSystemByPackInputZoomWebhookTypedDict,
         CreateInputSystemByPackInputUpwindHecTypedDict,
+        CreateInputSystemByPackInputAquaSecurityHecTypedDict,
         CreateInputSystemByPackInputSysdigHecTypedDict,
+        CreateInputSystemByPackInputTrellixHecTypedDict,
+        CreateInputSystemByPackInputTrendMicroVisionOneTypedDict,
+        CreateInputSystemByPackInputMimecastHecTypedDict,
+        CreateInputSystemByPackInputHashicorpHcpVaultDedicatedTypedDict,
+        CreateInputSystemByPackInputPrometheusRwTypedDict,
+        CreateInputSystemByPackInputVectraAiHecTypedDict,
+        CreateInputSystemByPackInputGigamonHecTypedDict,
+        CreateInputSystemByPackInputPingIdentityPingoneTypedDict,
+        CreateInputSystemByPackInputExtrahopRevealx360TypedDict,
+        CreateInputSystemByPackInputMicrosoftCopilotTypedDict,
+        CreateInputSystemByPackInputOpenaiComplianceLogsTypedDict,
         CreateInputSystemByPackInputZscalerHecTypedDict,
-        CreateInputSystemByPackInputKafkaTypedDict,
+        CreateInputSystemByPackInputF5BigIPTypedDict,
         CreateInputSystemByPackInputCriblLakeHTTPTypedDict,
-        CreateInputSystemByPackInputConfluentCloudTypedDict,
         CreateInputSystemByPackInputHTTPTypedDict,
         CreateInputSystemByPackInputEventhubTypedDict,
-        CreateInputSystemByPackInputOpenaiComplianceLogsTypedDict,
         CreateInputSystemByPackInputCloudflareHecTypedDict,
-        CreateInputSystemByPackInputAzureBlobTypedDict,
-        CreateInputSystemByPackInputOpenTelemetryTypedDict,
         CreateInputSystemByPackInputElasticTypedDict,
-        CreateInputSystemByPackInputSplunkHecTypedDict,
-        CreateInputSystemByPackInputSqsTypedDict,
-        CreateInputSystemByPackInputOffice365MsgTraceTypedDict,
+        CreateInputSystemByPackInputConfluentCloudTypedDict,
+        CreateInputSystemByPackInputFileTypedDict,
+        CreateInputSystemByPackInputKafkaTypedDict,
+        CreateInputSystemByPackInputAzureBlobTypedDict,
         CreateInputSystemByPackInputMicrosoftGraphTypedDict,
+        CreateInputSystemByPackInputSplunkHecTypedDict,
+        CreateInputSystemByPackInputOffice365MsgTraceTypedDict,
+        CreateInputSystemByPackInputSqsTypedDict,
         CreateInputSystemByPackInputKinesisTypedDict,
-        CreateInputSystemByPackInputHTTPRawTypedDict,
         CreateInputSystemByPackInputSplunkSearchTypedDict,
+        CreateInputSystemByPackInputHTTPRawTypedDict,
         CreateInputSystemByPackInputServicenowTableTypedDict,
+        CreateInputSystemByPackInputOpenTelemetryTypedDict,
         CreateInputSystemByPackInputMskTypedDict,
         CreateInputSystemByPackInputEdgePrometheusTypedDict,
         CreateInputSystemByPackInputCrowdstrikeTypedDict,
         CreateInputSystemByPackInputBedrockS3TypedDict,
-        CreateInputSystemByPackInputPrometheusTypedDict,
         CreateInputSystemByPackInputSecurityLakeTypedDict,
+        CreateInputSystemByPackInputPrometheusTypedDict,
         CreateInputSystemByPackInputS3TypedDict,
-        CreateInputSystemByPackInputS3InventoryTypedDict,
-        CreateInputSystemByPackInputSyslogUnionTypedDict,
+        CreateInputSystemByPackInputInfobloxSyslogUnionTypedDict,
+        CreateInputSystemByPackInputNetgatePfsenseSyslogUnionTypedDict,
+        CreateInputSystemByPackInputSonicwallSyslogUnionTypedDict,
+        CreateInputSystemByPackInputUbiquitiUnifiSyslogUnionTypedDict,
         CreateInputSystemByPackInputGrafanaUnionTypedDict,
+        CreateInputSystemByPackInputCiscoAsaSyslogUnionTypedDict,
+        CreateInputSystemByPackInputWatchguardFireboxSyslogUnionTypedDict,
+        CreateInputSystemByPackInputSophosXgXgsFirewallSyslogUnionTypedDict,
+        CreateInputSystemByPackInputVmwareEsxiVcenterSyslogUnionTypedDict,
+        CreateInputSystemByPackInputFortigateSyslogUnionTypedDict,
+        CreateInputSystemByPackInputSyslogUnionTypedDict,
+        CreateInputSystemByPackInputCiscoMerakiSyslogUnionTypedDict,
+        CreateInputSystemByPackInputCiscoSecureFirewallSyslogUnionTypedDict,
+        CreateInputSystemByPackInputJuniperJunosSyslogUnionTypedDict,
+        CreateInputSystemByPackInputCiscoIosSyslogUnionTypedDict,
     ],
 )
 r"""Input object."""
@@ -12445,7 +12897,6 @@ CreateInputSystemByPackInput = Annotated[
         Annotated[CreateInputSystemByPackInputCriblmetrics, Tag("criblmetrics")],
         Annotated[CreateInputSystemByPackInputMetrics, Tag("metrics")],
         Annotated[CreateInputSystemByPackInputS3, Tag("s3")],
-        Annotated[CreateInputSystemByPackInputS3Inventory, Tag("s3_inventory")],
         Annotated[CreateInputSystemByPackInputSnmp, Tag("snmp")],
         Annotated[CreateInputSystemByPackInputOpenTelemetry, Tag("open_telemetry")],
         Annotated[
@@ -12454,9 +12905,48 @@ CreateInputSystemByPackInput = Annotated[
         ],
         Annotated[CreateInputSystemByPackInputSqs, Tag("sqs")],
         Annotated[CreateInputSystemByPackInputSyslogUnion, Tag("syslog")],
+        Annotated[
+            CreateInputSystemByPackInputCheckPointSaseSyslog,
+            Tag("check_point_sase_syslog"),
+        ],
+        Annotated[
+            CreateInputSystemByPackInputCiscoAsaSyslogUnion, Tag("cisco_asa_syslog")
+        ],
+        Annotated[
+            CreateInputSystemByPackInputCiscoMerakiSyslogUnion,
+            Tag("cisco_meraki_syslog"),
+        ],
+        Annotated[
+            CreateInputSystemByPackInputFortigateSyslogUnion, Tag("fortigate_syslog")
+        ],
+        Annotated[
+            CreateInputSystemByPackInputVmwareEsxiVcenterSyslogUnion,
+            Tag("vmware_esxi_vcenter_syslog"),
+        ],
+        Annotated[
+            CreateInputSystemByPackInputNetgatePfsenseSyslogUnion,
+            Tag("netgate_pfsense_syslog"),
+        ],
+        Annotated[
+            CreateInputSystemByPackInputWatchguardFireboxSyslogUnion,
+            Tag("watchguard_firebox_syslog"),
+        ],
+        Annotated[
+            CreateInputSystemByPackInputInfobloxSyslogUnion, Tag("infoblox_syslog")
+        ],
+        Annotated[
+            CreateInputSystemByPackInputUbiquitiUnifiSyslogUnion,
+            Tag("ubiquiti_unifi_syslog"),
+        ],
+        Annotated[
+            CreateInputSystemByPackInputSonicwallSyslogUnion, Tag("sonicwall_syslog")
+        ],
+        Annotated[
+            CreateInputSystemByPackInputSophosXgXgsFirewallSyslogUnion,
+            Tag("sophos_xg_xgs_firewall_syslog"),
+        ],
         Annotated[CreateInputSystemByPackInputFile, Tag("file")],
         Annotated[CreateInputSystemByPackInputTCP, Tag("tcp")],
-        Annotated[CreateInputSystemByPackInputAppscope, Tag("appscope")],
         Annotated[CreateInputSystemByPackInputWef, Tag("wef")],
         Annotated[CreateInputSystemByPackInputWinEventLogs, Tag("win_event_logs")],
         Annotated[
@@ -12471,10 +12961,20 @@ CreateInputSystemByPackInput = Annotated[
         Annotated[CreateInputSystemByPackInputSecurityLake, Tag("security_lake")],
         Annotated[CreateInputSystemByPackInputBedrockS3, Tag("bedrock_s3")],
         Annotated[CreateInputSystemByPackInputServicenowTable, Tag("servicenow_table")],
+        Annotated[CreateInputSystemByPackInputProofpointPod, Tag("proofpoint_pod")],
         Annotated[CreateInputSystemByPackInputZscalerHec, Tag("zscaler_hec")],
         Annotated[CreateInputSystemByPackInputCloudflareHec, Tag("cloudflare_hec")],
         Annotated[CreateInputSystemByPackInputSysdigHec, Tag("sysdig_hec")],
         Annotated[CreateInputSystemByPackInputUpwindHec, Tag("upwind_hec")],
+        Annotated[CreateInputSystemByPackInputTrellixHec, Tag("trellix_hec")],
+        Annotated[CreateInputSystemByPackInputSalesforce, Tag("salesforce")],
+        Annotated[CreateInputSystemByPackInputSailpointHec, Tag("sailpoint_hec")],
+        Annotated[
+            CreateInputSystemByPackInputExtrahopRevealx360, Tag("extrahop_revealx_360")
+        ],
+        Annotated[
+            CreateInputSystemByPackInputAquaSecurityHec, Tag("aqua_security_hec")
+        ],
         Annotated[
             CreateInputSystemByPackInputOpenaiComplianceLogs,
             Tag("openai_compliance_logs"),
@@ -12482,7 +12982,47 @@ CreateInputSystemByPackInput = Annotated[
         Annotated[
             CreateInputSystemByPackInputAnthropicCompliance, Tag("anthropic_compliance")
         ],
+        Annotated[
+            CreateInputSystemByPackInputAnthropicEnterpriseAnalytics,
+            Tag("anthropic_enterprise_analytics"),
+        ],
+        Annotated[
+            CreateInputSystemByPackInputMicrosoftCopilot, Tag("microsoft_copilot")
+        ],
         Annotated[CreateInputSystemByPackInputOkta, Tag("okta")],
+        Annotated[CreateInputSystemByPackInputSentinelone, Tag("sentinelone")],
+        Annotated[CreateInputSystemByPackInputAkamaiHec, Tag("akamai_hec")],
+        Annotated[
+            CreateInputSystemByPackInputPingIdentityPingone,
+            Tag("ping_identity_pingone"),
+        ],
+        Annotated[CreateInputSystemByPackInputGigamonHec, Tag("gigamon_hec")],
+        Annotated[CreateInputSystemByPackInputVectraAiHec, Tag("vectra_ai_hec")],
+        Annotated[CreateInputSystemByPackInputF5BigIP, Tag("f5_big_ip")],
+        Annotated[CreateInputSystemByPackInputBeyondtrustHec, Tag("beyondtrust_hec")],
+        Annotated[
+            CreateInputSystemByPackInputHashicorpHcpVaultDedicated,
+            Tag("hashicorp_hcp_vault_dedicated"),
+        ],
+        Annotated[CreateInputSystemByPackInputMimecastHec, Tag("mimecast_hec")],
+        Annotated[
+            CreateInputSystemByPackInputTrendMicroVisionOne,
+            Tag("trend_micro_vision_one"),
+        ],
+        Annotated[CreateInputSystemByPackInputZoomWebhook, Tag("zoom_webhook")],
+        Annotated[CreateInputSystemByPackInputNetskope, Tag("netskope")],
+        Annotated[CreateInputSystemByPackInputLitellm, Tag("litellm")],
+        Annotated[
+            CreateInputSystemByPackInputCiscoSecureFirewallSyslogUnion,
+            Tag("cisco_secure_firewall_syslog"),
+        ],
+        Annotated[
+            CreateInputSystemByPackInputJuniperJunosSyslogUnion,
+            Tag("juniper_junos_syslog"),
+        ],
+        Annotated[
+            CreateInputSystemByPackInputCiscoIosSyslogUnion, Tag("cisco_ios_syslog")
+        ],
     ],
     Discriminator(lambda m: get_discriminator(m, "type", "type")),
 ]
@@ -12510,22 +13050,6 @@ class CreateInputSystemByPackRequest(BaseModel):
 
 
 try:
-    CreateInputSystemByPackCollectors.model_rebuild()
-except NameError:
-    pass
-try:
-    CreateInputSystemByPackInputSystemStatePersistence.model_rebuild()
-except NameError:
-    pass
-try:
-    CreateInputSystemByPackInputSystemState.model_rebuild()
-except NameError:
-    pass
-try:
-    CreateInputSystemByPackInputSystemMetricsCPU.model_rebuild()
-except NameError:
-    pass
-try:
     CreateInputSystemByPackInputSystemMetricsNetwork.model_rebuild()
 except NameError:
     pass
@@ -12550,15 +13074,27 @@ try:
 except NameError:
     pass
 try:
-    CreateInputSystemByPackSplunkHecMetadata.model_rebuild()
+    CreateInputSystemByPackInputHTTPAuthTypeSecretConstraintSplunkHecMetadata.model_rebuild()
 except NameError:
     pass
 try:
-    CreateInputSystemByPackElasticsearchMetadata.model_rebuild()
+    CreateInputSystemByPackInputHTTPAuthTypeSecretConstraintElasticsearchMetadata.model_rebuild()
 except NameError:
     pass
 try:
-    CreateInputSystemByPackAuthTokensExt.model_rebuild()
+    CreateInputSystemByPackInputCriblLakeHTTPInputHTTPAuthTypeSecretConstraint.model_rebuild()
+except NameError:
+    pass
+try:
+    CreateInputSystemByPackInputHTTPAuthTokensExtItemsTypeSplunkHecMetadata.model_rebuild()
+except NameError:
+    pass
+try:
+    CreateInputSystemByPackInputHTTPAuthTokensExtItemsTypeElasticsearchMetadata.model_rebuild()
+except NameError:
+    pass
+try:
+    CreateInputSystemByPackInputHTTPAuthTokensExtItemsType.model_rebuild()
 except NameError:
     pass
 try:
@@ -12602,7 +13138,7 @@ try:
 except NameError:
     pass
 try:
-    CreateInputSystemByPackCheckpointing.model_rebuild()
+    CreateInputSystemByPackInputEventhubAmqpCheckpointing.model_rebuild()
 except NameError:
     pass
 try:
@@ -12711,6 +13247,10 @@ except NameError:
     pass
 try:
     CreateInputSystemByPackInputSplunkSearch.model_rebuild()
+except NameError:
+    pass
+try:
+    CreateInputSystemByPackInputSplunkAuthToken.model_rebuild()
 except NameError:
     pass
 try:

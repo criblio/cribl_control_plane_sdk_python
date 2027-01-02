@@ -5,7 +5,13 @@ from .runsettingstypesavedjobresponsecollectionschedule import (
     RunSettingsTypeSavedJobResponseCollectionSchedule,
     RunSettingsTypeSavedJobResponseCollectionScheduleTypedDict,
 )
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import model_serializer
 from typing import Optional
@@ -26,6 +32,7 @@ class ScheduleTypeSavedJobResponseCollectionTypedDict(TypedDict):
     max_concurrent_runs: NotRequired[float]
     r"""The maximum number of instances of this scheduled job that may be running at any time"""
     run: NotRequired[RunSettingsTypeSavedJobResponseCollectionScheduleTypedDict]
+    r"""Run settings that control how the scheduled job executes, including log level, task sizing, and timeout."""
 
 
 class ScheduleTypeSavedJobResponseCollection(BaseModel):
@@ -51,8 +58,12 @@ class ScheduleTypeSavedJobResponseCollection(BaseModel):
     r"""The maximum number of instances of this scheduled job that may be running at any time"""
 
     run: Optional[RunSettingsTypeSavedJobResponseCollectionSchedule] = None
+    r"""Run settings that control how the scheduled job executes, including log level, task sizing, and timeout."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -64,11 +75,15 @@ class ScheduleTypeSavedJobResponseCollection(BaseModel):
                 "run",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

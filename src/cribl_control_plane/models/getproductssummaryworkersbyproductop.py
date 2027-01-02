@@ -3,7 +3,13 @@
 from __future__ import annotations
 from .productscore import ProductsCore
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from cribl_control_plane.utils import (
     FieldMetadata,
     PathParamMetadata,
@@ -19,7 +25,7 @@ class GetProductsSummaryWorkersByProductRequestTypedDict(TypedDict):
     product: ProductsCore
     r"""Name of the Cribl product to get the count of Worker, Edge, or Outpost Nodes for."""
     filter_exp: NotRequired[str]
-    r"""Filter expression to evaluate against Nodes for inclusion in the response."""
+    r"""Filter expression to evaluate against Nodes for inclusion in the response (for example, <code>status=='healthy'</code>)."""
 
 
 class GetProductsSummaryWorkersByProductRequest(BaseModel):
@@ -34,7 +40,7 @@ class GetProductsSummaryWorkersByProductRequest(BaseModel):
         pydantic.Field(alias="filterExp"),
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Filter expression to evaluate against Nodes for inclusion in the response."""
+    r"""Filter expression to evaluate against Nodes for inclusion in the response (for example, <code>status=='healthy'</code>)."""
 
     @field_serializer("product")
     def serialize_product(self, value):
@@ -46,13 +52,20 @@ class GetProductsSummaryWorkersByProductRequest(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["filterExp"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

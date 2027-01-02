@@ -5,7 +5,13 @@ from .featureflagoverrideconfsystemsettingsconf import (
     FeatureFlagOverrideConfSystemSettingsConf,
     FeatureFlagOverrideConfSystemSettingsConfTypedDict,
 )
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import model_serializer
 from typing import List, Optional
@@ -13,37 +19,54 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class SupportTypeSystemSettingsConfTypedDict(TypedDict):
+    r"""Support and diagnostics settings."""
+
     feature_flag_overrides: NotRequired[
         List[FeatureFlagOverrideConfSystemSettingsConfTypedDict]
     ]
-    log_file_max_files: NotRequired[float]
+    r"""List of feature flag overrides applied to this Cribl instance."""
+    log_file_max_files: NotRequired[int]
+    r"""Maximum number of log files to retain before rotating."""
     log_file_max_size: NotRequired[str]
+    r"""Maximum size of each log file. Value is a numeral and unit such as <code>10 MB</code>."""
 
 
 class SupportTypeSystemSettingsConf(BaseModel):
+    r"""Support and diagnostics settings."""
+
     feature_flag_overrides: Annotated[
         Optional[List[FeatureFlagOverrideConfSystemSettingsConf]],
         pydantic.Field(alias="featureFlagOverrides"),
     ] = None
+    r"""List of feature flag overrides applied to this Cribl instance."""
 
     log_file_max_files: Annotated[
-        Optional[float], pydantic.Field(alias="logFileMaxFiles")
+        Optional[int], pydantic.Field(alias="logFileMaxFiles")
     ] = None
+    r"""Maximum number of log files to retain before rotating."""
 
     log_file_max_size: Annotated[
         Optional[str], pydantic.Field(alias="logFileMaxSize")
     ] = None
+    r"""Maximum size of each log file. Value is a numeral and unit such as <code>10 MB</code>."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             ["featureFlagOverrides", "logFileMaxFiles", "logFileMaxSize"]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

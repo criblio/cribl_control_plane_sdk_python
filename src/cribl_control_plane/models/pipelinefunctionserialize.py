@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from cribl_control_plane.utils.unions import parse_open_union
 from enum import Enum
 from functools import partial
@@ -14,13 +20,13 @@ from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
 class PipelineFunctionSerializeID(str, Enum):
-    r"""Function ID"""
+    r"""Identifier of the Function. Always <code>serialize</code>"""
 
     SERIALIZE = "serialize"
 
 
 class SerializeTypeCsvType(str, Enum, metaclass=utils.OpenEnumMeta):
-    r"""Data output format"""
+    r"""Data output format."""
 
     # CSV
     CSV = "csv"
@@ -38,7 +44,7 @@ class SerializeTypeCsvType(str, Enum, metaclass=utils.OpenEnumMeta):
 
 class SerializeTypeCsvTypedDict(TypedDict):
     type: SerializeTypeCsvType
-    r"""Data output format"""
+    r"""Data output format."""
     fields: NotRequired[List[str]]
     r"""Required for CSV, ELFF, CLF, and Delimited values. All other formats support wildcard field lists. Examples: host, array*, !host *"""
     src_field: NotRequired[str]
@@ -55,7 +61,7 @@ class SerializeTypeCsvTypedDict(TypedDict):
 
 class SerializeTypeCsv(BaseModel):
     type: SerializeTypeCsvType
-    r"""Data output format"""
+    r"""Data output format."""
 
     fields: Optional[List[str]] = None
     r"""Required for CSV, ELFF, CLF, and Delimited values. All other formats support wildcard field lists. Examples: host, array*, !host *"""
@@ -89,6 +95,9 @@ class SerializeTypeCsv(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -100,11 +109,15 @@ class SerializeTypeCsv(BaseModel):
                 "keyValueDelimiter",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -115,7 +128,7 @@ class SerializeTypeCsv(BaseModel):
 
 
 class SerializeTypeDelimType(str, Enum, metaclass=utils.OpenEnumMeta):
-    r"""Data output format"""
+    r"""Data output format."""
 
     # CSV
     CSV = "csv"
@@ -133,7 +146,7 @@ class SerializeTypeDelimType(str, Enum, metaclass=utils.OpenEnumMeta):
 
 class SerializeTypeDelimTypedDict(TypedDict):
     type: SerializeTypeDelimType
-    r"""Data output format"""
+    r"""Data output format."""
     delim_char: NotRequired[str]
     r"""Delimiter character to use to split values. If left blank, will default to ','."""
     quote_char: NotRequired[str]
@@ -158,7 +171,7 @@ class SerializeTypeDelimTypedDict(TypedDict):
 
 class SerializeTypeDelim(BaseModel):
     type: SerializeTypeDelimType
-    r"""Data output format"""
+    r"""Data output format."""
 
     delim_char: Annotated[Optional[str], pydantic.Field(alias="delimChar")] = None
     r"""Delimiter character to use to split values. If left blank, will default to ','."""
@@ -204,6 +217,9 @@ class SerializeTypeDelim(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -219,11 +235,15 @@ class SerializeTypeDelim(BaseModel):
                 "keyValueDelimiter",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -234,7 +254,7 @@ class SerializeTypeDelim(BaseModel):
 
 
 class SerializeTypeKvpType(str, Enum, metaclass=utils.OpenEnumMeta):
-    r"""Data output format"""
+    r"""Data output format."""
 
     # CSV
     CSV = "csv"
@@ -252,7 +272,7 @@ class SerializeTypeKvpType(str, Enum, metaclass=utils.OpenEnumMeta):
 
 class SerializeTypeKvpTypedDict(TypedDict):
     type: SerializeTypeKvpType
-    r"""Data output format"""
+    r"""Data output format."""
     clean_fields: NotRequired[bool]
     r"""Clean field names by replacing non-[a-zA-Z0-9] characters with _"""
     fields: NotRequired[List[str]]
@@ -269,7 +289,7 @@ class SerializeTypeKvpTypedDict(TypedDict):
 
 class SerializeTypeKvp(BaseModel):
     type: SerializeTypeKvpType
-    r"""Data output format"""
+    r"""Data output format."""
 
     clean_fields: Annotated[Optional[bool], pydantic.Field(alias="cleanFields")] = None
     r"""Clean field names by replacing non-[a-zA-Z0-9] characters with _"""
@@ -303,6 +323,9 @@ class SerializeTypeKvp(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -314,11 +337,15 @@ class SerializeTypeKvp(BaseModel):
                 "dstField",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -336,6 +363,7 @@ PipelineFunctionSerializeConfTypedDict = TypeAliasType(
         SerializeTypeDelimTypedDict,
     ],
 )
+r"""Configuration specific to the Pipeline Function."""
 
 
 class UnknownPipelineFunctionSerializeConf(BaseModel):
@@ -372,53 +400,63 @@ PipelineFunctionSerializeConf = Annotated[
         )
     ),
 ]
+r"""Configuration specific to the Pipeline Function."""
 
 
 class PipelineFunctionSerializeTypedDict(TypedDict):
     id: PipelineFunctionSerializeID
-    r"""Function ID"""
+    r"""Identifier of the Function. Always <code>serialize</code>"""
     conf: PipelineFunctionSerializeConfTypedDict
+    r"""Configuration specific to the Pipeline Function."""
     filter_: NotRequired[str]
-    r"""Filter that selects data to be fed through this Function"""
+    r"""JavaScript expression that selects data to pass through the Function."""
     description: NotRequired[str]
-    r"""Simple description of this step"""
+    r"""Brief description of the Pipeline function."""
     disabled: NotRequired[bool]
-    r"""If true, data will not be pushed through this function"""
+    r"""If <code>true</code>, disable the Pipeline function so that events are not passed through it. Otherwise, <code>false</code>."""
     final: NotRequired[bool]
-    r"""If enabled, stops the results of this Function from being passed to the downstream Functions"""
+    r"""If <code>true</code>, stop passing events to downstream Pipeline Functions after the Function executes. Otherwise, <code>false</code>."""
     group_id: NotRequired[str]
-    r"""Group ID"""
+    r"""Unique identifier of the group that contains the Pipeline Function."""
 
 
 class PipelineFunctionSerialize(BaseModel):
     id: PipelineFunctionSerializeID
-    r"""Function ID"""
+    r"""Identifier of the Function. Always <code>serialize</code>"""
 
     conf: PipelineFunctionSerializeConf
+    r"""Configuration specific to the Pipeline Function."""
 
     filter_: Annotated[Optional[str], pydantic.Field(alias="filter")] = None
-    r"""Filter that selects data to be fed through this Function"""
+    r"""JavaScript expression that selects data to pass through the Function."""
 
     description: Optional[str] = None
-    r"""Simple description of this step"""
+    r"""Brief description of the Pipeline function."""
 
     disabled: Optional[bool] = None
-    r"""If true, data will not be pushed through this function"""
+    r"""If <code>true</code>, disable the Pipeline function so that events are not passed through it. Otherwise, <code>false</code>."""
 
     final: Optional[bool] = None
-    r"""If enabled, stops the results of this Function from being passed to the downstream Functions"""
+    r"""If <code>true</code>, stop passing events to downstream Pipeline Functions after the Function executes. Otherwise, <code>false</code>."""
 
     group_id: Annotated[Optional[str], pydantic.Field(alias="groupId")] = None
-    r"""Group ID"""
+    r"""Unique identifier of the group that contains the Pipeline Function."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["filter", "description", "disabled", "final", "groupId"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

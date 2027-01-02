@@ -10,18 +10,24 @@ from .executortyperunnablejobexecutor import (
     ExecutorTypeRunnableJobExecutor,
     ExecutorTypeRunnableJobExecutorTypedDict,
 )
-from .jobtypeoptionsrunnablejobcollection import JobTypeOptionsRunnableJobCollection
-from .notification_union import NotificationUnion, NotificationUnionTypedDict
-from .runnablejobcollectiontypecollectionwithbreakerrulesetsconstraint import (
-    RunnableJobCollectionTypeCollectionWithBreakerRulesetsConstraint,
-    RunnableJobCollectionTypeCollectionWithBreakerRulesetsConstraintTypedDict,
+from .inputtyperunnablejobcollection import (
+    InputTypeRunnableJobCollection,
+    InputTypeRunnableJobCollectionTypedDict,
 )
+from .jobtypeoptionsrunnablejobcollection import JobTypeOptionsRunnableJobCollection
+from .notification import Notification, NotificationTypedDict
 from .scheduletypesavedjobresponsecollection import (
     ScheduleTypeSavedJobResponseCollection,
     ScheduleTypeSavedJobResponseCollectionTypedDict,
 )
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import field_serializer, model_serializer
 from typing import Dict, List, Optional, Union
@@ -29,12 +35,16 @@ from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
 class SavedJobResponseScheduledSearchTypedDict(TypedDict):
+    r"""Configuration for a saved scheduled search job, including the search query to run."""
+
     type: JobTypeOptionsRunnableJobCollection
+    r"""Job type"""
     saved_query_id: str
     r"""Identifies which search query to run"""
     id: NotRequired[str]
-    r"""Unique ID for this Job"""
+    r"""Unique name for this Job"""
     description: NotRequired[str]
+    r"""Description"""
     ttl: NotRequired[str]
     r"""Time to keep the job's artifacts on disk after job completion. This also affects how long a job is listed in the Job Inspector."""
     ignore_group_jobs_limit: NotRequired[bool]
@@ -48,27 +58,31 @@ class SavedJobResponseScheduledSearchTypedDict(TypedDict):
     schedule: NotRequired[ScheduleTypeSavedJobResponseCollectionTypedDict]
     r"""Configuration for a scheduled job"""
     streamtags: NotRequired[List[str]]
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
     template_streamtags: NotRequired[str]
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
     saved_state: NotRequired[
         Dict[str, AdditionalPropertiesTypeEnrichedFieldsSavedStateTypedDict]
     ]
     r"""Runtime collection state."""
-    notifications: NotRequired[List[NotificationUnionTypedDict]]
+    notifications: NotRequired[List[NotificationTypedDict]]
     r"""Notification targets."""
 
 
 class SavedJobResponseScheduledSearch(BaseModel):
+    r"""Configuration for a saved scheduled search job, including the search query to run."""
+
     type: JobTypeOptionsRunnableJobCollection
+    r"""Job type"""
 
     saved_query_id: Annotated[str, pydantic.Field(alias="savedQueryId")]
     r"""Identifies which search query to run"""
 
     id: Optional[str] = None
-    r"""Unique ID for this Job"""
+    r"""Unique name for this Job"""
 
     description: Optional[str] = None
+    r"""Description"""
 
     ttl: Optional[str] = None
     r"""Time to keep the job's artifacts on disk after job completion. This also affects how long a job is listed in the Job Inspector."""
@@ -95,7 +109,7 @@ class SavedJobResponseScheduledSearch(BaseModel):
     r"""Configuration for a scheduled job"""
 
     streamtags: Optional[List[str]] = None
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
 
     template_streamtags: Annotated[
         Optional[str], pydantic.Field(alias="__template_streamtags")
@@ -108,7 +122,7 @@ class SavedJobResponseScheduledSearch(BaseModel):
     ] = None
     r"""Runtime collection state."""
 
-    notifications: Optional[List[NotificationUnion]] = None
+    notifications: Optional[List[Notification]] = None
     r"""Notification targets."""
 
     @field_serializer("type")
@@ -121,6 +135,9 @@ class SavedJobResponseScheduledSearch(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -138,11 +155,15 @@ class SavedJobResponseScheduledSearch(BaseModel):
                 "notifications",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -153,11 +174,16 @@ class SavedJobResponseScheduledSearch(BaseModel):
 
 
 class SavedJobResponseExecutorTypedDict(TypedDict):
+    r"""Configuration for a saved executor job, including executor type and run settings."""
+
     type: JobTypeOptionsRunnableJobCollection
+    r"""Job type"""
     executor: ExecutorTypeRunnableJobExecutorTypedDict
+    r"""Executor configuration, including the executor type and its settings."""
     id: NotRequired[str]
-    r"""Unique ID for this Job"""
+    r"""Unique name for this Job"""
     description: NotRequired[str]
+    r"""Description"""
     ttl: NotRequired[str]
     r"""Time to keep the job's artifacts on disk after job completion. This also affects how long a job is listed in the Job Inspector."""
     ignore_group_jobs_limit: NotRequired[bool]
@@ -171,26 +197,31 @@ class SavedJobResponseExecutorTypedDict(TypedDict):
     schedule: NotRequired[ScheduleTypeSavedJobResponseCollectionTypedDict]
     r"""Configuration for a scheduled job"""
     streamtags: NotRequired[List[str]]
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
     template_streamtags: NotRequired[str]
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
     saved_state: NotRequired[
         Dict[str, AdditionalPropertiesTypeEnrichedFieldsSavedStateTypedDict]
     ]
     r"""Runtime collection state."""
-    notifications: NotRequired[List[NotificationUnionTypedDict]]
+    notifications: NotRequired[List[NotificationTypedDict]]
     r"""Notification targets."""
 
 
 class SavedJobResponseExecutor(BaseModel):
+    r"""Configuration for a saved executor job, including executor type and run settings."""
+
     type: JobTypeOptionsRunnableJobCollection
+    r"""Job type"""
 
     executor: ExecutorTypeRunnableJobExecutor
+    r"""Executor configuration, including the executor type and its settings."""
 
     id: Optional[str] = None
-    r"""Unique ID for this Job"""
+    r"""Unique name for this Job"""
 
     description: Optional[str] = None
+    r"""Description"""
 
     ttl: Optional[str] = None
     r"""Time to keep the job's artifacts on disk after job completion. This also affects how long a job is listed in the Job Inspector."""
@@ -217,7 +248,7 @@ class SavedJobResponseExecutor(BaseModel):
     r"""Configuration for a scheduled job"""
 
     streamtags: Optional[List[str]] = None
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
 
     template_streamtags: Annotated[
         Optional[str], pydantic.Field(alias="__template_streamtags")
@@ -230,7 +261,7 @@ class SavedJobResponseExecutor(BaseModel):
     ] = None
     r"""Runtime collection state."""
 
-    notifications: Optional[List[NotificationUnion]] = None
+    notifications: Optional[List[Notification]] = None
     r"""Notification targets."""
 
     @field_serializer("type")
@@ -243,6 +274,9 @@ class SavedJobResponseExecutor(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -260,11 +294,15 @@ class SavedJobResponseExecutor(BaseModel):
                 "notifications",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -275,12 +313,16 @@ class SavedJobResponseExecutor(BaseModel):
 
 
 class SavedJobResponseCollectionTypedDict(TypedDict):
+    r"""Configuration for a saved collection job, including Collector, input, and optional run settings."""
+
     type: JobTypeOptionsRunnableJobCollection
+    r"""Job type"""
     collector: CollectorTypedDict
     r"""Collector configuration"""
     id: NotRequired[str]
-    r"""Unique ID for this Job"""
+    r"""Unique name for this Job"""
     description: NotRequired[str]
+    r"""Description"""
     ttl: NotRequired[str]
     r"""Time to keep the job's artifacts on disk after job completion. This also affects how long a job is listed in the Job Inspector."""
     ignore_group_jobs_limit: NotRequired[bool]
@@ -294,32 +336,35 @@ class SavedJobResponseCollectionTypedDict(TypedDict):
     schedule: NotRequired[ScheduleTypeSavedJobResponseCollectionTypedDict]
     r"""Configuration for a scheduled job"""
     streamtags: NotRequired[List[str]]
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
     worker_affinity: NotRequired[bool]
     r"""If enabled, tasks are created and run by the same Worker Node"""
-    input: NotRequired[
-        RunnableJobCollectionTypeCollectionWithBreakerRulesetsConstraintTypedDict
-    ]
+    input: NotRequired[InputTypeRunnableJobCollectionTypedDict]
+    r"""Input settings for a collection job, including event breaking, routing, and preprocessing options."""
     template_streamtags: NotRequired[str]
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
     saved_state: NotRequired[
         Dict[str, AdditionalPropertiesTypeEnrichedFieldsSavedStateTypedDict]
     ]
     r"""Runtime collection state."""
-    notifications: NotRequired[List[NotificationUnionTypedDict]]
+    notifications: NotRequired[List[NotificationTypedDict]]
     r"""Notification targets."""
 
 
 class SavedJobResponseCollection(BaseModel):
+    r"""Configuration for a saved collection job, including Collector, input, and optional run settings."""
+
     type: JobTypeOptionsRunnableJobCollection
+    r"""Job type"""
 
     collector: Collector
     r"""Collector configuration"""
 
     id: Optional[str] = None
-    r"""Unique ID for this Job"""
+    r"""Unique name for this Job"""
 
     description: Optional[str] = None
+    r"""Description"""
 
     ttl: Optional[str] = None
     r"""Time to keep the job's artifacts on disk after job completion. This also affects how long a job is listed in the Job Inspector."""
@@ -346,16 +391,15 @@ class SavedJobResponseCollection(BaseModel):
     r"""Configuration for a scheduled job"""
 
     streamtags: Optional[List[str]] = None
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
 
     worker_affinity: Annotated[
         Optional[bool], pydantic.Field(alias="workerAffinity")
     ] = None
     r"""If enabled, tasks are created and run by the same Worker Node"""
 
-    input: Optional[
-        RunnableJobCollectionTypeCollectionWithBreakerRulesetsConstraint
-    ] = None
+    input: Optional[InputTypeRunnableJobCollection] = None
+    r"""Input settings for a collection job, including event breaking, routing, and preprocessing options."""
 
     template_streamtags: Annotated[
         Optional[str], pydantic.Field(alias="__template_streamtags")
@@ -368,7 +412,7 @@ class SavedJobResponseCollection(BaseModel):
     ] = None
     r"""Runtime collection state."""
 
-    notifications: Optional[List[NotificationUnion]] = None
+    notifications: Optional[List[Notification]] = None
     r"""Notification targets."""
 
     @field_serializer("type")
@@ -381,6 +425,9 @@ class SavedJobResponseCollection(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -400,11 +447,15 @@ class SavedJobResponseCollection(BaseModel):
                 "notifications",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

@@ -2,36 +2,55 @@
 
 from __future__ import annotations
 from .statuserror import StatusError, StatusErrorTypedDict
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
 from typing import Any, Dict, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
 class WorkerPQStatusTypedDict(TypedDict):
-    health: float
+    health: int
+    r"""Persistent queue health status for the Worker Process, as a numeric code.<br/> <br><code>0</code> == Healthy (green; normal operation)<br/> <br><code>1</code> == Degraded (yellow; potential issues)<br/> <br><code>2</code> == Critical (red; problem or error that affects operation)."""
     metrics: Dict[str, Any]
-    timestamp: float
+    r"""Persistent-queue metrics reported for the Worker Process."""
+    timestamp: int
+    r"""Timestamp (in Unix time) when the persistent queue status was last reported for the Worker Process, in milliseconds."""
     error: NotRequired[StatusErrorTypedDict]
 
 
 class WorkerPQStatus(BaseModel):
-    health: float
+    health: int
+    r"""Persistent queue health status for the Worker Process, as a numeric code.<br/> <br><code>0</code> == Healthy (green; normal operation)<br/> <br><code>1</code> == Degraded (yellow; potential issues)<br/> <br><code>2</code> == Critical (red; problem or error that affects operation)."""
 
     metrics: Dict[str, Any]
+    r"""Persistent-queue metrics reported for the Worker Process."""
 
-    timestamp: float
+    timestamp: int
+    r"""Timestamp (in Unix time) when the persistent queue status was last reported for the Worker Process, in milliseconds."""
 
     error: Optional[StatusError] = None
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["error"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

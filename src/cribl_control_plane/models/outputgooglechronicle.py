@@ -18,12 +18,22 @@ from .responseretrysettingconfoutputwebhook import (
     ResponseRetrySettingConfOutputWebhook,
     ResponseRetrySettingConfOutputWebhookTypedDict,
 )
+from .schemamonitorsettingstypeoptional import (
+    SchemaMonitorSettingsTypeOptional,
+    SchemaMonitorSettingsTypeOptionalTypedDict,
+)
 from .timeoutretrysettingstype import (
     TimeoutRetrySettingsType,
     TimeoutRetrySettingsTypeTypedDict,
 )
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import field_serializer, model_serializer
@@ -32,10 +42,14 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class OutputGoogleChronicleType(str, Enum):
+    r"""Connector type identifier."""
+
     GOOGLE_CHRONICLE = "google_chronicle"
 
 
 class OutputGoogleChronicleAPIVersion(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""API version"""
+
     # V1
     V1 = "v1"
     # V2
@@ -45,6 +59,8 @@ class OutputGoogleChronicleAPIVersion(str, Enum, metaclass=utils.OpenEnumMeta):
 class OutputGoogleChronicleAuthenticationMethod(
     str, Enum, metaclass=utils.OpenEnumMeta
 ):
+    r"""Authentication method"""
+
     # API key
     MANUAL = "manual"
     # API key secret
@@ -55,31 +71,44 @@ class OutputGoogleChronicleAuthenticationMethod(
     SERVICE_ACCOUNT_SECRET = "serviceAccountSecret"
 
 
-class OutputGoogleChronicleSendEventsAs(str, Enum, metaclass=utils.OpenEnumMeta):
+class SendEventsAs(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""Send events as"""
+
     # Unstructured
     UNSTRUCTURED = "unstructured"
     # UDM
     UDM = "udm"
 
 
-class OutputGoogleChronicleExtraLogTypeTypedDict(TypedDict):
+class ExtraLogTypeTypedDict(TypedDict):
     log_type: str
+    r"""Log Type"""
     description: NotRequired[str]
+    r"""Description"""
 
 
-class OutputGoogleChronicleExtraLogType(BaseModel):
+class ExtraLogType(BaseModel):
     log_type: Annotated[str, pydantic.Field(alias="logType")]
+    r"""Log Type"""
 
     description: Optional[str] = None
+    r"""Description"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["description"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -89,7 +118,7 @@ class OutputGoogleChronicleExtraLogType(BaseModel):
         return m
 
 
-class OutputGoogleChronicleUDMType(str, Enum, metaclass=utils.OpenEnumMeta):
+class UDMType(str, Enum, metaclass=utils.OpenEnumMeta):
     r"""Defines the specific format for UDM events sent to Google SecOps. This must match the type of UDM data being sent."""
 
     ENTITIES = "entities"
@@ -97,18 +126,20 @@ class OutputGoogleChronicleUDMType(str, Enum, metaclass=utils.OpenEnumMeta):
 
 
 class OutputGoogleChroniclePqControlsTypedDict(TypedDict):
-    pass
+    r"""Persistent queue controls."""
 
 
 class OutputGoogleChroniclePqControls(BaseModel):
-    pass
+    r"""Persistent queue controls."""
 
 
 class OutputGoogleChronicleTypedDict(TypedDict):
     type: OutputGoogleChronicleType
-    log_format_type: OutputGoogleChronicleSendEventsAs
+    r"""Connector type identifier."""
+    log_format_type: SendEventsAs
+    r"""Send events as"""
     id: NotRequired[str]
-    r"""Unique ID for this output"""
+    r"""Unique name for this output"""
     pipeline: NotRequired[str]
     r"""Pipeline to process data before sending out to this output"""
     system_fields: NotRequired[List[str]]
@@ -116,14 +147,19 @@ class OutputGoogleChronicleTypedDict(TypedDict):
     environment: NotRequired[str]
     r"""Optionally, enable this config only on a specified Git branch. If empty, will be enabled everywhere."""
     streamtags: NotRequired[List[str]]
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
+    schema_monitor_settings: NotRequired[SchemaMonitorSettingsTypeOptionalTypedDict]
+    r"""Configuration for Schema Monitor on this Destination."""
     api_version: NotRequired[OutputGoogleChronicleAPIVersion]
+    r"""API version"""
     authentication_method: NotRequired[OutputGoogleChronicleAuthenticationMethod]
+    r"""Authentication method"""
     response_retry_settings: NotRequired[
         List[ResponseRetrySettingConfOutputWebhookTypedDict]
     ]
     r"""Automatically retry after unsuccessful response status codes, such as 429 (Too Many Requests) or 503 (Service Unavailable)"""
     timeout_retry_settings: NotRequired[TimeoutRetrySettingsTypeTypedDict]
+    r"""Retry settings for HTTP requests that exceed the request timeout."""
     response_honor_retry_after_header: NotRequired[bool]
     r"""Honor any Retry-After header that specifies a delay (in seconds) no longer than 180 seconds after the retry request. @{product} limits the delay to 180 seconds, even if the Retry-After header specifies a longer delay. When enabled, takes precedence over user-configured retry options. When disabled, all Retry-After headers are ignored."""
     region: NotRequired[str]
@@ -138,11 +174,14 @@ class OutputGoogleChronicleTypedDict(TypedDict):
     r"""Compress the payload body before sending"""
     reject_unauthorized: NotRequired[bool]
     r"""Reject certificates not authorized by a CA in the CA certificate path or by another trusted CA (such as the system's).
+
     Enabled by default. When this setting is also present in TLS Settings (Client Side),
     that value will take precedence.
     """
     timeout_sec: NotRequired[float]
     r"""Amount of time, in seconds, to wait for a request to complete before canceling it"""
+    max_connection_reuse_sec: NotRequired[float]
+    r"""How long, in seconds, to reuse a keep-alive connection after its first use before forcing it closed. Set to 0 to disable the time-based close and reuse connections for as long as the destination server permits."""
     flush_period_sec: NotRequired[float]
     r"""Maximum time between requests. Small values could cause the payload size to be smaller than the configured Body size limit."""
     extra_http_headers: NotRequired[List[ExtraHTTPHeaderConfInputElasticTypedDict]]
@@ -158,7 +197,8 @@ class OutputGoogleChronicleTypedDict(TypedDict):
     total_memory_limit_kb: NotRequired[float]
     r"""Maximum total size of the batches waiting to be sent. If left blank, defaults to 5 times the max body size (if set). If 0, no limit is enforced."""
     description: NotRequired[str]
-    extra_log_types: NotRequired[List[OutputGoogleChronicleExtraLogTypeTypedDict]]
+    r"""Optional description for this configuration."""
+    extra_log_types: NotRequired[List[ExtraLogTypeTypedDict]]
     r"""Custom log types. If the value \"Custom\" is selected in the setting \"Default log type\" above, the first custom log type in this table will be automatically selected as default log type."""
     log_type: NotRequired[str]
     r"""Default log type value to send to SecOps. Can be overwritten by event field __logType."""
@@ -170,7 +210,7 @@ class OutputGoogleChronicleTypedDict(TypedDict):
     r"""User-configured environment namespace to identify the data domain the logs originated from. Use namespace as a tag to identify the appropriate data domain for indexing and enrichment functionality. Can be overwritten by event field __namespace."""
     custom_labels: NotRequired[List[KeyValueMetadataConfOutputFilesystemTypedDict]]
     r"""Custom labels to be added to every batch"""
-    udm_type: NotRequired[OutputGoogleChronicleUDMType]
+    udm_type: NotRequired[UDMType]
     r"""Defines the specific format for UDM events sent to Google SecOps. This must match the type of UDM data being sent."""
     api_key: NotRequired[str]
     r"""Organization's API key in Google SecOps"""
@@ -195,7 +235,7 @@ class OutputGoogleChronicleTypedDict(TypedDict):
     pq_max_size: NotRequired[str]
     r"""The maximum disk space that the queue can consume (as an average per Worker Process) before queueing stops. Enter a numeral with units of KB, MB, etc."""
     pq_path: NotRequired[str]
-    r"""The location for the persistent queue files. To this field's value, the system will append: /<worker-id>/<output-id>."""
+    r"""The location for the persistent queue files. To this field's value, the system will append: /<worker-id>/<output-id>. Defaults to $CRIBL_HOME/state/queues."""
     pq_compress: NotRequired[CompressionOptionsPq]
     r"""Codec to use to compress the persisted data"""
     pq_on_backpressure: NotRequired[QueueFullBehaviorOptions]
@@ -203,6 +243,7 @@ class OutputGoogleChronicleTypedDict(TypedDict):
     pq_max_buffer_size_bytes: NotRequired[str]
     r"""The maximum size to hold in memory before writing events to disk. Enter a numeral with units of KB, MB, etc. The minimum value is 64KB and the maximum value is 10MB."""
     pq_controls: NotRequired[OutputGoogleChroniclePqControlsTypedDict]
+    r"""Persistent queue controls."""
     template_streamtags: NotRequired[str]
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
     template_api_version: NotRequired[str]
@@ -219,13 +260,13 @@ class OutputGoogleChronicleTypedDict(TypedDict):
 
 class OutputGoogleChronicle(BaseModel):
     type: OutputGoogleChronicleType
+    r"""Connector type identifier."""
 
-    log_format_type: Annotated[
-        OutputGoogleChronicleSendEventsAs, pydantic.Field(alias="logFormatType")
-    ]
+    log_format_type: Annotated[SendEventsAs, pydantic.Field(alias="logFormatType")]
+    r"""Send events as"""
 
     id: Optional[str] = None
-    r"""Unique ID for this output"""
+    r"""Unique name for this output"""
 
     pipeline: Optional[str] = None
     r"""Pipeline to process data before sending out to this output"""
@@ -239,16 +280,24 @@ class OutputGoogleChronicle(BaseModel):
     r"""Optionally, enable this config only on a specified Git branch. If empty, will be enabled everywhere."""
 
     streamtags: Optional[List[str]] = None
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
+
+    schema_monitor_settings: Annotated[
+        Optional[SchemaMonitorSettingsTypeOptional],
+        pydantic.Field(alias="schemaMonitorSettings"),
+    ] = None
+    r"""Configuration for Schema Monitor on this Destination."""
 
     api_version: Annotated[
         Optional[OutputGoogleChronicleAPIVersion], pydantic.Field(alias="apiVersion")
     ] = None
+    r"""API version"""
 
     authentication_method: Annotated[
         Optional[OutputGoogleChronicleAuthenticationMethod],
         pydantic.Field(alias="authenticationMethod"),
     ] = None
+    r"""Authentication method"""
 
     response_retry_settings: Annotated[
         Optional[List[ResponseRetrySettingConfOutputWebhook]],
@@ -259,6 +308,7 @@ class OutputGoogleChronicle(BaseModel):
     timeout_retry_settings: Annotated[
         Optional[TimeoutRetrySettingsType], pydantic.Field(alias="timeoutRetrySettings")
     ] = None
+    r"""Retry settings for HTTP requests that exceed the request timeout."""
 
     response_honor_retry_after_header: Annotated[
         Optional[bool], pydantic.Field(alias="responseHonorRetryAfterHeader")
@@ -288,12 +338,18 @@ class OutputGoogleChronicle(BaseModel):
         Optional[bool], pydantic.Field(alias="rejectUnauthorized")
     ] = None
     r"""Reject certificates not authorized by a CA in the CA certificate path or by another trusted CA (such as the system's).
+
     Enabled by default. When this setting is also present in TLS Settings (Client Side),
     that value will take precedence.
     """
 
     timeout_sec: Annotated[Optional[float], pydantic.Field(alias="timeoutSec")] = None
     r"""Amount of time, in seconds, to wait for a request to complete before canceling it"""
+
+    max_connection_reuse_sec: Annotated[
+        Optional[float], pydantic.Field(alias="maxConnectionReuseSec")
+    ] = None
+    r"""How long, in seconds, to reuse a keep-alive connection after its first use before forcing it closed. Set to 0 to disable the time-based close and reuse connections for as long as the destination server permits."""
 
     flush_period_sec: Annotated[
         Optional[float], pydantic.Field(alias="flushPeriodSec")
@@ -333,10 +389,10 @@ class OutputGoogleChronicle(BaseModel):
     r"""Maximum total size of the batches waiting to be sent. If left blank, defaults to 5 times the max body size (if set). If 0, no limit is enforced."""
 
     description: Optional[str] = None
+    r"""Optional description for this configuration."""
 
     extra_log_types: Annotated[
-        Optional[List[OutputGoogleChronicleExtraLogType]],
-        pydantic.Field(alias="extraLogTypes"),
+        Optional[List[ExtraLogType]], pydantic.Field(alias="extraLogTypes")
     ] = None
     r"""Custom log types. If the value \"Custom\" is selected in the setting \"Default log type\" above, the first custom log type in this table will be automatically selected as default log type."""
 
@@ -360,9 +416,7 @@ class OutputGoogleChronicle(BaseModel):
     ] = None
     r"""Custom labels to be added to every batch"""
 
-    udm_type: Annotated[
-        Optional[OutputGoogleChronicleUDMType], pydantic.Field(alias="udmType")
-    ] = None
+    udm_type: Annotated[Optional[UDMType], pydantic.Field(alias="udmType")] = None
     r"""Defines the specific format for UDM events sent to Google SecOps. This must match the type of UDM data being sent."""
 
     api_key: Annotated[Optional[str], pydantic.Field(alias="apiKey")] = None
@@ -415,7 +469,7 @@ class OutputGoogleChronicle(BaseModel):
     r"""The maximum disk space that the queue can consume (as an average per Worker Process) before queueing stops. Enter a numeral with units of KB, MB, etc."""
 
     pq_path: Annotated[Optional[str], pydantic.Field(alias="pqPath")] = None
-    r"""The location for the persistent queue files. To this field's value, the system will append: /<worker-id>/<output-id>."""
+    r"""The location for the persistent queue files. To this field's value, the system will append: /<worker-id>/<output-id>. Defaults to $CRIBL_HOME/state/queues."""
 
     pq_compress: Annotated[
         Optional[CompressionOptionsPq], pydantic.Field(alias="pqCompress")
@@ -435,6 +489,7 @@ class OutputGoogleChronicle(BaseModel):
     pq_controls: Annotated[
         Optional[OutputGoogleChroniclePqControls], pydantic.Field(alias="pqControls")
     ] = None
+    r"""Persistent queue controls."""
 
     template_streamtags: Annotated[
         Optional[str], pydantic.Field(alias="__template_streamtags")
@@ -488,7 +543,7 @@ class OutputGoogleChronicle(BaseModel):
     def serialize_log_format_type(self, value):
         if isinstance(value, str):
             try:
-                return models.OutputGoogleChronicleSendEventsAs(value)
+                return models.SendEventsAs(value)
             except ValueError:
                 return value
         return value
@@ -515,7 +570,7 @@ class OutputGoogleChronicle(BaseModel):
     def serialize_udm_type(self, value):
         if isinstance(value, str):
             try:
-                return models.OutputGoogleChronicleUDMType(value)
+                return models.UDMType(value)
             except ValueError:
                 return value
         return value
@@ -548,6 +603,9 @@ class OutputGoogleChronicle(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -556,6 +614,7 @@ class OutputGoogleChronicle(BaseModel):
                 "systemFields",
                 "environment",
                 "streamtags",
+                "schemaMonitorSettings",
                 "apiVersion",
                 "authenticationMethod",
                 "responseRetrySettings",
@@ -568,6 +627,7 @@ class OutputGoogleChronicle(BaseModel):
                 "compress",
                 "rejectUnauthorized",
                 "timeoutSec",
+                "maxConnectionReuseSec",
                 "flushPeriodSec",
                 "extraHttpHeaders",
                 "failedRequestLoggingMode",
@@ -607,11 +667,15 @@ class OutputGoogleChronicle(BaseModel):
                 "__template_customerId",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -622,7 +686,7 @@ class OutputGoogleChronicle(BaseModel):
 
 
 try:
-    OutputGoogleChronicleExtraLogType.model_rebuild()
+    ExtraLogType.model_rebuild()
 except NameError:
     pass
 try:

@@ -10,7 +10,13 @@ from .metadataconfinputcollection import (
     MetadataConfInputCollectionTypedDict,
 )
 from .pqtype import PqType, PqTypeTypedDict
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import model_serializer
@@ -19,17 +25,21 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class InputDatagenType(str, Enum):
+    r"""Connector type identifier."""
+
     DATAGEN = "datagen"
 
 
-class InputDatagenSampleTypedDict(TypedDict):
+class SampleTypedDict(TypedDict):
     sample: str
+    r"""Data Generator File Name"""
     events_per_sec: float
     r"""Maximum number of events to generate per second per Worker Node. Defaults to 10."""
 
 
-class InputDatagenSample(BaseModel):
+class Sample(BaseModel):
     sample: str
+    r"""Data Generator File Name"""
 
     events_per_sec: Annotated[float, pydantic.Field(alias="eventsPerSec")]
     r"""Maximum number of events to generate per second per Worker Node. Defaults to 10."""
@@ -37,10 +47,13 @@ class InputDatagenSample(BaseModel):
 
 class InputDatagenInputTypedDict(TypedDict):
     type: InputDatagenType
-    samples: List[InputDatagenSampleTypedDict]
+    r"""Connector type identifier."""
+    samples: List[SampleTypedDict]
+    r"""Datagens"""
     id: NotRequired[str]
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
     disabled: NotRequired[bool]
+    r"""If true, the Source is disabled and will not collect data."""
     pipeline: NotRequired[str]
     r"""Pipeline to process data from this Source before sending it through the Routes"""
     send_to_routes: NotRequired[bool]
@@ -50,13 +63,15 @@ class InputDatagenInputTypedDict(TypedDict):
     pq_enabled: NotRequired[bool]
     r"""Use a disk queue to minimize data loss when connected services block. See [Cribl Docs](https://docs.cribl.io/stream/persistent-queues) for PQ defaults (Cribl-managed Cloud Workers) and configuration options (on-prem and hybrid Workers)."""
     streamtags: NotRequired[List[str]]
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
     connections: NotRequired[List[ConnectionConfInputCollectionTypedDict]]
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
     pq: NotRequired[PqTypeTypedDict]
+    r"""Persistent queue settings for this Source."""
     metadata: NotRequired[List[MetadataConfInputCollectionTypedDict]]
     r"""Fields to add to events from this input"""
     description: NotRequired[str]
+    r"""Optional description for this configuration."""
     template_environment: NotRequired[str]
     r"""Binds 'environment' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'environment' at runtime."""
     template_streamtags: NotRequired[str]
@@ -65,13 +80,16 @@ class InputDatagenInputTypedDict(TypedDict):
 
 class InputDatagenInput(BaseModel):
     type: InputDatagenType
+    r"""Connector type identifier."""
 
-    samples: List[InputDatagenSample]
+    samples: List[Sample]
+    r"""Datagens"""
 
     id: Optional[str] = None
-    r"""Unique ID for this input"""
+    r"""Unique name for this input"""
 
     disabled: Optional[bool] = None
+    r"""If true, the Source is disabled and will not collect data."""
 
     pipeline: Optional[str] = None
     r"""Pipeline to process data from this Source before sending it through the Routes"""
@@ -88,17 +106,19 @@ class InputDatagenInput(BaseModel):
     r"""Use a disk queue to minimize data loss when connected services block. See [Cribl Docs](https://docs.cribl.io/stream/persistent-queues) for PQ defaults (Cribl-managed Cloud Workers) and configuration options (on-prem and hybrid Workers)."""
 
     streamtags: Optional[List[str]] = None
-    r"""Tags for filtering and grouping in @{product}"""
+    r"""Metadata tags used for categorization and filtering."""
 
     connections: Optional[List[ConnectionConfInputCollection]] = None
     r"""Direct connections to Destinations, and optionally via a Pipeline or a Pack"""
 
     pq: Optional[PqType] = None
+    r"""Persistent queue settings for this Source."""
 
     metadata: Optional[List[MetadataConfInputCollection]] = None
     r"""Fields to add to events from this input"""
 
     description: Optional[str] = None
+    r"""Optional description for this configuration."""
 
     template_environment: Annotated[
         Optional[str], pydantic.Field(alias="__template_environment")
@@ -111,6 +131,9 @@ class InputDatagenInput(BaseModel):
     r"""Binds 'streamtags' to a variable for dynamic value resolution. Set to variable ID (pack-scoped) or 'cribl.'/'edge.' prefixed ID (group-scoped). Variable value overrides 'streamtags' at runtime."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -129,11 +152,15 @@ class InputDatagenInput(BaseModel):
                 "__template_streamtags",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -144,7 +171,7 @@ class InputDatagenInput(BaseModel):
 
 
 try:
-    InputDatagenSample.model_rebuild()
+    Sample.model_rebuild()
 except NameError:
     pass
 try:

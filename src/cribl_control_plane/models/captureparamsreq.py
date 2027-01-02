@@ -3,7 +3,13 @@
 from __future__ import annotations
 from .capturelevel import CaptureLevel
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import field_serializer, model_serializer
 from typing import Optional
@@ -16,7 +22,7 @@ class CaptureParamsReqTypedDict(TypedDict):
     filter_: NotRequired[str]
     r"""JavaScript expression evaluated against each event to determine whether an event is included in the capture output. Expressions can reference any event field and use logical operators. If not provided, all events are captured."""
     level: NotRequired[CaptureLevel]
-    r"""Stage at which events are captured. <br><code>0</code> == Before pre-processing Pipeline <br><code>1</code> == Before the Routes <br><code>2</code> == Before post-processing Pipeline <br><code>3</code> == Before the Destination."""
+    r"""Stage at which events are captured. <br><code>0</code> == Before pre-processing Pipeline <br><code>1</code> == Before the Routes <br><code>2</code> == Before post-processing Pipeline <br><code>3</code> == Before the Destination <br><code>4</code> == Before the event breaker, i.e. raw incoming data (TCP Sources only)."""
     max_events: NotRequired[int]
     r"""Maximum number of events to capture. If not provided, the default is 100."""
     step_duration: NotRequired[int]
@@ -35,7 +41,7 @@ class CaptureParamsReq(BaseModel):
     r"""JavaScript expression evaluated against each event to determine whether an event is included in the capture output. Expressions can reference any event field and use logical operators. If not provided, all events are captured."""
 
     level: Optional[CaptureLevel] = None
-    r"""Stage at which events are captured. <br><code>0</code> == Before pre-processing Pipeline <br><code>1</code> == Before the Routes <br><code>2</code> == Before post-processing Pipeline <br><code>3</code> == Before the Destination."""
+    r"""Stage at which events are captured. <br><code>0</code> == Before pre-processing Pipeline <br><code>1</code> == Before the Routes <br><code>2</code> == Before post-processing Pipeline <br><code>3</code> == Before the Destination <br><code>4</code> == Before the event breaker, i.e. raw incoming data (TCP Sources only)."""
 
     max_events: Annotated[Optional[int], pydantic.Field(alias="maxEvents")] = None
     r"""Maximum number of events to capture. If not provided, the default is 100."""
@@ -61,6 +67,9 @@ class CaptureParamsReq(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -73,11 +82,15 @@ class CaptureParamsReq(BaseModel):
                 "workerThreshold",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

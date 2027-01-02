@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 from .upgradepackageurls import UpgradePackageUrls, UpgradePackageUrlsTypedDict
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import model_serializer
 from typing import List, Optional
@@ -11,34 +17,54 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class UpgradeSettingsTypedDict(TypedDict):
     automatic_upgrade_check_period: NotRequired[str]
+    r"""How frequently to check for available upgrades. Value is a duration string such as <code>24h</code>."""
     disable_automatic_upgrade: NotRequired[bool]
+    r"""If <code>true</code>, automatic upgrades are disabled. Otherwise, <code>false</code>."""
     enable_legacy_edge_upgrade: NotRequired[bool]
+    r"""If <code>true</code>, enable the legacy upgrade flow for Edge Nodes. Otherwise, <code>false</code>."""
     package_urls: NotRequired[List[UpgradePackageUrlsTypedDict]]
+    r"""List of custom package URLs to use for manual upgrades."""
+    reject_unauthorized: NotRequired[bool]
+    r"""If <code>false</code>, skip TLS certificate validation when downloading upgrade packages. Defaults to <code>true</code> (validate). Set to <code>false</code> only when a trusted TLS-inspecting proxy is in use (insecure)."""
     upgrade_source: NotRequired[str]
+    r"""Upgrade source: <code>cribl</code> for official Cribl packages or <code>custom</code> for a custom package URL."""
 
 
 class UpgradeSettings(BaseModel):
     automatic_upgrade_check_period: Annotated[
         Optional[str], pydantic.Field(alias="automaticUpgradeCheckPeriod")
     ] = None
+    r"""How frequently to check for available upgrades. Value is a duration string such as <code>24h</code>."""
 
     disable_automatic_upgrade: Annotated[
         Optional[bool], pydantic.Field(alias="disableAutomaticUpgrade")
     ] = None
+    r"""If <code>true</code>, automatic upgrades are disabled. Otherwise, <code>false</code>."""
 
     enable_legacy_edge_upgrade: Annotated[
         Optional[bool], pydantic.Field(alias="enableLegacyEdgeUpgrade")
     ] = None
+    r"""If <code>true</code>, enable the legacy upgrade flow for Edge Nodes. Otherwise, <code>false</code>."""
 
     package_urls: Annotated[
         Optional[List[UpgradePackageUrls]], pydantic.Field(alias="packageUrls")
     ] = None
+    r"""List of custom package URLs to use for manual upgrades."""
+
+    reject_unauthorized: Annotated[
+        Optional[bool], pydantic.Field(alias="rejectUnauthorized")
+    ] = None
+    r"""If <code>false</code>, skip TLS certificate validation when downloading upgrade packages. Defaults to <code>true</code> (validate). Set to <code>false</code> only when a trusted TLS-inspecting proxy is in use (insecure)."""
 
     upgrade_source: Annotated[Optional[str], pydantic.Field(alias="upgradeSource")] = (
         None
     )
+    r"""Upgrade source: <code>cribl</code> for official Cribl packages or <code>custom</code> for a custom package URL."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -46,14 +72,19 @@ class UpgradeSettings(BaseModel):
                 "disableAutomaticUpgrade",
                 "enableLegacyEdgeUpgrade",
                 "packageUrls",
+                "rejectUnauthorized",
                 "upgradeSource",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

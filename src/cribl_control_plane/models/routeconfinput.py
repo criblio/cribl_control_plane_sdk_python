@@ -3,7 +3,13 @@
 from __future__ import annotations
 from .targetcontext import TargetContext
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import field_serializer, model_serializer
 from typing import Dict, List, Optional
@@ -15,6 +21,8 @@ class RouteConfInputTypedDict(TypedDict):
     r"""Name of the Route."""
     pipeline: str
     r"""Pipeline that the Route sends matching events to."""
+    auto_parse: NotRequired[bool]
+    r"""If <code>true</code>, detect each matched event's datatype and extract fields from <code>_raw</code> before the Pipeline processes the event, so Functions and Filters can reference the extracted fields. Otherwise, <code>false</code> (the default)."""
     clones: NotRequired[List[Dict[str, str]]]
     r"""Array of clone configurations, each with a key-value pair to set or overwrite in cloned events. Original events continue to the next Route."""
     context: NotRequired[str]
@@ -46,6 +54,9 @@ class RouteConfInput(BaseModel):
 
     pipeline: str
     r"""Pipeline that the Route sends matching events to."""
+
+    auto_parse: Annotated[Optional[bool], pydantic.Field(alias="autoParse")] = None
+    r"""If <code>true</code>, detect each matched event's datatype and extract fields from <code>_raw</code> before the Pipeline processes the event, so Functions and Filters can reference the extracted fields. Otherwise, <code>false</code> (the default)."""
 
     clones: Optional[List[Dict[str, str]]] = None
     r"""Array of clone configurations, each with a key-value pair to set or overwrite in cloned events. Original events continue to the next Route."""
@@ -98,9 +109,13 @@ class RouteConfInput(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "autoParse",
                 "clones",
                 "context",
                 "description",
@@ -115,11 +130,15 @@ class RouteConfInput(BaseModel):
                 "id",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

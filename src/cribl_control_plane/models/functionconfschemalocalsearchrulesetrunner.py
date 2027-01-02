@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from enum import Enum
 import pydantic
 from pydantic import field_serializer, model_serializer
@@ -11,26 +17,27 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class RulesetType(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""Type of ruleset to apply: dataset or datatype."""
+
     DATASET = "dataset"
     DATATYPE = "datatype"
 
 
-class FullRulesetIEForUseWithLiveDataCaptureWhichUsesDraftUnsavedRulesetsTypedDict(
-    TypedDict
-):
-    pass
+class FullRulesetTypedDict(TypedDict):
+    r"""Full ruleset definition, used with live data capture for draft or unsaved rulesets."""
 
 
-class FullRulesetIEForUseWithLiveDataCaptureWhichUsesDraftUnsavedRulesets(BaseModel):
-    pass
+class FullRuleset(BaseModel):
+    r"""Full ruleset definition, used with live data capture for draft or unsaved rulesets."""
 
 
 class FunctionConfSchemaLocalSearchRulesetRunnerTypedDict(TypedDict):
     ruleset_type: NotRequired[RulesetType]
+    r"""Type of ruleset to apply: dataset or datatype."""
     ruleset_id: NotRequired[str]
-    ruleset: NotRequired[
-        FullRulesetIEForUseWithLiveDataCaptureWhichUsesDraftUnsavedRulesetsTypedDict
-    ]
+    r"""ID of the ruleset to apply."""
+    ruleset: NotRequired[FullRulesetTypedDict]
+    r"""Full ruleset definition, used with live data capture for draft or unsaved rulesets."""
     mark_and_include_dropped_events: NotRequired[bool]
     r"""Only for use with live data capture. Mark events that were dropped by dataset rules and still include them for capture"""
 
@@ -39,12 +46,13 @@ class FunctionConfSchemaLocalSearchRulesetRunner(BaseModel):
     ruleset_type: Annotated[
         Optional[RulesetType], pydantic.Field(alias="rulesetType")
     ] = None
+    r"""Type of ruleset to apply: dataset or datatype."""
 
     ruleset_id: Annotated[Optional[str], pydantic.Field(alias="rulesetId")] = None
+    r"""ID of the ruleset to apply."""
 
-    ruleset: Optional[
-        FullRulesetIEForUseWithLiveDataCaptureWhichUsesDraftUnsavedRulesets
-    ] = None
+    ruleset: Optional[FullRuleset] = None
+    r"""Full ruleset definition, used with live data capture for draft or unsaved rulesets."""
 
     mark_and_include_dropped_events: Annotated[
         Optional[bool], pydantic.Field(alias="markAndIncludeDroppedEvents")
@@ -61,15 +69,22 @@ class FunctionConfSchemaLocalSearchRulesetRunner(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             ["rulesetType", "rulesetId", "ruleset", "markAndIncludeDroppedEvents"]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

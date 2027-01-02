@@ -5,7 +5,13 @@ from .timestamptypeoptionseventbreakerexistingornewnewtimestamp import (
     TimestampTypeOptionsEventBreakerExistingOrNewNewTimestamp,
 )
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from cribl_control_plane.utils.unions import parse_open_union
 from functools import partial
 import pydantic
@@ -17,16 +23,22 @@ from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 class EventBreakerExistingOrNewNewTimestampTypeCurrentTypedDict(TypedDict):
     type: TimestampTypeOptionsEventBreakerExistingOrNewNewTimestamp
+    r"""Method to use for timestamp extraction. Use <code>auto</code> for automatic detection, <code>format</code> to specify a strptime format, or <code>current</code> to use the current system time."""
     length: NotRequired[float]
+    r"""Maximum number of characters to search for a timestamp value from the beginning of the match."""
     format_: NotRequired[str]
+    r"""Strptime format string for parsing timestamps (for example, <code>%Y-%m-%d %H:%M:%S</code>)."""
 
 
 class EventBreakerExistingOrNewNewTimestampTypeCurrent(BaseModel):
     type: TimestampTypeOptionsEventBreakerExistingOrNewNewTimestamp
+    r"""Method to use for timestamp extraction. Use <code>auto</code> for automatic detection, <code>format</code> to specify a strptime format, or <code>current</code> to use the current system time."""
 
     length: Optional[float] = None
+    r"""Maximum number of characters to search for a timestamp value from the beginning of the match."""
 
     format_: Annotated[Optional[str], pydantic.Field(alias="format")] = None
+    r"""Strptime format string for parsing timestamps (for example, <code>%Y-%m-%d %H:%M:%S</code>)."""
 
     @field_serializer("type")
     def serialize_type(self, value):
@@ -40,13 +52,20 @@ class EventBreakerExistingOrNewNewTimestampTypeCurrent(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["length", "format"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -58,16 +77,22 @@ class EventBreakerExistingOrNewNewTimestampTypeCurrent(BaseModel):
 
 class EventBreakerExistingOrNewNewTimestampTypeFormatTypedDict(TypedDict):
     type: TimestampTypeOptionsEventBreakerExistingOrNewNewTimestamp
+    r"""Method to use for timestamp extraction. Use <code>auto</code> for automatic detection, <code>format</code> to specify a strptime format, or <code>current</code> to use the current system time."""
     format_: str
+    r"""Strptime format string for parsing timestamps (for example, <code>%Y-%m-%d %H:%M:%S</code>)."""
     length: NotRequired[float]
+    r"""Maximum number of characters to search for a timestamp value from the beginning of the match."""
 
 
 class EventBreakerExistingOrNewNewTimestampTypeFormat(BaseModel):
     type: TimestampTypeOptionsEventBreakerExistingOrNewNewTimestamp
+    r"""Method to use for timestamp extraction. Use <code>auto</code> for automatic detection, <code>format</code> to specify a strptime format, or <code>current</code> to use the current system time."""
 
     format_: Annotated[str, pydantic.Field(alias="format")]
+    r"""Strptime format string for parsing timestamps (for example, <code>%Y-%m-%d %H:%M:%S</code>)."""
 
     length: Optional[float] = None
+    r"""Maximum number of characters to search for a timestamp value from the beginning of the match."""
 
     @field_serializer("type")
     def serialize_type(self, value):
@@ -81,13 +106,20 @@ class EventBreakerExistingOrNewNewTimestampTypeFormat(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["length"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -99,16 +131,22 @@ class EventBreakerExistingOrNewNewTimestampTypeFormat(BaseModel):
 
 class EventBreakerExistingOrNewNewTimestampTypeAutoTypedDict(TypedDict):
     type: TimestampTypeOptionsEventBreakerExistingOrNewNewTimestamp
+    r"""Method to use for timestamp extraction. Use <code>auto</code> for automatic detection, <code>format</code> to specify a strptime format, or <code>current</code> to use the current system time."""
     length: float
+    r"""Maximum number of characters to search for a timestamp value from the beginning of the match."""
     format_: NotRequired[str]
+    r"""Strptime format string for parsing timestamps (for example, <code>%Y-%m-%d %H:%M:%S</code>)."""
 
 
 class EventBreakerExistingOrNewNewTimestampTypeAuto(BaseModel):
     type: TimestampTypeOptionsEventBreakerExistingOrNewNewTimestamp
+    r"""Method to use for timestamp extraction. Use <code>auto</code> for automatic detection, <code>format</code> to specify a strptime format, or <code>current</code> to use the current system time."""
 
     length: float
+    r"""Maximum number of characters to search for a timestamp value from the beginning of the match."""
 
     format_: Annotated[Optional[str], pydantic.Field(alias="format")] = None
+    r"""Strptime format string for parsing timestamps (for example, <code>%Y-%m-%d %H:%M:%S</code>)."""
 
     @field_serializer("type")
     def serialize_type(self, value):
@@ -122,13 +160,20 @@ class EventBreakerExistingOrNewNewTimestampTypeAuto(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["format"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -146,6 +191,7 @@ TimestampFormatTypeEventBreakerExistingOrNewNewTypedDict = TypeAliasType(
         EventBreakerExistingOrNewNewTimestampTypeCurrentTypedDict,
     ],
 )
+r"""Configuration for extracting and parsing timestamps from events."""
 
 
 class UnknownTimestampFormatTypeEventBreakerExistingOrNewNew(BaseModel):
@@ -182,6 +228,7 @@ TimestampFormatTypeEventBreakerExistingOrNewNew = Annotated[
         )
     ),
 ]
+r"""Configuration for extracting and parsing timestamps from events."""
 
 
 try:

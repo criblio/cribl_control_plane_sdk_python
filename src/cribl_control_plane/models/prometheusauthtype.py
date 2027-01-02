@@ -5,7 +5,13 @@ from .authenticationtypeoptionsprometheusauthbasiccredentialssecret import (
     AuthenticationTypeOptionsPrometheusAuthBasicCredentialsSecret,
 )
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import field_serializer, model_serializer
 from typing import Optional
@@ -13,9 +19,12 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class PrometheusAuthTypeTypedDict(TypedDict):
+    r"""Authentication settings for Grafana Cloud requests."""
+
     auth_type: NotRequired[
         AuthenticationTypeOptionsPrometheusAuthBasicCredentialsSecret
     ]
+    r"""Authentication type"""
     token: NotRequired[str]
     r"""Bearer token to include in the authorization header. In Grafana Cloud, this is generally built by concatenating the username and the API key, separated by a colon. Example: <your-username>:<your-api-key>"""
     text_secret: NotRequired[str]
@@ -29,10 +38,13 @@ class PrometheusAuthTypeTypedDict(TypedDict):
 
 
 class PrometheusAuthType(BaseModel):
+    r"""Authentication settings for Grafana Cloud requests."""
+
     auth_type: Annotated[
         Optional[AuthenticationTypeOptionsPrometheusAuthBasicCredentialsSecret],
         pydantic.Field(alias="authType"),
     ] = None
+    r"""Authentication type"""
 
     token: Optional[str] = None
     r"""Bearer token to include in the authorization header. In Grafana Cloud, this is generally built by concatenating the username and the API key, separated by a colon. Example: <your-username>:<your-api-key>"""
@@ -63,6 +75,9 @@ class PrometheusAuthType(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -74,11 +89,15 @@ class PrometheusAuthType(BaseModel):
                 "credentialsSecret",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

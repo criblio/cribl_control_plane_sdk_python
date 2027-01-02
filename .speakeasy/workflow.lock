@@ -1,23 +1,23 @@
-speakeasyVersion: 1.781.0
+speakeasyVersion: 1.814.4
 sources:
     Cribl API Reference:
         sourceNamespace: cribl-api-reference
-        sourceRevisionDigest: sha256:b245faf5afe45938893aa609190f97553d21bc3f4b36ad27e359860d90cba0b8
-        sourceBlobDigest: sha256:8e7ad27270a3f0114d48625b653f2bdd227e3be5bc929e5acd371dff8e98871a
+        sourceRevisionDigest: sha256:af8158bb2a4ce83f42ebdce41bfab1910b740309d91f2927178e8750062d6dad
+        sourceBlobDigest: sha256:9b1ffe87c41ef0bae008cf1c85f14bed189eaf37345ea99b66bd18089d54ffb4
         tags:
             - latest
-            - 4.18.2-alpha.1781704252212-45e15fbc
+            - 4.21.2-alpha.1796857579859-3a9b916a
 targets:
     cribl-control-plane:
         source: Cribl API Reference
         sourceNamespace: cribl-api-reference
-        sourceRevisionDigest: sha256:b245faf5afe45938893aa609190f97553d21bc3f4b36ad27e359860d90cba0b8
-        sourceBlobDigest: sha256:8e7ad27270a3f0114d48625b653f2bdd227e3be5bc929e5acd371dff8e98871a
+        sourceRevisionDigest: sha256:af8158bb2a4ce83f42ebdce41bfab1910b740309d91f2927178e8750062d6dad
+        sourceBlobDigest: sha256:9b1ffe87c41ef0bae008cf1c85f14bed189eaf37345ea99b66bd18089d54ffb4
         codeSamplesNamespace: cribl-api-reference-python-code-samples
-        codeSamplesRevisionDigest: sha256:efb727c76e369aaa7fe21baaf27db3873680e2627fd3d6edf5e10718a390e089
+        codeSamplesRevisionDigest: sha256:9c3a4a6852eb938c4fcc74c86760125a5fd119c6121cd08daaa4b55519822c57
 workflow:
     workflowVersion: 1.0.0
-    speakeasyVersion: 1.781.0
+    speakeasyVersion: 1.814.4
     sources:
         Cribl API Reference:
             inputs:

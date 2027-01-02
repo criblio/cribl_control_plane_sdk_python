@@ -2,15 +2,25 @@
 
 from __future__ import annotations
 from .destinationtype import DestinationType
+from .paginatedoutputresponse import (
+    PaginatedOutputResponse,
+    PaginatedOutputResponseTypedDict,
+)
 from cribl_control_plane import models
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from cribl_control_plane.utils import (
     FieldMetadata,
     PathParamMetadata,
     QueryParamMetadata,
 )
 from pydantic import field_serializer, model_serializer
-from typing import Optional
+from typing import Awaitable, Callable, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -19,6 +29,10 @@ class GetOutputSystemByPackRequestTypedDict(TypedDict):
     r"""The <code>id</code> of the Pack."""
     type: NotRequired[DestinationType]
     r"""Type of Destination to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported."""
+    offset: NotRequired[int]
+    r"""Pagination offset"""
+    limit: NotRequired[int]
+    r"""Maximum number of items to return"""
 
 
 class GetOutputSystemByPackRequest(BaseModel):
@@ -33,6 +47,18 @@ class GetOutputSystemByPackRequest(BaseModel):
     ] = None
     r"""Type of Destination to include in the results. Each request can include only one <code>type</code> parameter; multiple parameters per request are not supported."""
 
+    offset: Annotated[
+        Optional[int],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Pagination offset"""
+
+    limit: Annotated[
+        Optional[int],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Maximum number of items to return"""
+
     @field_serializer("type")
     def serialize_type(self, value):
         if isinstance(value, str):
@@ -43,13 +69,20 @@ class GetOutputSystemByPackRequest(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
-        optional_fields = set(["type"])
+        optional_fields = set(["type", "offset", "limit"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -57,3 +90,16 @@ class GetOutputSystemByPackRequest(BaseModel):
                     m[k] = val
 
         return m
+
+
+class GetOutputSystemByPackResponseTypedDict(TypedDict):
+    result: PaginatedOutputResponseTypedDict
+
+
+class GetOutputSystemByPackResponse(BaseModel):
+    next: Union[
+        Callable[[], Optional[GetOutputSystemByPackResponse]],
+        Callable[[], Awaitable[Optional[GetOutputSystemByPackResponse]]],
+    ]
+
+    result: PaginatedOutputResponse

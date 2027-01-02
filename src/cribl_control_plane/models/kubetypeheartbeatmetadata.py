@@ -5,7 +5,13 @@ from .ownertypeheartbeatmetadatakube import (
     OwnerTypeHeartbeatMetadataKube,
     OwnerTypeHeartbeatMetadataKubeTypedDict,
 )
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
 from typing import Optional
 from typing_extensions import NotRequired, TypedDict
@@ -13,34 +19,51 @@ from typing_extensions import NotRequired, TypedDict
 
 class KubeTypeHeartbeatMetadataTypedDict(TypedDict):
     enabled: bool
+    r"""If <code>true</code>, the Kubernetes metadata collector is enabled on the node. Otherwise, <code>false</code>."""
     namespace: str
+    r"""Kubernetes Namespace name."""
     node: str
+    r"""Kubernetes Node name."""
     pod: str
+    r"""Kubernetes Pod name."""
     source: str
+    r"""Kubernetes config source."""
     owner: NotRequired[OwnerTypeHeartbeatMetadataKubeTypedDict]
 
 
 class KubeTypeHeartbeatMetadata(BaseModel):
     enabled: bool
+    r"""If <code>true</code>, the Kubernetes metadata collector is enabled on the node. Otherwise, <code>false</code>."""
 
     namespace: str
+    r"""Kubernetes Namespace name."""
 
     node: str
+    r"""Kubernetes Node name."""
 
     pod: str
+    r"""Kubernetes Pod name."""
 
     source: str
+    r"""Kubernetes config source."""
 
     owner: Optional[OwnerTypeHeartbeatMetadataKube] = None
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["owner"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

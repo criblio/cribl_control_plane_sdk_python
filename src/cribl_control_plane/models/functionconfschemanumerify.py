@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 from cribl_control_plane import models, utils
-from cribl_control_plane.types import BaseModel, UNSET_SENTINEL
+from cribl_control_plane.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from cribl_control_plane.types.basemodel import current_filtered_dump
 from cribl_control_plane.utils.unions import parse_open_union
 from enum import Enum
 from functools import partial
@@ -14,6 +20,8 @@ from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
 class NumerifyFormatNoneFormat(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""Numeric format to apply after type conversion."""
+
     # None
     NONE = "none"
     # Fix
@@ -26,6 +34,7 @@ class NumerifyFormatNoneFormat(str, Enum, metaclass=utils.OpenEnumMeta):
 
 class NumerifyFormatNoneTypedDict(TypedDict):
     format_: NotRequired[NumerifyFormatNoneFormat]
+    r"""Numeric format to apply after type conversion."""
     depth: NotRequired[int]
     r"""Depth to which the Numerify Function will search within a nested event. Depth greater than 5 (the default) could decrease performance."""
     ignore_fields: NotRequired[List[str]]
@@ -40,6 +49,7 @@ class NumerifyFormatNone(BaseModel):
     format_: Annotated[
         Optional[NumerifyFormatNoneFormat], pydantic.Field(alias="format")
     ] = None
+    r"""Numeric format to apply after type conversion."""
 
     depth: Optional[int] = None
     r"""Depth to which the Numerify Function will search within a nested event. Depth greater than 5 (the default) could decrease performance."""
@@ -65,15 +75,22 @@ class NumerifyFormatNone(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             ["format", "depth", "ignoreFields", "filterExpr", "digits"]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -84,6 +101,8 @@ class NumerifyFormatNone(BaseModel):
 
 
 class NumerifyFormatFixFormat(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""Numeric format to apply after type conversion."""
+
     # None
     NONE = "none"
     # Fix
@@ -96,6 +115,7 @@ class NumerifyFormatFixFormat(str, Enum, metaclass=utils.OpenEnumMeta):
 
 class NumerifyFormatFixTypedDict(TypedDict):
     format_: NotRequired[NumerifyFormatFixFormat]
+    r"""Numeric format to apply after type conversion."""
     digits: NotRequired[float]
     r"""Number of digits after the decimal point, between 0 and 20. If left blank, defaults to 2."""
     depth: NotRequired[int]
@@ -110,6 +130,7 @@ class NumerifyFormatFix(BaseModel):
     format_: Annotated[
         Optional[NumerifyFormatFixFormat], pydantic.Field(alias="format")
     ] = None
+    r"""Numeric format to apply after type conversion."""
 
     digits: Optional[float] = None
     r"""Number of digits after the decimal point, between 0 and 20. If left blank, defaults to 2."""
@@ -135,15 +156,22 @@ class NumerifyFormatFix(BaseModel):
         return value
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             ["format", "digits", "depth", "ignoreFields", "filterExpr"]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
